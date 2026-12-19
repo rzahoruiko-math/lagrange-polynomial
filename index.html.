@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Поліном Лагранжа: Індуктивний шлях (Підхід Арнольда + США)</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']]
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js
+
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --border: #dce3ec;
+    --text: #1b2432;
+    --muted: #5a677d;
+    --primary: #1a4f8b;
+    --primary-light: #e8f0fa;
+    --accent: #b8860b;
+    --accent-bg: #fdf8e8;
+    --green: #15803d;
+    --red: #b91c1c;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px 0;
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .uni-badge {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 1.75rem;
+    color: #0f172a;
+  }
+  .subtitle {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: none;
+    padding: 10px 13px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    transition: 0.15s;
+  }
+  .tab-btn:hover {
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+  .tab-btn.active {
+    background: var(--bg);
+    color: var(--primary);
+    border-color: var(--border);
+    margin-bottom: -1px;
+    border-bottom: 1px solid var(--bg);
+  }
+  .tab-num {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 0.76rem;
+    margin-right: 5px;
+  }
+  .tab-btn.active .tab-num {
+    background: var(--primary);
+    color: #fff;
+  }
+  main {
+    max-width: 1120px;
+    margin: 24px auto 48px;
+    padding: 0 24px;
+  }
+  section.panel { display: none; }
+  section.panel.active { display: block; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  h2 {
+    margin-top: 0;
+    font-size: 1.4rem;
+    color: #0f172a;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  h3 {
+    margin-top: 22px;
+    margin-bottom: 10px;
+    font-size: 1.12rem;
+    color: var(--primary);
+  }
+  .arnold-quote {
+    border-left: 4px solid var(--primary);
+    background: #f0f6ff;
+    padding: 12px 16px;
+    margin: 14px 0;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: #1e3a8a;
+  }
+  .def-box, .thm-box {
+    border-left: 4px solid var(--primary);
+    background: #f8fbff;
+    padding: 14px 18px;
+    margin: 16px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .def-box {
+    border-left-color: var(--accent);
+    background: var(--accent-bg);
+  }
+  .box-title {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .lab-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .lab-grid { grid-template-columns: 1fr; }
+  }
+  .controls-pane {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .control-group { margin-bottom: 14px; }
+  .control-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  input[type="range"] { width: 100%; cursor: pointer; }
+  input[type="number"], select {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.92rem;
+  }
+  .btn {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    margin: 4px 4px 4px 0;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn-primary:hover { background: #143d6b; }
+  .btn-next {
+    margin-top: 16px;
+    background: #15803d;
+    color: #fff;
+    border-color: #15803d;
+    width: 100%;
+    text-align: center;
+  }
+  .btn-next:hover { background: #166534; }
+  canvas {
+    width: 100%;
+    height: 400px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: block;
+    touch-action: none;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    color: var(--muted);
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot {
+    width: 12px;
+    height: 4px;
+    display: inline-block;
+    border-radius: 2px;
+  }
+  .status-banner {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    background: #eef2f6;
+  }
+  .quiz-opt {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.15s;
+  }
+  .quiz-opt:hover { border-color: var(--primary); background: var(--primary-light); }
+  .quiz-opt.ok { border-color: var(--green); background: #dcfce7; color: #14532d; font-weight: 600; }
+  .quiz-opt.bad { border-color: var(--red); background: #fee2e2; color: #7f1d1d; }
+  table.logic-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.92rem;
+  }
+  table.logic-table th, table.logic-table td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.logic-table th { background: #f1f5f9; }
+  .task-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 20px;
+    background: #fafbfc;
+  }
+  .inline-input-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .inline-input-row input { width: 120px; }
+  footer {
+    max-width: 1120px;
+    margin: 0 auto 30px;
+    padding: 16px 24px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="uni-badge">Індуктивний курс математичного аналізу · Методика В. І. Арнольда та Discovery Learning</div>
+    <h1>Як відновити неперервний рух за окремими спалахами?</h1>
+    <p class="subtitle">Від фізичного експерименту та геометричної інтуїції — до формально-логічної теорії та прикладних моделей</p>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" id="tab-0" onclick="switchTab(0)"><span class="tab-num">1</span>Природна проблема</button>
+      <button class="tab-btn" id="tab-1" onclick="switchTab(1)"><span class="tab-num">2</span>Винахід «перемикачів»</button>
+      <button class="tab-btn" id="tab-2" onclick="switchTab(2)"><span class="tab-num">3</span>Деформація та інваріанти</button>
+      <button class="tab-btn" id="tab-3" onclick="switchTab(3)"><span class="tab-num">4</span>Катастрофа на краях</button>
+      <button class="tab-btn" id="tab-4" onclick="switchTab(4)"><span class="tab-num">5</span>Формальна теорія</button>
+      <button class="tab-btn" id="tab-5" onclick="switchTab(5)"><span class="tab-num">6</span>Прикладні задачі</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ЕТАП 1: ПРИРОДНА ПРОБЛЕМА -->
+  <section id="panel-0" class="panel active">
+    <div class="card">
+      <h2>Етап 1. Фізична задача замість аксіом</h2>
+      <div class="arnold-quote">
+        «Математика — це експериментальна наука, частина фізики. Формула без геометричного образу мертва». — В. І. Арнольд
+      </div>
+      <p>Уявіть, що датчик зафіксував висоту тіла лише у три моменти часу: <strong>\(t = -2\)</strong> (висота 2), <strong>\(t = 0\)</strong> (висота \(-1\)) та <strong>\(t = 2\)</strong> (висота 2). Між цими спалахами — порожнеча. Нам потрібно відновити найпростішу гладку траєкторію.</p>
+      
+      <div class="lab-grid">
+        <div class="controls-pane">
+          <div class="control-group">
+            <label>Кривизна траєкторії \(a\): <span id="lbl-s1-a">0.30</span></label>
+            <input type="range" id="sl-s1-a" min="-1.0" max="1.5" step="0.05" value="0.30" oninput="drawStep1()">
+          </div>
+          <p style="font-size:0.88rem; color:var(--muted);">Змінюйте кривизну параболи \(y = a t^2 - 1\), доки крива не пройде крізь усі три спалахи радара.</p>
+          <div class="status-banner" id="st-s1">Поточне відхилення у точці t = 2: 1.80</div>
+          <button class="btn btn-next" onclick="switchTab(1)">Перейти до Етапу 2: А як для довільних точок? →</button>
+        </div>
+        <div>
+          <canvas id="cv-0" width="660" height="400"></canvas>
+          <div class="legend">
+            <span><i class="dot" style="background:#1a4f8b"></i> Ваша гіпотеза траєкторії</span>
+            <span><i class="dot" style="background:#b91c1c"></i> Зафіксовані вимірювання датчика</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЕТАП 2: ВИНАХІД ПЕРЕМИКАЧІВ -->
+  <section id="panel-1" class="panel">
+    <div class="card">
+      <h2>Етап 2. Пошук «атомів»: як не розв'язувати громіздкі системи?</h2>
+      <p>Якщо вимірювань стане 5 або 10, підбирати коефіцієнти вручну чи розв'язувати систему рівнянь — складно і некрасиво. Жозеф-Луї Лагранж поставив геніальне геометричне питання:</p>
+      <p><strong>«Чи можна побудувати криву-перемикач, яка дорівнює \(1\) у першій точці (\(x = -2\)), але притискається до нуля (\(0\)) у всіх інших точках (\(x = 1\) та \(x = 3\))?»</strong></p>
+
+      <div class="lab-grid">
+        <div class="controls-pane">
+          <div class="control-group">
+            <label>Перший нуль на осі X (\(z_1\)): <span id="lbl-s2-z1">0.0</span></label>
+            <input type="range" id="sl-s2-z1" min="-3.5" max="3.5" step="0.5" value="0.0" oninput="drawStep2()">
+          </div>
+          <div class="control-group">
+            <label>Другий нуль на осі X (\(z_2\)): <span id="lbl-s2-z2">2.0</span></label>
+            <input type="range" id="sl-s2-z2" min="-3.5" max="3.5" step="0.5" value="2.0" oninput="drawStep2()">
+          </div>
+          <div class="control-group">
+            <label>Масштаб висоти (\(C\)): <span id="lbl-s2-c">0.12</span></label>
+            <input type="range" id="sl-s2-c" min="0.01" max="0.30" step="0.01" value="0.12" oninput="drawStep2()">
+          </div>
+          <button class="btn" onclick="solveStep2()">Зібрати автоматично</button>
+          <div class="status-banner" id="st-s2">Спрямуйте червоні точки-нулі у x = 1 та x = 3.</div>
+          <button class="btn btn-next" onclick="switchTab(2)">Перейти до Етапу 3: Збираємо цілу криву →</button>
+        </div>
+        <div>
+          <canvas id="cv-1" width="660" height="400"></canvas>
+          <div class="legend">
+            <span><i class="dot" style="background:#1a4f8b"></i> Крива \(P(x) = C(x - z_1)(x - z_2)\)</span>
+            <span><i class="dot" style="background:#15803d"></i> Ціль у своєму вузлі \((-2, 1)\)</span>
+            <span><i class="dot" style="background:#b91c1c"></i> Чужі вузли \((1, 0)\) та \((3, 0)\)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЕТАП 3: ДЕФОРМАЦІЯ ТА ІНВАРІАНТИ -->
+  <section id="panel-2" class="panel">
+    <div class="card">
+      <h2>Етап 3. Принцип суперпозиції та геометричні інваріанти</h2>
+      <p>Коли у вас є «перемикач» для кожної точки, достатньо помножити кожен із них на потрібну висоту \(y_i\) і додати їх разом. У точці \(x_i\) працює лише її власний перемикач, а всі інші вимкнені (\(0\)).</p>
+
+      <div class="lab-grid">
+        <div class="controls-pane">
+          <p style="font-size:0.88rem; margin-top:0;"><strong>Експеримент Арнольда (деформація):</strong> потягніть мишкою (або пальцем) <strong>червону точку</strong> вгору чи вниз на графіку.</p>
+          <div class="control-group">
+            <label style="justify-content:flex-start; gap:8px; cursor:pointer;"><input type="checkbox" id="chk-s3-waves" checked onchange="drawStep3()"> Показувати базисні перемикачі \(l_i(x)\)</label>
+          </div>
+          <p style="font-size:0.88rem; font-weight:600;">Концептуальне запитання (Harvard ConcepTest):</p>
+          <p style="font-size:0.86rem; color:var(--muted);">Коли ви тягаєте червону точку вертикально (\(y_1\)), як змінюється зелений базисний перемикач \(l_2(x)\)?</p>
+          <div class="quiz-opt" onclick="checkS3Quiz(this, false)">Він розтягується слідом за червоною точкою</div>
+          <div class="quiz-opt" onclick="checkS3Quiz(this, true)">Залишається незмінним (інваріантним), бо залежить лише від X-координат</div>
+          <div class="status-banner" id="st-s3">Потягніть будь-який вузол на площині.</div>
+          <button class="btn btn-next" onclick="switchTab(3)">Перейти до Етапу 4: Де ламається модель? →</button>
+        </div>
+        <div>
+          <canvas id="cv-2" width="660" height="400"></canvas>
+          <div class="legend">
+            <span><i class="dot" style="background:#1a4f8b"></i> Підсумкова крива \(L(x)\)</span>
+            <span><i class="dot" style="background:#15803d"></i> Базисний перемикач \(l_2(x)\) (пунктир)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЕТАП 4: КАТАСТРОФА НА КРАЯХ -->
+  <section id="panel-3" class="panel">
+    <div class="card">
+      <h2>Етап 4. Межі моделі та «катастрофа» на краях (Явище Рунге)</h2>
+      <div class="arnold-quote">
+        «Будь-яка математична модель має межі застосовності. Справжнє розуміння починається там, де ви бачите, як і чому модель руйнується».
+      </div>
+      <p>Інтуїція підказує: чим більше точок вимірювання ми візьмемо для гладкої дзвоноподібної кривої \(f(x) = \frac{1}{1+25x^2}\), тим точнішим буде поліном. Перевірте цю гіпотезу на експерименті!</p>
+
+      <div class="lab-grid">
+        <div class="controls-pane">
+          <div class="control-group">
+            <label>Кількість точок вимірювання: <span id="lbl-s4-n">5</span></label>
+            <input type="range" id="sl-s4-n" min="3" max="15" step="2" value="5" oninput="drawStep4()">
+          </div>
+          <div class="control-group">
+            <label>Як розташовані точки:</label>
+            <select id="sel-s4-mode" onchange="drawStep4()">
+              <option value="uniform">Рівномірно по відрізку (класика)</option>
+              <option value="chebyshev">Згущення до країв (вузли Чебишова)</option>
+            </select>
+          </div>
+          <div class="status-banner" id="st-s4">Збільште кількість точок до 13–15 і подивіться на краї!</div>
+          <button class="btn btn-next" onclick="switchTab(4)">Перейти до Етапу 5: Формально-логічні висновки →</button>
+        </div>
+        <div>
+          <canvas id="cv-3" width="660" height="400"></canvas>
+          <div class="legend">
+            <span><i class="dot" style="background:#15803d"></i> Справжня природна крива \(f(x)\)</span>
+            <span><i class="dot" style="background:#b91c1c"></i> Інтерполяційний поліном \(L_n(x)\)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЕТАП 5: ФОРМАЛЬНА ТЕОРІЯ -->
+  <section id="panel-4" class="panel">
+    <div class="card">
+      <h2>Етап 5. Кристалізація: формально-логічна система</h2>
+      <p>Тепер, коли кожен геометричний механізм досліджено на практиці, ми можемо перекласти наші спостереження на строгу мову університетської математики (дедуктивну систему означень і теорем).</p>
+
+      <h3>Таблиця переходу: від інтуїції до формалізму</h3>
+      <table class="logic-table">
+        <thead>
+          <tr>
+            <th>Що ви робили на практиці (Індукція)</th>
+            <th>Формально-логічний висновок (Дедукція)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Притискали криву до нуля в точках \(x_j\) множниками \((x - x_j)\) на Етапі 2.</td>
+            <td><strong>Теорема Безу:</strong> число \(c\) є коренем многочлена \(P(x)\) тоді й лише тоді, коли \(P(x)\) ділиться на \((x - c)\) без остачі.</td>
+          </tr>
+          <tr>
+            <td>Переконалися, що через 3 точки проходить тільки одна парабола (Етап 1).</td>
+            <td><strong>Єдиність інтерполяції:</strong> ненульовий многочлен степеня \(\le n\) має не більше \(n\) коренів; різниця двох розв'язків має \(n+1\) корінь, отже тотожно дорівнює нулю.</td>
+          </tr>
+          <tr>
+            <td>Налаштували «перемикачі» \(l_i(x)\), що дають \(1\) у своєму вузлі та \(0\) в інших (Етап 2).</td>
+            <td><strong>Символ Кронекера:</strong> \(l_i(x_j) = \delta_{ij}\). Лінійна незалежність базисних поліномів у просторі \(\mathbb{R}_n[x]\).</td>
+          </tr>
+          <tr>
+            <td>Побачили вибух похибки на краях відрізка при рівномірній сітці (Етап 4).</td>
+            <td><strong>Теорема про залишковий член та мінімаксність Чебишова:</strong> похибка пропорційна \(\omega_{n+1}(x) = \prod (x-x_i)\), максимум якої мінімізується коренями многочлена Чебишова \(T_{n+1}(x)\).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Суворі формулювання для іспиту</h3>
+
+      <div class="def-box">
+        <span class="box-title">Означення 1 (Базисні поліноми Лагранжа)</span>
+        Нехай \(x_0, x_1, \dots, x_n \in \mathbb{R}\) — попарно різні вузли інтерполяції. <em>Базисними поліномами Лагранжа</em> називають многочлени степеня \(n\):
+        \[l_i(x) = \prod_{\substack{j=0 \\ j \neq i}}^{n} \frac{x - x_j}{x_i - x_j}, \qquad i = 0, 1, \dots, n.\]
+      </div>
+
+      <div class="thm-box">
+        <span class="box-title">Теорема 1 (Існування та єдиність інтерполяційного полінома Лагранжа)</span>
+        Для довільних попарно різних вузлів \(x_0, \dots, x_n\) та довільних значень \(y_0, \dots, y_n \in \mathbb{R}\) існує єдиний многочлен \(L_n(x)\) степеня \(\deg L_n \le n\), такий що \(L_n(x_i) = y_i\) для всіх \(i \in \{0, \dots, n\}\). Він подається у вигляді:
+        \[L_n(x) = \sum_{i=0}^{n} y_i \, l_i(x).\]
+        <strong>Логічне доведення:</strong>
+        <ol style="margin: 8px 0 0 18px; padding: 0;">
+          <li><em>Існування:</em> Оскільки \(\deg l_i = n\), їхня лінійна комбінація \(L_n(x)\) має степінь \(\le n\). Підставляючи \(x = x_k\), отримуємо \(L_n(x_k) = \sum_{i=0}^n y_i \delta_{ik} = y_k\).</li>
+          <li><em>Єдиність:</em> Припустимо, існує інший многочлен \(Q_n(x)\) (\(\deg Q_n \le n\)) із \(Q_n(x_k) = y_k\). Розглянемо \(R(x) = L_n(x) - Q_n(x)\). Маємо \(\deg R \le n\), але \(R(x_k) = 0\) у \(n+1\) різних точках. За наслідком із теореми Безу многочлен степеня \(\le n\), що має \(n+1\) корінь над полем \(\mathbb{R}\), є нульовим: \(R(x) \equiv 0 \Rightarrow L_n(x) \equiv Q_n(x)\). \(\blacksquare\)</li>
+        </ol>
+      </div>
+
+      <div class="thm-box">
+        <span class="box-title">Теорема 2 (Оцінка похибки інтерполяції)</span>
+        Якщо \(f \in C^{n+1}[a,b]\), то для кожного \(x \in [a,b]\) існує точка \(\xi \in (a,b)\) така, що:        \[f(x) - L_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!} \prod_{i=0}^{n}(x - x_i).\]
+      </div>
+
+      <button class="btn btn-next" onclick="switchTab(5)">Перейти до Етапу 6: Вирішення прикладних задач →</button>
+    </div>
+  </section>
+
+  <!-- ЕТАП 6: ПРИКЛАДНІ ЗАДАЧІ -->
+  <section id="panel-5" class="panel">
+    <div class="card">
+      <h2>Етап 6. Від формули до моделі: прикладні задачі</h2>
+      <p>Розв'яжіть три задачі математичного моделювання, спираючись на формулу Лагранжа та принцип роботи «перемикачів».</p>
+
+      <div class="task-card">
+        <h3 style="margin-top:0;">Задача 1. Криптографія: розшифрування коду доступу (Схема Шаміра)</h3>
+        <p>Секретний код сейфа \(S\) заховано як вільний член параболи \(P(x) = S + a_1 x + a_2 x^2\), тобто \(S = P(0)\). Трьом інженерам видали їхні «ключі» — точки на цій параболі: <strong>\((1, 12)\)</strong>, <strong>\((2, 15)\)</strong> та <strong>\((3, 22)\)</strong>.</p>
+        <p><strong>Завдання:</strong> обчисліть секретний код \(S = P(0)\), підставивши \(x = 0\) у формулу Лагранжа \(L_2(0) = y_1 l_1(0) + y_2 l_2(0) + y_3 l_3(0)\).</p>
+        <div class="inline-input-row">
+          <label for="ans-task1"><strong>Ваша відповідь \(S =\)</strong></label>
+          <input type="number" id="ans-task1" placeholder="Число">
+          <button class="btn btn-primary" onclick="checkTask1()">Перевірити</button>
+          <button class="btn" onclick="toggleHint('hint-1')">Показати підказку</button>
+        </div>
+        <div class="status-banner" id="hint-1" style="display:none; background:#fffbeb; border:1px solid #fde68a;">
+          💡 <strong>Підказка:</strong> обчисліть значення базисних перемикачів у точці \(x=0\):<br>
+          \(l_1(0) = \frac{(0-2)(0-3)}{(1-2)(1-3)} = \frac{6}{2} = 3\); &nbsp;
+          \(l_2(0) = \frac{(0-1)(0-3)}{(2-1)(2-3)} = \frac{3}{-1} = -3\); &nbsp;
+          \(l_3(0) = \frac{(0-1)(0-2)}{(3-1)(3-2)} = \frac{2}{2} = 1\).<br>
+          Далі помножте їх на відповідні значення \(y_i\): \(12 \cdot 3 + 15 \cdot (-3) + 22 \cdot 1\).
+        </div>
+        <div class="status-banner" id="fb-task1" style="display:none;"></div>
+      </div>
+
+      <div class="task-card">
+        <h3 style="margin-top:0;">Задача 2. Фізика руху: відновлення втраченого сигналу датчика</h3>
+        <p>Метеозонд передавав температуру повітря залежно від висоти \(h\) (у км): на висоті <strong>\(h = 0\) км</strong> було <strong>\(15^\circ\text{C}\)</strong>, на висоті <strong>\(h = 2\) км</strong> — <strong>\(3^\circ\text{C}\)</strong>, а на висоті <strong>\(h = 4\) км</strong> — <strong>\(-5^\circ\text{C}\)</strong>. На висоті \(h = 1\) км зв'язок перервався.</p>
+        <p><strong>Завдання:</strong> побудуйте квадратичну модель \(L_2(h)\) і оцініть температуру на висоті <strong>\(h = 1\) км</strong>.</p>
+        <div class="inline-input-row">
+          <label for="ans-task2"><strong>Температура \(T(1) =\)</strong></label>
+          <input type="number" id="ans-task2" placeholder="Число (°C)">
+          <button class="btn btn-primary" onclick="checkTask2()">Перевірити</button>
+          <button class="btn" onclick="toggleHint('hint-2')">Показати підказку</button>
+        </div>
+        <div class="status-banner" id="hint-2" style="display:none; background:#fffbeb; border:1px solid #fde68a;">
+          💡 <strong>Підказка:</strong> у точці \(h = 1\) значення базисних поліномів для сітки \(0, 2, 4\) дорівнюють:<br>
+          \(l_1(1) = \frac{(1-2)(1-4)}{(0-2)(0-4)} = \frac{3}{8}\); &nbsp;
+          \(l_2(1) = \frac{(1-0)(1-4)}{(2-0)(2-4)} = \frac{-3}{-4} = \frac{3}{4}\); &nbsp;
+          \(l_3(1) = \frac{(1-0)(1-2)}{(4-0)(4-2)} = -\frac{1}{8}\).<br>
+          Залишилось обчислити \(15 \cdot \frac{3}{8} + 3 \cdot \frac{3}{4} + (-5) \cdot \left(-\frac{1}{8}\right)\).
+        </div>
+        <div class="status-banner" id="fb-task2" style="display:none;"></div>
+      </div>
+
+      <div class="task-card" style="margin-bottom:0;">
+        <h3 style="margin-top:0;">Задача 3. Інженерний вибір моделі (Концептуальна)</h3>
+        <p>Інженеру потрібно описати складний аеродинамічний профіль крила літака за <strong>25 точками</strong> вимірювань на відрізку \([0, 10]\), розташованими на однаковій відстані одна від одної. Чому використання єдиного полінома Лагранжа 24-го степеня \(L_{24}(x)\) є небезпечною інженерною помилкою?</p>
+        <div class="quiz-opt" onclick="checkTask3(this, false)">Тому що поліном 24-го степеня не може пройти через усі 25 точок</div>
+        <div class="quiz-opt" onclick="checkTask3(this, true)">Через явище Рунге: на краях крила виникнуть величезні паразитні осциляції між вузлами</div>
+        <div class="quiz-opt" onclick="checkTask3(this, false)">Тому що формула Лагранжа працює лише для степенів не вище 4</div>
+        <div class="status-banner" id="fb-task3" style="display:none;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Індуктивний курс: Інтерполяція Лагранжа · Методика В. І. Арнольда</span>
+  <span>Автор: Roman Zahoruiko · Автономний HTML5-модуль</span>
+</footer>
+<script>
+function switchTab(idx) {
+  document.querySelectorAll('section.panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  if (idx === 0) drawStep1();
+  if (idx === 1) drawStep2();
+  if (idx === 2) drawStep3();
+  if (idx === 3) drawStep4();
+}
+
+function setupAxes(ctx, w, h, xMin, xMax, yMin, yMax) {
+  ctx.clearRect(0, 0, w, h);
+  const toX = x => ((x - xMin) / (xMax - xMin)) * w;
+  const toY = y => h - ((y - yMin) / (yMax - yMin)) * h;
+
+  ctx.strokeStyle = '#eef2f6';
+  ctx.lineWidth = 1;
+  for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x++) {
+    ctx.beginPath(); ctx.moveTo(toX(x), 0); ctx.lineTo(toX(x), h); ctx.stroke();
+  }
+  for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y++) {
+    ctx.beginPath(); ctx.moveTo(0, toY(y)); ctx.lineTo(w, toY(y)); ctx.stroke();
+  }
+
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 1.5;
+  if (yMin <= 0 && yMax >= 0) {
+    ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(w, toY(0)); ctx.stroke();
+  }
+  if (xMin <= 0 && xMax >= 0) {
+    ctx.beginPath(); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), h); ctx.stroke();
+  }
+
+  ctx.fillStyle = '#64748b';
+  ctx.font = '12px sans-serif';
+  for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x++) {
+    if (x !== 0) ctx.fillText(x, toX(x) - 4, toY(0) + 15);
+  }
+  for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y++) {
+    if (y !== 0) ctx.fillText(y, toX(0) + 6, toY(y) + 4);
+  }
+  return { toX, toY };
+}
+
+function drawCurve(ctx, fn, xMin, xMax, toX, toY, color, width, dash) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width || 2.5;
+  ctx.setLineDash(dash || new Array());
+  ctx.beginPath();
+  for (let i = 0; i <= 400; i++) {
+    const x = xMin + (i / 400) * (xMax - xMin);
+    const y = fn(x);
+    if (i === 0) ctx.moveTo(toX(x), toY(y));
+    else ctx.lineTo(toX(x), toY(y));
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawNode(ctx, x, y, toX, toY, color, r) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(toX(x), toY(y), r || 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
+// ЕТАП 1
+function drawStep1() {
+  const a = parseFloat(document.getElementById('sl-s1-a').value);
+  document.getElementById('lbl-s1-a').innerText = a.toFixed(2);
+  const cv = document.getElementById('cv-0');
+  const ctx = cv.getContext('2d');
+  const { toX, toY } = setupAxes(ctx, cv.width, cv.height, -3.5, 3.5, -2.5, 4.5);
+
+  drawCurve(ctx, t => a * t * t - 1, -3.5, 3.5, toX, toY, '#1a4f8b', 3);
+  drawNode(ctx, -2, 2, toX, toY, '#b91c1c', 7);
+  drawNode(ctx, 0, -1, toX, toY, '#b91c1c', 7);
+  drawNode(ctx, 2, 2, toX, toY, '#b91c1c', 7);
+
+  const err = Math.abs((a * 4 - 1) - 2);
+  const st = document.getElementById('st-s1');
+  if (err < 0.05) {
+    st.innerHTML = '✅ <strong>Траєкторію відновлено!</strong> При a = 0.75 парабола проходить крізь усі три спалахи.';
+  } else {
+    st.innerHTML = `Поточне відхилення у точці t = 2: <strong>${err.toFixed(2)}</strong>`;
+  }
+}
+
+// ЕТАП 2
+function drawStep2() {
+  const z1 = parseFloat(document.getElementById('sl-s2-z1').value);
+  const z2 = parseFloat(document.getElementById('sl-s2-z2').value);
+  const c = parseFloat(document.getElementById('sl-s2-c').value);
+  document.getElementById('lbl-s2-z1').innerText = z1.toFixed(1);
+  document.getElementById('lbl-s2-z2').innerText = z2.toFixed(1);
+  document.getElementById('lbl-s2-c').innerText = c.toFixed(2);
+
+  const cv = document.getElementById('cv-1');
+  const ctx = cv.getContext('2d');
+  const { toX, toY } = setupAxes(ctx, cv.width, cv.height, -4, 4.5, -1.5, 2.5);
+
+  const P = x => c * (x - z1) * (x - z2);
+  drawCurve(ctx, P, -4, 4.5, toX, toY, '#1a4f8b', 3);
+  drawNode(ctx, -2, 1, toX, toY, '#15803d', 7);
+  drawNode(ctx, 1, 0, toX, toY, '#b91c1c', 7);
+  drawNode(ctx, 3, 0, toX, toY, '#b91c1c', 7);
+
+  const zerosOk = (z1 === 1 && z2 === 3) || (z1 === 3 && z2 === 1);
+  const val = P(-2);
+  const st = document.getElementById('st-s2');
+  if (zerosOk && Math.abs(val - 1) < 0.08) {
+    st.innerHTML = '✅ <strong>Перемикач створено!</strong> Ви щойно сконструювали базисний поліном l₁(x).';
+  } else if (zerosOk) {
+    st.innerHTML = `Нулі на місці! Тепер підкрутіть масштаб C (поточне значення у x=-2: <strong>${val.toFixed(2)}</strong>, ціль: 1.00).`;
+  } else {
+    st.innerHTML = `Значення у своєму вузлі: ${val.toFixed(2)}. Спрямуйте нулі у x = 1 та x = 3.`;
+  }
+}
+
+function solveStep2() {
+  document.getElementById('sl-s2-z1').value = 1;
+  document.getElementById('sl-s2-z2').value = 3;
+  document.getElementById('sl-s2-c').value = 0.07;
+  drawStep2();
+}
+
+// ЕТАП 3
+let s3Pts = new Array(
+  { x: -2, y: 2.0, color: '#b91c1c' },
+  { x: 0.5, y: 1.5, color: '#15803d' },
+  { x: 3.0, y: -1.5, color: '#d97706' }
+);
+let dragS3 = -1;
+
+function basis(i, x, pts) {
+  let r = 1;
+  for (let j = 0; j < pts.length; j++) {
+    if (i !== j) r *= (x - pts[j].x) / (pts[i].x - pts[j].x);
+  }
+  return r;
+}
+
+function evalL(x, pts) {
+  return pts.reduce((acc, p, i) => acc + p.y * basis(i, x, pts), 0);
+}
+
+function drawStep3() {
+  const cv = document.getElementById('cv-2');
+  const ctx = cv.getContext('2d');
+  const { toX, toY } = setupAxes(ctx, cv.width, cv.height, -3.5, 4.5, -3, 4);
+
+  if (document.getElementById('chk-s3-waves').checked) {
+    s3Pts.forEach((p, i) => {
+      drawCurve(ctx, x => basis(i, x, s3Pts), -3.5, 4.5, toX, toY, p.color, 1.5, new Array(5, 5));
+    });
+  }
+  drawCurve(ctx, x => evalL(x, s3Pts), -3.5, 4.5, toX, toY, '#1a4f8b', 3);
+  s3Pts.forEach(p => drawNode(ctx, p.x, p.y, toX, toY, p.color, 8));
+}
+
+function checkS3Quiz(el, ok) {
+  document.querySelectorAll('#panel-2 .quiz-opt').forEach(o => o.classList.remove('ok', 'bad'));
+  const st = document.getElementById('st-s3');
+  if (ok) {
+    el.classList.add('ok');
+    st.innerHTML = '✅ <strong>Точно!</strong> Форма перемикачів lᵢ(x) є геометричним інваріантом сітки X і не залежить від висот Y.';
+  } else {
+    el.classList.add('bad');
+    st.innerHTML = '❌ Потягніть червону точку вгору-вниз на графіку й подивіться на зелений пунктир!';
+  }
+}
+
+const cv2 = document.getElementById('cv-2');
+function handlePointerDown(clientX, clientY) {
+  const r = cv2.getBoundingClientRect();
+  const mx = -3.5 + ((clientX - r.left) / r.width) * 8;
+  const my = 4 - ((clientY - r.top) / r.height) * 7;
+  dragS3 = s3Pts.findIndex(p => Math.hypot(p.x - mx, p.y - my) < 0.5);
+}
+function handlePointerMove(clientX, clientY) {
+  if (dragS3 === -1) return;
+  const r = cv2.getBoundingClientRect();
+  const my = 4 - ((clientY - r.top) / r.height) * 7;
+  s3Pts[dragS3].y = Math.max(-2.5, Math.min(3.5, my));
+  drawStep3();
+}
+cv2.addEventListener('mousedown', e => handlePointerDown(e.clientX, e.clientY));
+cv2.addEventListener('mousemove', e => handlePointerMove(e.clientX, e.clientY));
+window.addEventListener('mouseup', () => { dragS3 = -1; });
+
+cv2.addEventListener('touchstart', e => {
+  if (e.touches.length > 0) handlePointerDown(e.touches[0].clientX, e.touches[0].clientY);
+});
+cv2.addEventListener('touchmove', e => {
+  if (dragS3 !== -1) {
+    e.preventDefault();
+    handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+  }
+}, { passive: false });
+window.addEventListener('touchend', () => { dragS3 = -1; });
+
+// ЕТАП 4
+function drawStep4() {
+  const n = parseInt(document.getElementById('sl-s4-n').value);
+  const mode = document.getElementById('sel-s4-mode').value;
+  document.getElementById('lbl-s4-n').innerText = n;
+
+  const f = x => 1 / (1 + 25 * x * x);
+  const pts = new Array();
+  for (let k = 0; k < n; k++) {
+    const x = mode === 'uniform'
+      ? -1 + (2 * k) / (n - 1)
+      : Math.cos(((2 * k + 1) / (2 * n)) * Math.PI);
+    pts.push({ x, y: f(x) });
+  }
+
+  const cv = document.getElementById('cv-3');
+  const ctx = cv.getContext('2d');
+  const { toX, toY } = setupAxes(ctx, cv.width, cv.height, -1.15, 1.15, -0.6, 1.5);
+
+  drawCurve(ctx, f, -1, 1, toX, toY, '#15803d', 2.5);
+  drawCurve(ctx, x => evalL(x, pts), -1, 1, toX, toY, '#b91c1c', 2.5);
+  pts.forEach(p => drawNode(ctx, p.x, p.y, toX, toY, '#1a4f8b', 5));
+
+  let maxErr = 0;
+  for (let i = 0; i <= 400; i++) {
+    const x = -1 + (2 * i) / 400;
+    maxErr = Math.max(maxErr, Math.abs(f(x) - evalL(x, pts)));
+  }
+  document.getElementById('st-s4').innerHTML = `Максимальна похибка на відрізку [-1, 1]: <strong>${maxErr.toFixed(4)}</strong>`;
+}
+
+// ЕТАП 6: ПРИКЛАДНІ ЗАДАЧІ
+function toggleHint(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  if (window.MathJax) MathJax.typesetPromise([el]);
+}
+
+function checkTask1() {
+  const val = parseFloat(document.getElementById('ans-task1').value);
+  const fb = document.getElementById('fb-task1');
+  fb.style.display = 'block';
+  if (Math.abs(val - 13) < 0.01) {
+    fb.style.background = '#dcfce7'; fb.style.color = '#14532d';
+    fb.innerHTML = '✅ <strong>Вірно! Секретний код S = 13.</strong> Відновлений поліном: P(x) = 13 − 3x + 2x².';
+  } else {
+    fb.style.background = '#fee2e2'; fb.style.color = '#7f1d1d';
+    fb.innerHTML = '❌ Поки що не точно. Натисніть «Показати підказку», щоб перевірити значення перемикачів lᵢ(0).';
+  }
+}
+
+function checkTask2() {
+  const val = parseFloat(document.getElementById('ans-task2').value);
+  const fb = document.getElementById('fb-task2');
+  fb.style.display = 'block';
+  if (Math.abs(val - 8.5) < 0.05) {
+    fb.style.background = '#dcfce7'; fb.style.color = '#14532d';
+    fb.innerHTML = '✅ <strong>Чудово! Прогнозована температура T(1) = 8.5°C.</strong> Модель L₂(h) = 15 − 7h + 0.5h².';
+  } else {
+    fb.style.background = '#fee2e2'; fb.style.color = '#7f1d1d';
+    fb.innerHTML = '❌ Помилка в обчисленнях. Перевірте дроби у підказці: 45/8 + 18/8 + 5/8 = 68/8 = 8.5.';
+  }
+}
+
+function checkTask3(el, ok) {
+  document.querySelectorAll('#panel-5 .quiz-opt').forEach(o => o.classList.remove('ok', 'bad'));
+  const fb = document.getElementById('fb-task3');
+  fb.style.display = 'block';
+
+  if (ok) {
+    el.classList.add('ok');
+    fb.style.background = '#dcfce7'; fb.style.color = '#14532d';
+    fb.innerHTML = '✅ <strong>Абсолютно вірно!</strong> Саме тому в авіабудуванні та САПР криві будують із маленьких кубічних сплайнів, а не одним поліномом 24-го степеня.';
+  } else {
+    el.classList.add('bad');
+    fb.style.background = '#fee2e2'; fb.style.color = '#7f1d1d';
+    fb.innerHTML = '❌ Згадайте експеримент на Етапі 4: поліном існує й проходить крізь усі 25 точок, але поводиться катастрофічно між ними.';
+  }
+}
+
+drawStep1();
+</script>
+</body>
+</html>
