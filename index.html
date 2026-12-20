@@ -17,19 +17,19 @@
 
   <style>
     :root {
-      --bg-page: #f6f3ec;
+      --bg-page: #eff3fa;
       --bg-card: #ffffff;
-      --bg-soft: #faf8f3;
-      --bg-theorem: #f1f5f3;
-      --accent: #214e4a;
-      --accent-dark: #183b38;
-      --accent-soft: #e3ece9;
-      --gold: #c9a24b;
-      --gold-line: #dfd3b5;
+      --bg-soft: #f5f8fe;
+      --bg-theorem: #eef4ff;
+      --accent: #3156c9;
+      --accent-dark: #193477;
+      --accent-soft: #e6edff;
+      --gold: #ce7613;
+      --gold-line: #d7dfef;
       --gold-soft: #efe3be;
-      --text: #1f2928;
-      --text-muted: #52615f;
-      --danger: #b43c32;
+      --text: #182741;
+      --text-muted: #445774;
+      --danger: #c73942;
       --danger-soft: #fbeceb;
       --ok: #256f49;
       --ok-soft: #e9f6ef;
@@ -224,7 +224,7 @@
     }
 
     .canvas-box {
-      background: #fffefb;
+      background: #ffffff;
       border: 1px solid var(--gold-line);
       border-radius: var(--radius-md);
       padding: 14px;
@@ -785,37 +785,111 @@
       max-width: 1220px;
       margin: 0 auto;
     }
-  </style>
+  
+.site-header{background:linear-gradient(110deg,#10224c,#203e82);padding:30px 20px;border:0}
+.site-title{color:white;font-size:clamp(1.8rem,3.3vw,2.8rem)}
+.site-subtitle{color:#dae6ff}.eyebrow{color:#9ce6e8;letter-spacing:.12em;font-size:12px}
+.nav-bar-wrap{background:#fffffffa;padding:0 16px}.nav-pills{gap:4px;padding:0}
+.nav-pill,.nav-pill.active{flex:1;justify-content:center;border:0;border-bottom:3px solid transparent;border-radius:0;padding:14px 12px;background:white;color:#455775}
+.nav-pill.active{border-color:#3156c9;color:#244ab5;background:#f1f5ff}
+.nav-pill.active .badge{background:#3156c9}
+.card{border-radius:14px;box-shadow:0 5px 18px #16356709;border:1px solid #dbe3ef}
+.canvas-box,.challenge-box,.control-group,.hint-box{border-color:#d6e0f2}
+h2,h3{color:#152e63}.canvas-box{box-shadow:0 4px 16px #12245408}
+.lab-grid>*,.theory-layout>*,.code-wrap{min-width:0}
+.katex-display,.math-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.theory-section{scroll-margin-top:80px}.stage-footer{flex-wrap:wrap}
+#canvasS3{cursor:grab}canvas:not(#canvasS3){touch-action:pan-y;cursor:default}
+#s3NodesList input{width:83px;padding:5px;border:1px solid #bbcbe4;border-radius:6px}
+#s3NodesList label{display:inline-block;margin:3px}
+@media(max-width:650px){.site-header{padding:20px 16px}.site-subtitle{font-size:14px}.nav-pill{padding:11px 9px}.main-wrap{padding:12px}.card{padding:14px}.canvas-box{padding:6px}.stage-footer button{white-space:normal}.theory-layout{display:block}.theory-toc{position:static}.num-input{max-width:100%}}
+.unit{max-width:1100px;margin:auto;padding:clamp(16px,3vw,36px);font-family:var(--font-sans)}
+.unitTop{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:#425779}
+#part{color:#2546a6;font-weight:700}
+#rail{display:flex;gap:4px;margin:13px 0 26px}
+#rail i{flex:1;height:6px;border-radius:3px;background:#e3e9f4}
+#rail i.past{background:#168468}#rail i.now{background:#3156c9}
+.split{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(18px,3vw,42px);align-items:start}
+.split>*{min-width:0}
+.experiment{background:#f4f7fe;border:1px solid #dfe7f6;padding:16px;border-radius:16px}
+#scene{display:block;width:100%;background:white;border-radius:10px}
+#caption{font-size:14px;margin-bottom:10px;color:#365178}
+#readout{font-weight:600;color:#193982;margin-top:12px;text-align:center;overflow-wrap:anywhere;font-size:16px}
+#tool input{width:100%;accent-color:#3156c9}
+#tool label{display:block;margin-top:12px;font-size:14px}
+#ask{margin:0 0 12px;font-size:clamp(23px,2vw,30px);line-height:1.2}
+#intro,#hint,#result{font-size:16px;line-height:1.55}
+#answers{display:grid;gap:9px}
+#answers input,#answers button{font:inherit;border-radius:10px;padding:12px;border:1px solid #c6d3ec;width:100%;text-align:left;background:white;color:#182e54}
+#answers button{cursor:pointer;font-weight:500}
+#answers button:hover{background:#eff4ff;border-color:#3156c9}
+#answers .check,#forward{background:#3156c9;color:white;text-align:center;width:100%;margin-top:6px}
+#answers .check:hover{background:#203e82}
+#answers .miss{border-color:#db743f;background:#fff6eb}
+#answers .hit{border-color:#148566;background:#ebfaf3;color:#126346}
+#clue{margin:15px 0;color:#425779;font-size:14px}#clue summary{cursor:pointer}
+#result:not(:empty){padding:14px;border-radius:10px;background:#fff5e6;color:#774311;margin:12px 0}
+#result.right:not(:empty){background:#e5f7ef;color:#11533c}
+.bottom{margin-top:20px;border-top:1px solid #dbe4f2;padding-top:16px}
+#stage-0 .katex-display{font-size:.96em}
+@media(max-width:760px){.split{display:flex;flex-direction:column}.split>*{width:100%}.experiment{padding:9px}#rail{margin:9px 0 14px}.bottom button{font-size:13px;padding:8px}.unitTop{font-size:12px}}
+#stage-0{scroll-margin-top:75px}.bottom{flex-wrap:wrap}#rail{gap:2px}#retry:disabled{opacity:.55}#rail i{min-width:0}#stage-8{scroll-margin-top:75px}#unit77{max-width:100%;font:inherit;color:#1a397a;padding:8px;background:white;border:1px solid #c6d5ed;border-radius:8px}#bar77,#knob{width:100%;accent-color:#2757c5}#bar77{height:9px;margin:14px 0 20px}#stage-8 .unitTop{flex-wrap:wrap}#chart77{display:block;background:white;border-radius:10px;width:100%}#label77,#step77{color:#40567a;font-size:14px;margin-bottom:10px}#info77,#control77{margin-top:12px;color:#183c84}#board{overflow:auto}#option77{display:grid;gap:9px}#num77{width:100%;max-width:none}#help77{margin:14px 0;font-size:15px}#help77 summary{cursor:pointer;color:#3355a3}#continue77{margin-top:14px;width:100%}#out77{font-weight:bold}#stage-8 button:disabled{opacity:.5}</style>
 </head>
 <body>
 
 <header class="site-header">
   <div class="header-inner">
-    <div class="eyebrow">Індуктивна лабораторія · Конспект · Обчислювальний практикум</div>
-    <h1 class="site-title">Інтерполяційний поліном Лагранжа</h1>
-    <p class="site-subtitle">Від геометричного експерименту й нерівновіддалених вузлів — до строгої теорії, коду на Python і схеми Шаміра над $\mathbb{F}_p$</p>
+    <div class="eyebrow">Роман Загоруйко · Математична лабораторія</div>
+    <h1 class="site-title">Від експерименту до абстракції</h1>
+    <p class="site-subtitle">Поліном Лагранжа · від калібрування детектора до скінченних полів</p>
   </div>
 </header>
 
 <nav class="nav-bar-wrap" aria-label="Етапи курсу">
   <div class="nav-pills" id="navPills">
-    <button class="nav-pill active" data-stage="1"><span class="badge">1</span>Природна проблема</button>
-    <button class="nav-pill" data-stage="2"><span class="badge">2</span>Винахід «перемикачів»</button>
-    <button class="nav-pill" data-stage="3"><span class="badge">3</span>Деформація та інваріанти</button>
-    <button class="nav-pill" data-stage="4"><span class="badge">4</span>Катастрофа на краях</button>
-    <button class="nav-pill" data-stage="5"><span class="badge">5</span>Теоретична довідка</button>
-    <button class="nav-pill" data-stage="6"><span class="badge">6</span>Техніка обчислювань</button>
-    <button class="nav-pill" data-stage="7"><span class="badge">7</span>Прикладні задачі</button>
+    <button class="nav-pill active" data-stage="8">Курс</button><button class="nav-pill" data-stage="0">Тренажер</button><button class="nav-pill" data-stage="1"><span class="badge">1</span>Рух</button>
+    <button class="nav-pill" data-stage="2"><span class="badge">2</span>Базис</button>
+    <button class="nav-pill" data-stage="3"><span class="badge">3</span>Вільний дослід</button>
+    <button class="nav-pill" data-stage="4"><span class="badge">4</span>Явище Рунге</button>
+    <button class="nav-pill" data-stage="5"><span class="badge">5</span>Теорія</button>
+    <button class="nav-pill" data-stage="6"><span class="badge">6</span>Python</button>
+    <button class="nav-pill" data-stage="7"><span class="badge">7</span>Задачі</button>
   </div>
 </nav>
 
-<main class="main-wrap">
+<main class="main-wrap"><section id="stage-8" class="stage active"><div class="card unit">
+<div class="unitTop"><select id="unit77" aria-label="Розділ курсу"></select><span id="score77"></span></div>
+<progress id="bar77" max="77"></progress>
+<div class="split"><div class="experiment"><div id="label77"></div><canvas id="chart77"></canvas><div id="board"></div><div id="info77"></div><div id="control77"></div></div>
+<div class="prompt"><div id="step77"></div><h2 id="head77"></h2><p id="query77"></p><form id="form77"><div id="option77"></div></form>
+<details id="help77"><summary>Підказка</summary><p id="hint77"></p></details><div id="reply77" role="status"></div><button class="btn btn-primary" id="continue77">Далі</button></div></div>
+<div class="unitTop bottom"><button class="btn btn-subtle" id="before77">← Назад</button><button id="hard77" class="btn btn-secondary">Повторити складні</button><button class="btn btn-subtle" onclick="goStage(3)">Вільний дослід ↗</button></div></div></section><section class="stage" id="stage-0">
+<div class="card unit">
+<div class="unitTop"><span id="part"></span><span id="count"></span></div>
+<div id="rail"></div>
+<div class="split">
+<div class="experiment">
+<div id="caption"></div>
+<canvas id="scene" aria-label="Графік досліду"></canvas>
+<div id="readout"></div>
+<div id="tool"></div>
+</div>
+<div class="prompt">
+<h2 id="ask"></h2><p id="intro"></p>
+<form id="response"><div id="answers"></div></form>
+<details id="clue"><summary>Потрібна підказка?</summary><p id="hint"></p></details>
+<div id="result" role="status"></div>
+<button type="button" id="forward" class="btn btn-primary">Далі →</button>
+</div></div>
+<div class="unitTop bottom"><button class="btn btn-subtle" id="prev">← Назад</button><button class="btn btn-subtle" id="retry">Повторити складні</button><button class="btn btn-secondary" id="resetLesson">Почати спочатку</button></div>
+</div></section>
+
 
   <!-- ==================== ЕТАП 1 ==================== -->
-  <section class="stage active" id="stage-1">
+  <section class="stage" id="stage-1">
     <div class="card">
       <h2>Етап 1. Як відновити неперервний рух за окремими спалахами?</h2>
-      <div class="quote-bar">«Математика — це експериментальна наука, частина фізики. Формула без геометричного образу мертва». — В. І. Арнольд</div>
+      
 
       <p>Датчик висоти спрацював не через рівні проміжки часу, а коли прорвався сигнал: у момент $t = 0$ висота дорівнювала $y = 1$, а в момент $t = 2$ — уже $y = 3$. На першому кроці через дві точки легко провести пряму $y = 1 + kt$.</p>
 
@@ -849,10 +923,10 @@
 
           <div class="control-group" id="s1StepB" style="display:none;">
             <strong>Крок 1Б. Парабола, «приколота» в $(0,1)$ і $(2,3)$</strong>
-            <p style="font-size:0.86rem; color:var(--text-muted); margin:6px 0;">Множник $t(t-2)$ обертається в нуль при $t=0$ і $t=2$, тому він <em>не псує</em> перші дві точки. Підберіть кривизну $a$ для $(5,18)$.</p>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin:6px 0;">Множник $t(t-2)$ обертається в нуль при $t=0$ і $t=2$, тому він <em>не псує</em> перші дві точки. Підберіть коефіцієнт $a$ для $(5,18)$.</p>
             <div class="slider-row">
               <div class="slider-head">
-                <label for="s1a">Кривизна $a$ у $y = 1 + t + a\cdot t(t-2)$</label>
+                <label for="s1a">Коефіцієнт $a$ у $y = 1 + t + a\cdot t(t-2)$</label>
                 <span class="mono-val" id="s1aVal">0.00</span>
               </div>
               <input type="range" id="s1a" min="-0.4" max="1.6" step="0.05" value="0.00" />
@@ -887,9 +961,9 @@
         <div class="canvas-box">
           <canvas id="canvasS1" width="600" height="390"></canvas>
           <div class="canvas-legend">
-            <span><span class="legend-line" style="background:#214e4a;"></span>Ваша крива</span>
-            <span><span class="legend-line" style="background:#c9a24b;"></span>Базова парабола (при $c \neq 0$)</span>
-            <span><span class="legend-dot" style="background:#b43c32;"></span>Вимірювання датчика</span>
+            <span><span class="legend-line" style="background:#3156c9;"></span>Ваша крива</span>
+            <span><span class="legend-line" style="background:#ce7613;"></span>Базова парабола (при $c \neq 0$)</span>
+            <span><span class="legend-dot" style="background:#c73942;"></span>Вимірювання датчика</span>
           </div>
         </div>
       </div>
@@ -949,7 +1023,7 @@
             <details class="hint-box">
               <summary>Застрягли? Відкрити підказку</summary>
               <p style="margin:4px 0;">Щоб перемикач не спотворював висоти $y_1$ та $y_2$, він повинен дорівнювати нулю у чужих вузлах $x_1 = 1$ і $x_2 = 4$ (в будь-якому порядку). Після цього підберіть $C = \frac{1}{(-1-1)(-1-4)}$.</p>
-              <button class="btn btn-subtle btn-sm" id="s2AutoBtn">Показати готову збірку</button>
+              <button class="btn btn-subtle btn-sm" id="s2AutoBtn">Показати розв’язок</button>
             </details>
           </div>
 
@@ -957,7 +1031,7 @@
             <span class="challenge-tag">Перевірка конструкції</span>
             <p class="challenge-q">Яким має бути <strong>знаменник</strong> у формулі другого перемикача $l_1(x)$ для тих самих нерівновіддалених вузлів $(-1, 1, 4)$?</p>
             <div class="choice-list" id="s2QChoices">
-              <button class="choice-btn" data-ok="0" data-msg="Це значення дасть −1·(−4) = 4, але нам потрібно підставляти саме «свій» вузол x₁ = 1.">$(0 - (-1))(0 - 4)$</button>
+              <button class="choice-btn" data-ok="0" data-msg="Це значення дасть 1·(−4) = −4, але нам потрібно підставляти саме «свій» вузол x₁ = 1.">$(0 - (-1))(0 - 4)$</button>
               <button class="choice-btn" data-ok="1" data-msg="Саме так! Підставляємо x₁ = 1 у чисельник (x + 1)(x − 4): отримуємо (1+1)(1−4) = 2·(−3) = −6, тож l₁(1) = 1. Зверніть увагу на знак «−»!">$(1 - (-1))(1 - 4) = -6$</button>
               <button class="choice-btn" data-ok="0" data-msg="Цей вираз не дає одиницю при x = 1; перемножувати треба різниці від свого вузла x₁ до кожного чужого.">$(4 - (-1))(4 - 1) = 15$</button>
             </div>
@@ -978,9 +1052,9 @@
         <div class="canvas-box">
           <canvas id="canvasS2" width="600" height="390"></canvas>
           <div class="canvas-legend">
-            <span><span class="legend-line" style="background:#214e4a;"></span>Крива перемикача</span>
+            <span><span class="legend-line" style="background:#3156c9;"></span>Крива перемикача</span>
             <span><span class="legend-dot" style="background:#256f49;"></span>Ціль $(x_i, 1)$</span>
-            <span><span class="legend-dot" style="background:#b43c32;"></span>Нулі у чужих вузлах $(x_j, 0)$</span>
+            <span><span class="legend-dot" style="background:#c73942;"></span>Нулі у чужих вузлах $(x_j, 0)$</span>
           </div>
           <div id="s2FormulaOut" style="margin-top:12px; font-family:var(--font-mono); font-size:0.84rem; background:var(--bg-soft); padding:10px 12px; border-radius:8px; color:var(--accent-dark);"></div>
         </div>
@@ -1012,10 +1086,10 @@
           <div class="canvas-box">
             <canvas id="canvasS3" width="640" height="410"></canvas>
             <div class="canvas-legend">
-              <span><span class="legend-line" style="background:#214e4a;"></span>$L(x)$</span>
+              <span><span class="legend-line" style="background:#3156c9;"></span>$L(x)$</span>
               <span><span class="legend-line" style="background:#256f49;"></span>Виділений базис $l_2(x)$ (пунктир)</span>
-              <span><span class="legend-dot" style="background:#b43c32;"></span>Вузол $P_0$</span>
-              <span><span class="legend-dot" style="background:#c9a24b;"></span>Контрольна точка $x^*$</span>
+              <span><span class="legend-dot" style="background:#c73942;"></span>Вузол $P_0$</span>
+              <span><span class="legend-dot" style="background:#ce7613;"></span>Контрольна точка $x^*$</span>
             </div>
             <div class="control-group" style="margin:12px 0 0; padding:10px 14px;">
               <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;">
@@ -1064,7 +1138,7 @@
           <div class="control-group" style="font-size:0.86rem;">
             <strong>Поточні координати вузлів:</strong>
             <div id="s3NodesList" class="mono-val" style="display:block; margin-top:6px; white-space:normal; line-height:1.6;"></div>
-            <p style="margin:8px 0 0; color:var(--text-muted);">Натисніть на Етапі 6, щоб побачити повну таблицю обчислень $l_i(x^*)$ і Python-перевірку саме для цих вузлів.</p>
+            <p style="margin:8px 0 0; color:var(--text-muted);">Натисніть на Етапі 6, щоб побачити повну таблицю обчислень $l_i(x^*)$ для цих вузлів і приклади програм на Python.</p>
           </div>
         </div>
       </div>
@@ -1133,9 +1207,9 @@
         <div class="canvas-box">
           <canvas id="canvasS4" width="620" height="400"></canvas>
           <div class="canvas-legend">
-            <span><span class="legend-line" style="background:#214e4a;"></span>Справжня $f(x) = \frac{1}{1+25x^2}$</span>
-            <span><span class="legend-line" style="background:#b43c32;"></span>Поліном Лагранжа $L_{N-1}(x)$</span>
-            <span><span class="legend-dot" style="background:#c9a24b;"></span>Вузли інтерполяції</span>
+            <span><span class="legend-line" style="background:#3156c9;"></span>Справжня $f(x) = \frac{1}{1+25x^2}$</span>
+            <span><span class="legend-line" style="background:#c73942;"></span>Поліном Лагранжа $L_{N-1}(x)$</span>
+            <span><span class="legend-dot" style="background:#ce7613;"></span>Вузли інтерполяції</span>
           </div>
           <p id="s4OffscreenNote" style="margin:8px 0 0; font-family:var(--font-sans); font-size:0.82rem; color:var(--danger); display:none;"></p>
         </div>
@@ -1204,7 +1278,7 @@
           <h2>3. Теорема існування та єдиності</h2>
           <div class="theorem-box">
             <div class="theorem-label">Теорема 1 (Існування та єдиність полінома Лагранжа)</div>
-            <p>Над довільним полем $\mathbb{K}$ (зокрема $\mathbb{R}$, $\mathbb{C}$ або $\mathbb{F}_p$) для будь-яких попарно різних $x_0, \dots, x_n \in \mathbb{K}$ і будь-яких $y_0, \dots, y_n \in \mathbb{K}$ існує <strong>єдиний</strong> многочлен $L_n(x)$ степеня $\deg L_n \le n$, такий що $L_n(x_i) = y_i$ для всіх $i = 0, \dots, n$. Він записується як:</p>
+            <p>Над довільним полем $\mathbb{K}$ (зокрема $\mathbb{R}$, $\mathbb{C}$ або $\mathbb{F}_p$) для будь-яких попарно різних $x_0, \dots, x_n \in \mathbb{K}$ і будь-яких $y_0, \dots, y_n \in \mathbb{K}$ існує <strong>єдиний</strong> многочлен $L_n(x)$ степеня $\deg L_n \le n$, такий, що $L_n(x_i) = y_i$ для всіх $i = 0, \dots, n$. Він записується як:</p>
             <div class="math-display">$$L_n(x) = \sum_{i=0}^{n} y_i\, l_i(x).$$</div>
           </div>
 
@@ -1254,7 +1328,7 @@
           <p class="cond-note">У кожній теоремі вище немає «зайвих слів» — варто зламати бодай одну умову, і конструкція розсипається:</p>
           <div class="theorem-box">
             <div class="theorem-label">Перевірка меж застосовності</div>
-            <p><strong>1. Збіг вузлів ($x_i = x_j$):</strong> у знаменнику з’являється $0$, задача або суперечлива ($y_i \neq y_j$), або недовизначена ($y_i = y_j$ — тоді потрібна інтерполяція Ерміта із похідною).</p>
+            <p><strong>1. Збіг вузлів ($x_i = x_j$):</strong> у знаменнику з’являється $0$, задача або суперечлива ($y_i \neq y_j$), або недовизначена ($y_i = y_j$ — повтор можна вилучити або, якщо відома похідна, застосувати інтерполяцію Ерміта).</p>
             <p><strong>2. Зняття обмеження $\deg L_n \le n$:</strong> єдиність втрачається, бо для довільного $c \neq 0$ многочлен $L_n(x) + c\,\omega_{n+1}(x)$ дає ті самі значення у вузлах.</p>
             <p><strong>3. Заміна поля $\mathbb{F}_p$ на кільце $\mathbb{Z}_m$ зі складеним $m$:</strong> якщо $\gcd(x_i - x_j, m) > 1$, оберненого елемента $(x_i - x_j)^{-1} \bmod m$ не існує — і ділення неможливе.</p>
           </div>
@@ -1263,7 +1337,7 @@
         <!-- 8 -->
         <section class="theory-section" id="th-8">
           <h2>8. Порівняння з формою Ньютона</h2>
-          <p>Оскільки поліном єдиний, форми Лагранжа й Ньютона описують <strong>одну й ту саму криву</strong>, але відрізняються обчислювальним зручністю:</p>
+          <p>Оскільки поліном єдиний, форми Лагранжа й Ньютона описують <strong>одну й ту саму криву</strong>, але відрізняються обчислювальною зручністю:</p>
           <p class="cond-note">У формі Лагранжа додавання нового вузла $(x_{n+1}, y_{n+1})$ змушує <strong>перераховувати всі базисні поліноми $l_i(x)$ заново</strong>. У формі Ньютона через розділені різниці до попереднього полінома просто дописується один новий доданок. Натомість Лагранж ідеально прозорий для аналізу залежності від $y_i$ і для відновлення секрету в одній точці $x=0$.</p>
         </section>
 
@@ -1279,7 +1353,7 @@
           <h2>10. Інтерполяція над скінченним полем $\mathbb{F}_p$ <button class="jump-link" onclick="goStage(7)">↗ Етап 7</button></h2>
           <div class="theorem-box">
             <div class="theorem-label">Теорема 4 (Фундамент схеми Шаміра)</div>
-            <p>Для простого числа $p$ множина залишків $\mathbb{F}_p = \{0, 1, \dots, p-1\}$ утворює поле. Секрет $S = P(0)$ випадкового полінома степеня $< k$ однозначно відновлюється за <strong>будь-якими $k$ частками</strong> $(x_i, y_i)$:</p>
+            <p>Для простого числа $p$ множина залишків $\mathbb{F}_p = \{0, 1, \dots, p-1\}$ утворює поле. Нехай координати $x_i$ ненульові й попарно різні, а всі коефіцієнти при степенях від 1 до $k-1$ обираються незалежно й рівномірно з поля. Секрет $S = P(0)$ випадкового полінома степеня $< k$ однозначно відновлюється за <strong>будь-якими $k$ частками</strong> $(x_i, y_i)$:</p>
             <div class="math-display">$$S = L_{k-1}(0) \equiv \sum_{i=1}^{k} y_i \left(\prod_{j \neq i} (-x_j)\right) \left(\prod_{j \neq i}(x_i - x_j)\right)^{-1} \pmod{p}.$$</div>
           </div>
           <p class="cond-note">Жодні $k - 1$ часток не дають жодної інформації про $S$: для кожного гіпотетичного $S' \in \mathbb{F}_p$ існує рівно один многочлен степеня $< k$, що проходить через відомі $k - 1$ точок та $(0, S')$.</p>
@@ -1288,9 +1362,9 @@
         <!-- 11 -->
         <section class="theory-section" id="th-11">
           <h2>11. Дивовижні приклади</h2>
-          <p><strong>1. Феномен Рунге:</strong> нескінченно гладка функція $1/(1+25x^2)$ розходиться при рівномірному збільшенні кількості вузлів на $[-1, 1]$ (дивіться Етап 4).</p>
+          <p><strong>1. Феномен Рунге:</strong> інтерполяція нескінченно гладкої функції $1/(1+25x^2)$ на рівномірних сітках не збігається рівномірно зі зростанням кількості вузлів на $[-1, 1]$ (дивіться Етап 4).</p>
           <p><strong>2. Пастка Фібоначчі:</strong> єдиний многочлен степеня $\le 5$ через шість перших чисел Фібоначчі $(1,1), (2,1), (3,2), (4,3), (5,5), (6,8)$ у точці $x=7$ дає <strong>$8$</strong>, а не $13$ (графічна перевірка — на Етапі 7).</p>
-          <p><strong>3. Криптографія без втрат точності:</strong> над $\mathbb{R}$ інтерполяція має похибку округлення; над $\mathbb{F}_p$ арифметика абсолютно точна — жодних `0.9999999999999998`, а секрет захищено інформаційно-теоретично.</p>
+          <p><strong>3. Криптографія без втрат точності:</strong> обчислення з float можуть мати похибку округлення; над $\mathbb{F}_p$ арифметика абсолютно точна — жодних `0.9999999999999998`, а секрет захищено інформаційно-теоретично.</p>
         </section>
       </div>
     </div>
@@ -1314,7 +1388,7 @@
         <div class="algo-step"><div class="algo-step-head"><span class="algo-num">3</span>Зовнішній цикл по $i$</div>Накопичувач $L = 0$. Для кожного вузла $i$ ініціалізуємо окремі змінні <code>num = 1</code> та <code>den = 1</code>.</div>
         <div class="algo-step"><div class="algo-step-head"><span class="algo-num">4</span>Внутрішній цикл ($j \neq i$)</div>Множимо <code>num *= (x* - x_j)</code> і <code>den *= (x_i - x_j)</code> окремо, не виконуючи ділення всередині циклу.</div>
         <div class="algo-step"><div class="algo-step-head"><span class="algo-num">5</span>Внесок вузла</div>Після внутрішнього циклу обчислюємо $l_i(x^*) = \text{num}/\text{den}$ і додаємо <code>y_i * l_i</code> до $L$.</div>
-        <div class="algo-step"><div class="algo-step-head"><span class="algo-num">6</span>Контроль суми ваг</div>Перевіряємо $\sum l_i(x^*) = 1$: для <code>Fraction</code> — рівно $1$, для <code>float</code> — відхилення порядку $10^{-14}$–$10^{-12}$.</div>
+        <div class="algo-step"><div class="algo-step-head"><span class="algo-num">6</span>Контроль суми ваг</div>Перевіряємо $\sum l_i(x^*) = 1$: для <code>Fraction</code> — рівно $1$, для <code>float</code> похибка залежить від розташування вузлів і точки обчислення.</div>
       </div>
 
       <div class="challenge-box">
@@ -1322,7 +1396,7 @@
         <p class="challenge-q">Порівняйте два варіанти внутрішнього циклу: <strong>(А)</strong> <code>li *= (x - xs[j]) / (xs[i] - xs[j])</code> та <strong>(Б)</strong> окремо множимо <code>num</code> і <code>den</code>, а ділимо <em>один раз</em> після циклу. Що зміниться при $n = 10$?</p>
         <div class="choice-list" id="s6QChoices">
           <button class="choice-btn" data-ok="0" data-msg="У світі ідеальних чисел — так, але на процесорі та в модульній арифметиці різниця принципова.">Нічого, результат математично й технічно однаковий.</button>
-          <button class="choice-btn" data-ok="1" data-msg="Точно! Варіант (Б) виконує лише n+1 ділень замість n(n+1), краще тримає точність (float і Fraction) і дозволяє у полі 𝔽ₚ замінити ділення одним викликом pow(den, -1, p).">Варіант (Б) виконує в $n$ разів менше ділень, зменшує накопичення похибки і прямо переноситься у $\mathbb{F}_p$ через <code>pow(den, -1, p)</code>.</button>
+          <button class="choice-btn" data-ok="1" data-msg="Точно! Варіант (Б) виконує лише n+1 ділень замість n(n+1), не гарантує меншої похибки для float (Fraction працює точно з раціональними даними) і дозволяє у полі 𝔽ₚ замінити ділення одним викликом pow(den, -1, p).">Варіант (Б) виконує в $n$ разів менше ділень, не завжди зменшує похибку і прямо переноситься у $\mathbb{F}_p$ через <code>pow(den, -1, p)</code>.</button>
         </div>
         <div class="feedback" id="s6QFb"></div>
       </div>
@@ -1335,7 +1409,7 @@
       </div>
 
       <div class="code-panel active" id="layer1">
-        <p style="font-size:0.9rem; color:var(--text-muted); margin:6px 0;">Найкоротший варіант для розуміння подвійного циклу. Запитання: у яких двох ситуаціях він впаде з помилкою? <em>(Відповідь: дублікат $x_i = x_j$ або різна довжина масивів.)</em></p>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin:6px 0;">Найкоротший варіант для розуміння подвійного циклу. Запитання: у яких двох ситуаціях він впаде з помилкою? <em>(Відповідь: дублікат $x_i = x_j$ або масив ys коротший за xs.)</em></p>
         <div class="code-wrap">
           <div class="code-header"><span>lagrange_basic.py</span><button class="copy-btn" data-copy="code1">Копіювати код</button></div>
 <pre class="py-code" id="code1">def lagrange_basic(xs, ys, x_star):
@@ -1509,7 +1583,7 @@ print("Відновлений секрет S =", lagrange_mod_p([1, 2, 4], [1, 1
 
       <div class="control-group" style="margin-top:16px; background:var(--bg-theorem); border-color:#c6d7d3;">
         <strong style="color:var(--accent);">Частина Б. Живий стенд Шаміра у скінченному полі $\mathbb{F}_p$ (поріг $k = 3$)</strong>
-        <p style="font-size:0.86rem; color:var(--text-muted); margin:5px 0 10px;">Над $\mathbb{R}$ часткові ключі дають витік інформації про масштаб секрету. У реальній криптографії все рахують за простим модулем $p$. Секрет $S = 11$, многочлен $P(x) = 11 + 5x + 2x^2 \pmod p$. Оберіть модуль і позначте частки!</p>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin:5px 0 10px;">Над $\mathbb{R}$ часткові ключі не мають гарантії повної секретності. Цей навчальний приклад має фіксовані коефіцієнти й не призначений для захисту даних. Секрет $S = 11$, многочлен $P(x) = 11 + 5x + 2x^2 \pmod p$. Оберіть модуль і позначте частки!</p>
         <div class="input-row" style="margin-top:0;">
           <label for="shamirMod"><strong>Модуль $p$:</strong></label>
           <select id="shamirMod" class="ui-select">
@@ -1528,7 +1602,7 @@ print("Відновлений секрет S =", lagrange_mod_p([1, 2, 4], [1, 1
       <div class="lab-grid" style="margin-top:10px;">
         <div>
           <div class="challenge-box" style="margin-top:0;">
-            <span class="challenge-tag">Бліц-пастка Brilliant</span>
+            <span class="challenge-tag">Перевір свою гіпотезу</span>
             <p class="challenge-q">Побудовано єдиний многочлен $L_5(x)$ степеня $\le 5$ через шість перших чисел Фібоначчі: $(1,1), (2,1), (3,2), (4,3), (5,5), (6,8)$. Чому дорівнює <strong>$L_5(7)$</strong>?</p>
             <div class="choice-list" id="t7FibChoices">
               <button class="choice-btn" data-ok="0" data-msg="13 — це сьоме число Фібоначчі, але поліном 5-го степеня не знає рекурентного правила! Погляньте на графік праворуч.">$13$</button>
@@ -1541,8 +1615,8 @@ print("Відновлений секрет S =", lagrange_mod_p([1, 2, 4], [1, 1
         <div class="canvas-box">
           <canvas id="canvasFib" width="540" height="300"></canvas>
           <div class="canvas-legend">
-            <span><span class="legend-line" style="background:#214e4a;"></span>$L_5(x)$</span>
-            <span><span class="legend-dot" style="background:#b43c32;"></span>Точки Фібоначчі (1–6)</span>
+            <span><span class="legend-line" style="background:#3156c9;"></span>$L_5(x)$</span>
+            <span><span class="legend-dot" style="background:#c73942;"></span>Точки Фібоначчі (1–6)</span>
             <span><span class="legend-dot" style="background:#256f49;"></span>$L_5(7) = 8$ (після перевірки)</span>
           </div>
         </div>
@@ -1555,7 +1629,7 @@ print("Відновлений секрет S =", lagrange_mod_p([1, 2, 4], [1, 1
         <p class="challenge-q">Інженер отримав <strong>25 рівномірних вимірювань</strong> профілю крила літака на $[0, 10]$. Чому будувати єдиний поліном $L_{24}(x)$ небезпечно?</p>
         <div class="choice-list" id="t7EngChoices">
           <button class="choice-btn" data-ok="0" data-msg="Може — теорема гарантує точне проходження через усі 25 вузлів. Небезпека виникає між ними.">Поліном 24-го степеня не може пройти через 25 точок.</button>
-          <button class="choice-btn" data-ok="1" data-msg="Саме так! На практиці у таких задачах використовують кускові сплайни або вузли Чебишова, а не високий глобальний поліном на рівномірній сітці.">Через явище Рунге на краях крила виникнуть величезні паразитні осциляції між вузлами (плюс нестійкість обчислень).</button>
+          <button class="choice-btn" data-ok="1" data-msg="Саме так! На практиці у таких задачах використовують кускові сплайни або вузли Чебишова, а не високий глобальний поліном на рівномірній сітці.">Через явище Рунге на краях крила можуть виникнути значні паразитні осциляції між вузлами (плюс нестійкість обчислень).</button>
           <button class="choice-btn" data-ok="0" data-msg="Формула Лагранжа теоретично діє для будь-якого скінченного степеня n.">Формула Лагранжа працює лише для степенів не вище 4.</button>
         </div>
         <div class="feedback" id="t7EngFb"></div>
@@ -1571,7 +1645,7 @@ print("Відновлений секрет S =", lagrange_mod_p([1, 2, 4], [1, 1
 </main>
 
 <footer class="site-footer">
-  Індуктивна лабораторія: Інтерполяційний поліном Лагранжа · Методика В. І. Арнольда та Discovery Learning · Автор: Roman Zahoruiko · Автономний HTML5-модуль
+  Роман Загоруйко · Матеріали для читання · <a href="https://brilliant.org/wiki/lagrange-interpolation/">Brilliant</a> · <a href="https://www.mathros.net.ua/interpoljacijni-formuly-lagranzha-dlja-nerivnoviddalenyh-vuzliv-interpoljacii.html">MathRos</a>
 </footer>
 
 <script>
@@ -1657,7 +1731,7 @@ print("Відновлений секрет S =", lagrange_mod_p([1, 2, 4], [1, 1
   }
 
   function fmt(v, d = 3) {
-    if (!Number.isFinite(v)) return '∞';
+    if (!Number.isFinite(v)) return '—';
     if (Math.abs(v) < 1e-10) return '0';
     return Number(v.toFixed(d)).toString();
   }
@@ -1678,675 +1752,407 @@ print("Відновлений секрет S =", lagrange_mod_p([1, 2, 4], [1, 1
     }
   }
 
-  /* ================== CANVAS HELPERS (DPR-SAFE) ================== */
-  function setupCanvas(canvas, logicalW, logicalH) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    if (canvas.width !== Math.round(logicalW * dpr) || canvas.height !== Math.round(logicalH * dpr)) {
-      canvas.width = Math
-<div class="challenge-box" id="s2CheckBox">
-            <span class="challenge-tag">Перевірка конструкції</span>
-            <p class="challenge-q">Яким має бути <strong>знаменник</strong> у формулі другого перемикача $l_1(x)$ для тих самих нерівновіддалених вузлів $(-1, 1, 4)$?</p>
-            <div class="choice-list" id="s2Q2Choices">
-              <button class="choice-btn" data-ok="0" data-msg="Це знаменник для l₀(x), де підставляється x₀ = −1.">$(-1 - 1)(-1 - 4) = 10$</button>
-              <button class="choice-btn" data-ok="1" data-msg="Точно! У знаменник завжди підставляємо «свій» вузол x₁ = 1, щоб при x = x₁ дріб дав рівно 1.">$(1 - (-1))(1 - 4) = -6$</button>
-              <button class="choice-btn" data-ok="0" data-msg="Тоді дріб не скоротиться до 1 у точці x₁ = 1. Зверніть увагу на знак!">$(4 - (-1))(4 - 1) = 15$</button>
-            </div>
-            <div class="feedback" id="s2Q2Fb"></div>
-          </div>
-        </div>
+const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)], val=id=>Number($(id).value)
+const blue='#3156c9',red='#c73942',green='#256f49',gold='#ce7613'
+function show(id,on=true){$(id).style.display=on?'block':'none'}
+function feedback(id,msg,type='info'){const el=$(id);el.textContent=msg;el.className=msg?'feedback show '+type:'feedback';el.setAttribute('role','status')}
+function plot(id,a,b,c,d){
+ const el=$(id),w=el.clientWidth||540,h=Math.max(260,Math.min(430,w*.68)),r=Math.min(2,window.devicePixelRatio||1)
+ el.style.height=h+'px';el.width=w*r;el.height=h*r
+ const g=el.getContext('2d');g.scale(r,r)
+ const X=x=>44+(x-a)*(w-60)/(b-a),Y=y=>h-32-(y-c)*(h-48)/(d-c)
+ const step=t=>{let u=10**Math.floor(Math.log10(t));return u*[1,2,5,10].find(k=>k*u>=t)}
+ function line(x,y,u,v,color,width=1){g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
+ g.font='12px system-ui';g.fillStyle='#526585';g.textAlign='center'
+ const dx=step((b-a)*48/(w-60)),dy=step((d-c)*34/(h-48))
+ for(let x=Math.ceil(a/dx)*dx;x<=b;x+=dx){line(X(x),16,X(x),h-32,x?'#e0e7f4':'#8093b6');g.fillText(fmt(x),X(x),h-12)}
+ g.textAlign='right'
+ for(let y=Math.ceil(c/dy)*dy;y<=d;y+=dy){line(44,Y(y),w-16,Y(y),y?'#e0e7f4':'#8093b6');g.fillText(fmt(y),39,Y(y)+4)}
+ function curve(f,color=blue,dash=false,width=2.6){
+ g.save();g.beginPath();g.rect(44,16,w-60,h-48);g.clip();g.beginPath();g.strokeStyle=color;g.lineWidth=width
+ if(dash)g.setLineDash([6,5])
+ for(let i=0;i<=900;i++){let x=a+i*(b-a)/900;g.lineTo(X(x),Y(f(x)))}g.stroke();g.restore()}
+ function dot(x,y,color=red,label=''){if(x<a||x>b||y<c||y>d)return
+ g.beginPath();g.arc(X(x),Y(y),5.6,0,7);g.fillStyle=color;g.fill();g.strokeStyle='white';g.lineWidth=1.7;g.stroke()
+ if(label){g.fillStyle='#162e59';g.textAlign=x>a+.7*(b-a)?'right':'left';g.fillText(label,X(x)+(g.textAlign==='right'?-7:7),Y(y)+(Y(y)<30?19:-9))}}
+ return {X,Y,curve,dot,point(e){let z=el.getBoundingClientRect();return [a+(e.clientX-z.left-44)*(b-a)/(w-60),c+(h-32-e.clientY+z.top)*(d-c)/(h-48)]}}
+}
+let stage=8,third=false,quad=false,fib=false,mode='custom',grid='uniform'
+function draw1(){
+ const k=val('s1k'),a=val('s1a'),c=val('s1c'),p=plot('canvasS1',-.6,5.6,-3,22)
+ for(const v of ['k','a','c'])$('s1'+v+'Val').textContent=val('s1'+v).toFixed(2)
+ const base=t=>1+t+a*t*(t-2)
+ $('s1StatusLine').textContent='y(2) = '+fmt(1+2*k)+' · ціль 3'+(k===1?' ✓':'')
+ $('s1StatusQuad').textContent='y(5) = '+fmt(base(5))+' · ціль 18'+(a===.8?' ✓':'')
+ if(quad&&a===.8)show('s1Q2Box')
+ if(quad&&c)p.curve(base,gold,true)
+ p.curve(t=>quad?base(t)+c*t*(t-2)*(t-5):1+k*t)
+ p.dot(0,1,red,'(0, 1)');p.dot(2,3,red,'(2, 3)');if(third)p.dot(5,18,red,'(5, 18)')
+}
+$('s1AddThirdBtn').onclick=()=>{third=true;show('s1Q1Box');draw1()}
+function draw2(){
+ let u=val('s2z1'),v=val('s2z2'),k=val('s2C'),xs=[-1,1,4],i=mode==='custom'?0:+mode[1]
+ for(const id of ['s2z1','s2z2','s2C'])$(id+'Val').textContent=fmt(val(id))
+ if(mode!=='custom'){[u,v]=xs.filter((_,j)=>j!==i);k=1/((xs[i]-u)*(xs[i]-v))}
+ const f=x=>k*(x-u)*(x-v),ys=xs.map(f),p=plot('canvasS2',-2,5,Math.min(-.6,...ys)-.2,Math.max(1.4,...ys)+.2)
+ p.curve(f);xs.forEach((x,j)=>{p.dot(x,+(i===j),i===j?green:red);$('s2P'+j).textContent='P('+x+') = '+fmt(f(x))})
+ $('s2FormulaOut').textContent='P(x) = '+fmt(k,5)+[u,v].map(z=>' (x '+(z<0?'+ ':'− ')+Math.abs(z)+')').join('')
+ feedback('s2SuccessFb',mode==='custom'&&ys.every((y,j)=>Math.abs(y-+(j===0))<1e-7)?'Правильно! Значення у вузлах дорівнюють 1, 0, 0.':'','ok')
+ all('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode))
+}
+$('s2AutoBtn').onclick=()=>{$('s2z1').value=1;$('s2z2').value=4;$('s2C').value=.1;mode='custom';draw2()}
+all('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;draw2()})
+for(const id of ['s1k','s1a','s1c','s2z1','s2z2','s2C'])$(id).oninput=()=>{if(stage===1){if(id==='s1a'&&val(id)!==.8){show('s1Q2Box',false);$('s1c').value=0}draw1()}else{mode='custom';draw2()}}
+const nodes=arr=>arr.map(([x,y])=>({x,y}))
+const presets={presetDefault:[[-2,1],[0,3],[1,-1],[3,2]],presetMathros2:[[1,1],[2,4],[4,16]],presetMathros3:[[0,0],[1,1],[3,27],[4,64]],presetClose:[[-2,1],[0,3],[.05,-1],[3,2]]}
+let pts=nodes(presets.presetDefault),drag=-1,chart,bounds,trace=null
+const clamp=(x,l,h)=>Math.max(l,Math.min(h,x))
+function fields(){
+ $('s3NodesList').innerHTML=pts.map(({x,y},i)=>'<div>P'+i+' '+['x','y'].map(k=>'<label>'+k+' <input type="number" step="any" data-idx="'+i+'" data-key="'+k+'" value="'+pts[i][k]+'"></label>').join('')+'</div>').join('')
+ all('[data-idx]').forEach(el=>el.onchange=()=>{
+ let i=+el.dataset.idx,k=el.dataset.key,v=el.valueAsNumber
+ if(!Number.isFinite(v)||Math.abs(v)>1000||(k==='x'&&pts.some((z,j)=>i!==j&&Math.abs(z.x-v)<.00001))){el.value=pts[i][k];$('s3Stats').textContent='Введи число від −1000 до 1000. Вузли x мають бути різними.';return}
+ pts[i][k]=v;draw3()})
+}
+function draw3(){
+ const x=val('s3ProbeX'),ys=pts.map(z=>z.y),xs=pts.map(z=>z.x)
+ if(drag<0)bounds=[Math.min(-3,...xs)-.3,Math.max(4.5,...xs)+.3,Math.min(-3,...ys)-1,Math.max(5,...ys)+1]
+ const p=chart=plot('canvasS3',...bounds),f=t=>lagrangeEval(pts,t)
+ if($('s3ShowAllBasis').checked||$('s3ShowBasis').checked)pts.forEach((z,i)=>{
+ if($('s3ShowAllBasis').checked||i===2)p.curve(t=>lagrangeBasis(pts,i,t),['#9654a4','#1485a8',green,'#cf6738'][i],true,1.7)})
+ p.curve(f)
+ p.dot(x,f(x),gold);pts.forEach((z,i)=>p.dot(z.x,z.y,i?blue:red,'P'+i))
+ $('s3ProbeVal').textContent=fmt(x);$('s3Stats').textContent='L('+fmt(x)+') = '+fmt(f(x),5)+' · Σ lᵢ = '+fmt(lagrangeDetails(pts,x).sumW,8)+(f(x)<bounds[2]||f(x)>bounds[3]?' · точка поза шкалою':'')
+}
+Object.keys(presets).forEach(id=>$(id).onclick=()=>{pts=nodes(presets[id]);fields();draw3()})
+for(const id of ['s3ShowAllBasis','s3ShowBasis','s3ProbeX'])$(id).oninput=draw3
+const canvas=$('canvasS3')
+canvas.onpointerdown=e=>{const [x,y]=chart.point(e);let best=21;pts.forEach((z,i)=>{let dist=Math.hypot(chart.X(x)-chart.X(z.x),chart.Y(y)-chart.Y(z.y));if(dist<best){best=dist;drag=i}});if(drag>=0)canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{if(drag<0)return
+ let [x,y]=chart.point(e);x=+clamp(x,bounds[0],bounds[1]).toFixed(2);y=+clamp(y,bounds[2],bounds[3]).toFixed(2)
+ if(!pts.some((z,j)=>j!==drag&&Math.abs(x-z.x)<.01))pts[drag].x=x
+ pts[drag].y=y;fields();draw3()}
+canvas.onlostpointercapture=()=>{drag=-1;draw3()}
+const runge=x=>1/(1+25*x*x)
+function draw4(){
+ let n=val('s4N');$('s4NVal').textContent=n
+ const make=cheb=>Array.from({length:n},(_,i)=>{const x=cheb?Math.cos(Math.PI*(2*i+1)/(2*n)):2*i/(n-1)-1;return {x,y:runge(x)}})
+ const u=make(false),v=make(true),z=grid==='uniform'?u:v
+ const sample=Array.from({length:2001},(_,i)=>i/1000-1)
+ const err=q=>Math.max(...sample.map(x=>Math.abs(lagrangeEval(q,x)-runge(x))))
+ $('s4ErrUniform').textContent='Рівномірні · max |Δ| ≈ '+fmt(err(u),5)
+ $('s4ErrCheb').textContent='Чебишов · max |Δ| ≈ '+fmt(err(v),5)
+ let vals=sample.map(x=>lagrangeEval(z,x)),lo=Math.min(0,...vals),hi=Math.max(1,...vals),auto=$('s4AutoY').checked
+ const p=plot('canvasS4',-1.04,1.04,auto?lo-.1*(hi-lo):-.25,auto?hi+.1*(hi-lo):1.25)
+ p.curve(runge);p.curve(x=>Math.abs(x)>1?NaN:lagrangeEval(z,x),red);z.forEach(t=>p.dot(t.x,t.y,gold))
+ $('s4OffscreenNote').textContent='Частина кривої поза шкалою. Увімкни автомасштаб.'
+ show('s4OffscreenNote',!auto&&(lo<-.25||hi>1.25))
+}
+$('s4N').oninput=$('s4AutoY').onchange=draw4
+$('s4Jump15').onclick=()=>{$('s4N').value=15;draw4()}
+all('[data-grid]').forEach(b=>b.onclick=()=>{grid=b.dataset.grid;all('[data-grid]').forEach(t=>t.classList.toggle('active',t===b));draw4()})
+function draw6(){
+ const x=$('t6XInput').valueAsNumber,body=document.querySelector('#t6TraceTable tbody'),foot=document.querySelector('#t6TraceTable tfoot')
+ if(!Number.isFinite(x)||Math.abs(x)>1e6){body.innerHTML='<tr><td colspan="7">Введи число від −10⁶ до 10⁶.</td></tr>';foot.innerHTML='';return}
+ const res=lagrangeDetails(trace||pts,x)
+ body.innerHTML=res.rows.map(z=>'<tr>'+[z.i,z.x,z.y,z.num,z.den,z.li,z.term].map(v=>'<td class="num">'+fmt(v,7)+'</td>').join('')+'</tr>').join('')
+ foot.innerHTML='<tr><th colspan="5">Сума ваг і значення L('+fmt(x)+')</th><th>'+fmt(res.sumW,9)+'</th><th>'+fmt(res.total,7)+'</th></tr>'
+}
+function sync(){trace=null;$('t6XInput').value=val('s3ProbeX');draw6()}
+$('t6SyncBtn').onclick=sync
+$('t6Mr1Btn').onclick=()=>{trace=nodes(presets.presetMathros2);$('t6XInput').value=3;draw6()}
+$('t6Mr2Btn').onclick=()=>{trace=nodes(presets.presetMathros3);$('t6XInput').value=2;draw6()}
+$('t6XInput').oninput=()=>{let x=$('t6XInput').valueAsNumber;if(!trace&&x>=-3&&x<=4.5)$('s3ProbeX').value=x;draw6()}
+all('[data-ctab]').forEach(b=>b.onclick=()=>{all('[data-ctab]').forEach(t=>t.classList.toggle('active',t===b));all('.code-panel').forEach(t=>t.classList.toggle('active',t.id===b.dataset.ctab))})
+all('[data-copy]').forEach(b=>b.onclick=async()=>{let el=$(b.dataset.copy);try{await navigator.clipboard.writeText(el.textContent);b.textContent='Скопійовано'}catch{let r=document.createRange();r.selectNodeContents(el);let s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Виділено · Ctrl+C'}setTimeout(()=>b.textContent='Копіювати код',2500)})
+function shares(){
+ const p=val('shamirMod'),box=$('shamirShares'),arr=[1,2,3,4,5].map(x=>({x,y:mod(11+5*x+2*x*x,p)}))
+ box.innerHTML=arr.map(t=>'<label class="share-chip"><input type="checkbox"> ('+t.x+', '+t.y+')</label>').join('')
+ box.onchange=()=>{
+ const chosen=all('#shamirShares input').map((el,i)=>{el.parentElement.classList.toggle('checked',el.checked);return el.checked?arr[i]:null}).filter(Boolean)
+ const tag=p===15?'Модуль 15 не утворює поля. ':''
+ if(chosen.length<3)return feedback('shamirOut',tag+'Обрано '+chosen.length+' з потрібних 3 часток.')
+ const r=lagrangeModP(chosen,0,p)
+ feedback('shamirOut',tag+(r.ok?'P(0) = '+r.value+' (mod '+p+'). Сума ваг = '+r.sumW+'.':'Ділення неможливе. НСД('+r.den+', '+p+') = '+r.g+'.'),r.ok?(p===15?'info':'ok'):'err')
+ };box.onchange()
+}
+$('shamirMod').onchange=shares
+for (let i of [1,2]){const id='t7z'+i;$(id+'Btn').onclick=()=>{let x=$(id+'Ans').valueAsNumber,ok=Math.abs(x-(i===1?3:13))<1e-6;feedback(id+'Fb',ok?(i===1?'Правильно! T(2) = 3 °C.':'Правильно! S = 13.'):'Перевір значення та знаки ваг у підказці.',ok?'ok':'err')}}
+function draw7(){let p=plot('canvasFib',.6,7.35,-1,14),z=[1,1,2,3,5,8].map((y,i)=>({x:i+1,y}))
+ p.curve(x=>x>(fib?7:6)?NaN:lagrangeEval(z,x));z.forEach(t=>p.dot(t.x,t.y));if(fib)p.dot(7,8,green,'(7, 8)')}
+all('.choice-btn').forEach(b=>b.onclick=()=>{
+ const id=b.parentElement.id.replace('Choices',''),ok=b.dataset.ok==='1'
+ b.parentElement.querySelectorAll('button').forEach(t=>t.classList.remove('correct','wrong'));b.classList.add(ok?'correct':'wrong')
+ feedback(id+'Fb',b.dataset.msg,ok?'ok':'err')
+ if(id==='s1Q1'&&ok){quad=true;show('s1StepA',false);show('s1StepB');draw1()}
+ if(id==='s1Q2'&&ok)show('s1CubicWrap')
+ if(id==='s4Q'){$('s4N').disabled=$('s4Jump15').disabled=false;show('s4LockHint',false)}
+ if(id==='t7Fib'){fib=true;draw7()}
+})
+const lessons=[
+['Що означає точка?', 'Датчик записав пару (2, 3). Перше число показує час у секундах, друге — висоту в метрах. Якою була висота через 2 секунди?', ['2 м','3 м','5 м'],1,'Від точки проведи погляд ліворуч до вертикальної осі.','Через 2 секунди висота становила 3 метри. Запишемо це як f(2) = 3. Літера f позначає правило, яке ставить часу у відповідність висоту.',['2 — це час. Яке число відповідає висоті?','','Час і висоту вимірюють у різних одиницях. Додавати їх тут не потрібно.']],
+['Як влучити в обидві точки?', 'На старті висота дорівнює 1 м. Припустімо, щосекунди вона збільшується на однакове число метрів. Зміни приріст повзунком, щоб пряма пройшла через обидві точки.',[0,2,.25,.25,'Приріст за секунду, м'],1,'Від 1 до 3 метрів за 2 секунди. Поділи зміну висоти на час.','За секунду додається 1 м. На графіку горизонтальну координату позначаємо x. Правило має вигляд f(x) = 1 + x, де x — час. Найбільший степінь x тут дорівнює 1.'],
+['Чи вистачить прямої?', 'З’явився третій запис. Через 4 секунди датчик показує 9 м. Яку висоту передбачає попередня модель f(x) = 1 + x при x = 4?',null,5,'Заміни x числом 4 у виразі 1 + x.','Отримали 5 м замість 9 м. Треба додати 4 м у третій точці, зберігши перші дві.','9 — показ датчика. Обчисли прогноз прямої.'],
+['Як зберегти перші дві точки?', 'Додамо до прямої поправку. Вона має дорівнювати нулю і при x = 0, і при x = 2. Який вираз підійде?', ['x','x − 2','x(x − 2)'],2,'Добуток дорівнює нулю, якщо хоча б один множник дорівнює нулю.','При x = 0 маємо 0·(−2) = 0. При x = 2 маємо 2·0 = 0. Саме так множник (x − a) забезпечує нуль у точці a.',['При x = 2 отримаємо 2. Друга точка зрушить.','При x = 0 одержимо −2. Перша точка зрушить.','']],
+['Зігни пряму', 'Змінюй коефіцієнт a у виразі 1 + x + a·x(x − 2). Доможися висоти 9 м через 4 секунди. Що відбувається з першими двома точками?', [0,1,.1,0,'Коефіцієнт a'],.5,'При x = 4 маємо 5 + a·4·2. Для поправки 4 потрібно 8a = 4.','Перші точки залишаються на місці. Розкриємо дужки. 1 + x + 0,5x² − x = 1 + 0,5x². Найвищий степінь тепер 2. Графік такого полінома — парабола.'],
+['Що було між вимірами?', 'Датчик мовчав при x = 1. Обчисли за параболою 1 + 0,5x² прогноз висоти в цей момент.',null,1.5,'Спершу піднеси 1 до квадрата. Потім помнож на 0,5 і додай 1.','Це інтерполяція. За відомими значеннями ми оцінили проміжне. Справжню висоту в цей момент датчик не вимірював.'],
+['Залиш одну точку активною', 'Назвемо моменти вимірювання вузлами. Маємо вузли 0, 2 і 4. Побудуй вираз, який дає нуль у крайніх вузлах, але не в середньому.', ['x(x − 2)','x(x − 4)','(x − 2)(x − 4)'],1,'Для нуля в точці 4 потрібен множник (x − 4). Який множник дасть нуль у точці 0?','У середньому вузлі маємо 2·(2 − 4) = −4. Тепер потрібно перетворити −4 на 1.',['Цей добуток дає нуль при x = 2, де нам потрібне ненульове значення.','','При x = 0 виходить (−2)·(−4) = 8.']],
+['Звідки береться знаменник?', 'У середньому вузлі чисельник x(x − 4) дорівнює −4. На яке число його треба поділити, щоб отримати 1?',null,-4,'Потрібно, щоб −4, поділене на твоє число, дорівнювало 1.','Отримали ℓ₁(x) = x(x − 4)/(−4). Його значення у вузлах — 0, 1, 0. Індекси рахуємо від нуля, тому середній вузол має номер 1.','При діленні −4 на 4 вийде −1. Врахуй знак.'],
+['Керуй лише однією висотою', 'Такий поліном називають базисним. Перша та остання висоти вже задані. Зміни множник b перед ℓ₁(x), щоб у середньому вузлі отримати висоту 3.',[0,6,.5,1,'Множник b'],3,'У середньому вузлі ℓ₁(2) = 1. Отже, доданок b·ℓ₁(2) дорівнює b.','Так само будуються ℓ₀ і ℓ₂. Кожен дає 1 у своєму вузлі та 0 в інших. Сума 1·ℓ₀ + 3·ℓ₁ + 9·ℓ₂ відтворює всі три висоти.'],
+['Чи працює це з іншими вузлами?', 'Перейдемо до вузлів −1, 1 і 4. Для середнього вузла чисельник дорівнює (x + 1)(x − 4). Обчисли знаменник самостійно.',null,-6,'Підстав у чисельник свій вузол x = 1.','(1 + 1)(1 − 4) = 2·(−3) = −6. Відстані між вузлами різні, але правило залишилось тим самим.'],
+['Як записати багато множників?', 'Позначимо вузли x₀, x₁, …, xₙ. Індекс i позначає обраний вузол, j перебирає решту. Знак ∏ означає добуток. Для кожного j множимо на (x − xⱼ)/(xᵢ − xⱼ). Чому в добутку пропускаємо j = i?', ['Інакше знаменник міститиме 0','Бо i завжди дорівнює 0','Бо всі вузли рівновіддалені'],0,'Підстав j = i у різницю xᵢ − xⱼ.','Для кожного чужого вузла беремо один множник. Чисельник створює нулі, знаменник дає одиницю у своєму вузлі.',['','Номер i можна обирати довільно.','Пригадай останній приклад із кроками 2 і 3.']],
+['Як із частин отримати ціле?', 'Нехай yᵢ — виміряна висота у вузлі xᵢ. Знак Σ означає суму. Кожен доданок yᵢℓᵢ(x) відповідає за одну висоту. Що залишиться від суми при x = x₂?', ['Усі висоти разом','Лише y₂','Завжди 1'],1,'Кожен чужий базисний поліном у цьому вузлі дорівнює нулю.','Це формула Лагранжа. n + 1 різних вузлів дають поліном степеня не вище n. Кожен ℓᵢ містить n лінійних множників.',['Внески чужих вузлів зануляються.','','Одиницю дає ℓ₂, але вона множиться на y₂.']],
+['Чому потрібне обмеження степеня?', 'До параболи додали c·x(x − 2)(x − 4). Зміни c так, щоб при x = 1 висота стала 3 м. Стеж за трьома виміряними точками.',[-.5,.5,.1,0,'Коефіцієнт c'],.5,'При x = 1 поправка дорівнює c·1·(−1)·(−3) = 3c. Маємо 1,5 + 3c = 3.','Через ті самі точки проходять різні криві. Коли c ≠ 0, новий поліном має степінь 3. Далі перевіримо єдиність серед поліномів степеня не вище 2.'],
+['Доведи єдиність', 'Припустімо, що два поліноми P і Q степеня не вище 2 збігаються в трьох вузлах. Їхня різниця R = P − Q там дорівнює нулю. Кожен різний корінь дає окремий лінійний множник. Що це означає для R?', ['R має степінь 3','R всюди дорівнює нулю','R дорівнює 1'],1,'Віднімання не підвищує степінь. Ненульовий поліном степеня до 2 має не більше двох різних коренів.','Для n + 1 різних вузлів доведення таке саме. Різниця має щонайменше n + 1 корінь, а її степінь не перевищує n. Тому P і Q тотожно рівні.',['Різниця двох квадратичних поліномів не може містити x³.','','У кожному вузлі R дорівнює нулю.']],
+['Самостійна перевірка', 'Задані точки (1, 1), (2, 4), (4, 16). Обчисли L(3) для полінома степеня не вище 2. Можна помітити закономірність або знайти три ваги.',null,9,'При x = 3 ваги дорівнюють −1/3, 1 і 1/3. Помнож їх на відповідні висоти й додай.','Вийшло −1/3 + 4 + 16/3 = 9. Є й коротший доказ. Усі три точки лежать на y = x². За єдиністю це і є шуканий поліном.']
+]
+lessons.forEach((l,i)=>l.scene=i)
+function insert(where,scene,data){data.scene=scene;lessons.splice(where,0,data)}
+insert(1,15,['Одна точка. Яке найпростіше правило?','Відомо тільки, що f(2) = 3. Спробуй правило f(x) = c. Літера c означає одне й те саме число для будь-якого x. Перемісти горизонтальну пряму до виміру.',[0,5,.5,1,'Стала c'],3,'На горизонтальній прямій усі точки мають одну висоту.','Стала 3 — поліном степеня 0. Поліномом називають суму чисел, помножених на цілі невід’ємні степені x. Одного доданка також достатньо.'])
+insert(3,16,['Склади пряму з двох частин','Вираз A = (2 − x)/2 дає 1 на старті й 0 наприкінці. Вираз B = x/2 робить навпаки. Яка сума дає 1 при x = 0 і 3 при x = 2?',['3A + B','A + 3B','A + B'],1,'Підстав x = 0. Від суми залишиться лише множник перед A.','A + 3B = (2 − x)/2 + 3x/2 = 1 + x. Ми відновили пряму за двома висотами. Для трьох точок знадобляться три частини.',['Висоти переставлено місцями.','','При x = 2 маємо 0 + 1 замість 3.']])
+lessons.push(['Від формули до циклу','Вага — значення базисного полінома в точці обчислення. Для тих самих вузлів 1, 2, 4 обчислюємо вагу середнього вузла при x = 3. Перший множник уже враховано. Чисельник дорівнює 3 − 1 = 2, знаменник дорівнює 2 − 1 = 1. Власний вузол 2 пропускаємо. Якими стануть добутки після вузла 4?',['−2 і −2','−1 і −2','2 і 1'],0,'Помнож накопичений чисельник на (3 − 4), а знаменник на (2 − 4).','Вага дорівнює (−2)/(−2) = 1. Внутрішній цикл обчислює одну вагу, зовнішній додає внески всіх вузлів. Відкрий практикум Python, щоб побачити ці числа в таблиці.',['','Ти врахував лише останню різницю в чисельнику.','Це результат після першого вузла. Врахуй ще вузол 4.']])
+lessons.at(-1).scene=17
+function afterStep(prev,id,section,data){
+ data.scene=id;data.section=section
+ lessons.splice(lessons.findIndex(q=>q.scene===prev)+1,0,data)
+}
+lessons.forEach((q,j)=>q.section=j<4?'Точка і пряма':j<8?'Третій вимір':j<12?'Базисні поліноми':j<16?'Формула та доказ':'Самостійна робота')
+const lineSection='Точка і пряма',change='Третій вимір',parts='Базисні поліноми',space='Від поліномів до векторів',transfer='Нова задача · калібрування'
+afterStep(15,18,lineSection,['Чого ми ще не знаємо?','Датчик передав лише (2, 3). Синя пряма задає f(x) = 3, пунктирна — g(x) = 1 + x. Яку модель можна відкинути за цим записом?',['Синю','Пунктирну','Жодну'],2,'Підстав 2 в обидва правила.','Обидві моделі проходять через (2, 3). Одного виміру замало для вибору між ними. Додаймо вимір на старті.',['Синя дає 3 у будь-який момент, зокрема при x = 2.','1 + 2 = 3. Пунктир теж проходить через точку.','']])
+afterStep(18,19,lineSection,['Який вимір розрізнить моделі?','Можна замовити ще один вимір. Коли прогнози двох прямих відрізняються на 2 метри?',[0,2,.5,2,'Час у секундах'],0,'Веди повзунок ліворуч і стеж за відстанню між точками.','На старті перша модель дає 3 м, друга — 1 м. Датчик зафіксував 1 м, тому стала модель не підходить.'])
+afterStep(1,20,lineSection,['Перевір себе на інших числах','Нова платформа піднялася з 2 м до 8 м за 3 секунди. На скільки метрів за секунду вона піднімалась за умови сталого руху?',null,2,'Обчисли зміну висоти. Скільки однакових секунд минуло?','(8 − 2)/(3 − 0) = 6/3 = 2. Це нахил прямої. Він показує зміну висоти за одиницю часу.'])
+afterStep(2,21,change,['Чому не можна просто підняти пряму?','Спробуй додати до 1 + x одне число так, щоб влучити в (4, 9). Простеж, як зміниться стартова висота.',[0,6,1,0,'Доданок до прямої'],4,'Початковий прогноз на четвертій секунді дорівнює 5. Додай різницю між 9 і 5.','Тепер на старті 5 м замість 1 м. Усі точки піднялися на 4. Потрібна поправка, яка залежить від часу.'])
+afterStep(3,22,change,['Побудуй нулі самостійно','Тепер треба зберегти виміри при x = 1 та x = 4. Один множник уже є. Вибери другий для (x − 1) · □.', ['(x + 4)','(x − 4)','(x − 1)'],1,'Підстав 4 тільки у другий множник. Який дає нуль?','При x = 1 зануляється перший множник, а при x = 4 — другий. Це правило працює з довільною парою різних вузлів.',['При x = 4 отримуємо 3·8 = 24. Другий нуль опинився при −4.','','Ти двічі створив той самий нуль. При 4 отримуємо 3² = 9.']])
+afterStep(5,23,change,['Де закінчуються дані?','Маємо три записи на відрізку від 0 до 4. Яке значення доведеться прогнозувати за межами цього відрізка?',['f(1)','f(4)','f(5)'],2,'Порівняй час кожного запиту з часом останнього виміру.','Прогноз за межами відрізка називають екстраполяцією. Збіг у всіх трьох точках не гарантує точності такого прогнозу.',['1 лежить між 0 і 2. Це інтерполяція.','4 — останній вузол. Його висота вже відома.','']])
+afterStep(7,24,parts,['Поміняй роль вузла','Для вузлів 0, 2, 4 побудуй ℓ₀. Вибери чисельник, який дорівнює нулю у двох чужих вузлах.',['(x − 2)(x − 4)','x(x − 4)','x(x − 2)'],0,'Власний вузол 0 повинен залишитися активним.','Нулі потрібні у 2 та 4. Тому множники містять саме ці числа.',['','Множник x зануляє вираз у власному вузлі 0. Крім того, при 2 маємо −4.','Цей вираз не зануляється у 4. Він дає 8.']])
+afterStep(24,25,parts,['Заверши перший базисний поліном','Підбери знаменник d у виразі (x − 2)(x − 4)/d, щоб ℓ₀(0) = 1.',[1,12,1,4,'Знаменник d'],8,'При x = 0 чисельник дорівнює (−2)·(−4).','Два мінуси дають плюс. Отже, ℓ₀(x) = (x − 2)(x − 4)/8. У вузлах отримуємо 1, 0, 0.'])
+afterStep(11,26,space,['Що буде на горизонтальній прямій?','Усі три висоти дорівнюють 1. Якою буде сума ℓ₀(x) + ℓ₁(x) + ℓ₂(x) при x = 1, якщо значення цих поліномів (ваги) дорівнюють 3/8, 6/8 і −1/8?',null,1,'Додай чисельники, зберігаючи знак третього.','(3 + 6 − 1)/8 = 1. Стала 1 проходить через усі три точки. Після доведення єдиності знатимемо, чому така сума дорівнює 1 скрізь.'])
+afterStep(26,27,space,['Чи може вага бути від’ємною?','Вузли 0, 2, 4. Змінюй x від 0 до 2. Знайди точку, де значення ℓ₂(x) = x(x − 2)/8 найменше.',[0,2,.25,0,'Положення x'],1,'Між двома нулями симетричної параболи знайди її найнижчу точку.','При x = 1 маємо −1/8. Тому підняття правого вузла може опустити криву в іншому місці.'])
+afterStep(27,28,space,['Передбач рух кривої','Піднімемо тільки праву висоту на 8. При x = 1 її вага дорівнює −1/8. Як зміниться L(1)?',['Зросте на 8','Зменшиться на 1','Залишиться без змін'],1,'Зміну висоти помнож на вагу правого вузла.','8·(−1/8) = −1. Синя крива опускається з 1,5 до 0,5 при x = 1, хоча правий вузол піднявся.',['На 8 піднявся сам правий вузол. У точці 1 його вплив інший.','','Вага впливу була б нульовою у 0 або 2. Тут вона від’ємна.']])
+afterStep(13,29,space,['Поліном як вектор','Запишемо значення полінома у вузлах 0, 2, 4 як трійку чисел. Яка трійка відповідає ℓ₁?', ['(1, 0, 0)','(0, 0, 1)','(0, 1, 0)'],2,'Нумерація починається з нуля. Де розташований вузол з номером 1?','Три базисні поліноми дають трійки (1,0,0), (0,1,0), (0,0,1). Записавши їх як стовпці, отримаємо одиничну матрицю.',['Це трійка для ℓ₀.','Це трійка для ℓ₂.','']])
+afterStep(29,30,space,['Доведи незалежність','Припустімо, що aℓ₀ + bℓ₁ + cℓ₂ всюди дорівнює нулю. Яким мусить бути b? Вибери для підстановки вузол, де зникають a і c.',null,0,'При x = 2 маємо a·0 + b·1 + c·0 = 0.','Отже, b = 0. Підставивши 0 та 4, отримаємо a = c = 0. Це лінійна незалежність. Формула Лагранжа виражає через ці поліноми кожен поліном степеня до 2. Разом ці властивості означають, що маємо базис.'])
+afterStep(30,31,transfer,['Віднови сигнал детектора','Умовні дані калібрування. Для концентрацій 1, 2 і 4 сигнал дорівнює 3, 7 і 21. Ваги при концентрації 3 дорівнюють −1/3, 1 і 1/3. Який сигнал передбачає квадратична модель?',null,13,'Помнож кожен сигнал на його вагу, потім додай три внески.','−1 + 7 + 7 = 13. Це прогноз навчальної моделі. Для перевірки точності потрібен незалежний вимір.'])
 
-        <div class="canvas-box">
-          <canvas id="canvasS2" width="600" height="390"></canvas>
-          <div class="canvas-legend">
-            <span><span class="legend-line" style="background:#214e4a;"></span>Ваш перемикач $P(x)$</span>
-            <span><span class="legend-line" style="background:#c9a24b;"></span>Ідеал $l_0(x)$</span>
-            <span><span class="legend-dot" style="background:#b43c32;"></span>Цільові точки $(-1,1), (1,0), (4,0)$</span>
-          </div>
-        </div>
-      </div>
+let pos=0,done=0,solved=false,guess=null
+try{done=clamp(parseInt(localStorage.getItem('lagrange-course-v2'))||0,0,lessons.length);pos=Math.min(done,lessons.length-1)}catch{}
+function scene(){
+ const l=lessons[pos],i=l.scene,v=$('move')?val('move'):0
+ let cap='По горизонталі — час (с), по вертикалі — висота (м)',note='',z=[[0,1],[2,3],[4,9]],f=null,h=null,mark=null,range=[-.6,4.6,-1,11]
+ const base=x=>1+x*x/2
+ if(i===0||i===15){z=[[2,3]];range=[-1,5,-1,6];if(i===15)f=x=>v;note=i===0?'(час, висота)':'f(x) = '+fmt(v)}
+ if(i===1||i===16){z=z.slice(0,2);range=[-.5,2.6,-1,5];if(i===1){f=x=>1+v*x;note='f(2) = 1 + 2 · '+fmt(v)+' = '+fmt(f(2));mark=[2,f(2)]}else{f=x=>(2-x)/2;h=x=>x/2;note='Синя — A, пунктир — B';if(guess!==null){f=[x=>3-x,x=>1+x,x=>1][guess];h=null;note='Висоти на кінцях — '+f(0)+' і '+f(2)}}}
+ if(i===2){f=x=>1+x;note='f(x) = 1 + x';if(solved)mark=[4,5]}
+ if(i===3){f=x=>1+x;note='Потрібна поправка з двома нулями';if(guess!==null){const t=[x=>x,x=>x-2,x=>x*(x-2)][guess];h=t;note='Поправка у перших двох точках — '+t(0)+' і '+t(2)}}
+ if(i===4){range[3]=14;f=x=>1+x+v*x*(x-2);mark=[4,f(4)];note='f(4) = 5 + 8 · '+fmt(v)+' = '+fmt(f(4))}
+ if(i===5){f=base;note='f(1) = 1 + 0,5 · 1²';if(solved)mark=[1,1.5]}
+ if(i===6||i===7){cap='Горизонталь — x, вертикаль — значення виразу';range=[-.6,4.6,-5,9];z=[[0,0],[4,0]];if(i===6&&guess!==null)f=[x=>x*(x-2),x=>x*(x-4),x=>(x-2)*(x-4)][guess];if(i===7)f=x=>x*(x-4)/(solved?-4:1);if(f)mark=[2,f(2)];note=i===6?'Червоні точки — потрібні нулі':solved?'ℓ₁(2) = 1':'2 · (2 − 4) = −4'}
+ if(i===8){f=x=>(x-2)*(x-4)/8+v*x*(x-4)/(-4)+9*x*(x-2)/8;mark=[2,v];note='L(2) = 0 + '+fmt(v)+' · 1 + 0'}
+ if(i===9){cap='Нерівні кроки між вузлами';range=[-1.7,4.7,-.6,1.6];z=[[-1,0],[1,1],[4,0]];note='1 − (−1) = 2  ·  4 − 1 = 3';if(solved)f=x=>(x+1)*(x-4)/-6}
+ if(i===10||i===11){cap='ℓ₀ — золотий, ℓ₁ — синій, ℓ₂ — зелений';range=[-.4,4.4,-.6,1.6];z=[[0,0],[2,1],[4,0]];f=x=>x*(x-4)/-4;h=x=>(x-2)*(x-4)/8;note=i===10?'ℓ₁(x) = (x − 0)(x − 4) / [(2 − 0)(2 − 4)]':'L(x) = y₀ℓ₀(x) + y₁ℓ₁(x) + y₂ℓ₂(x)'}
+ if(i===12||i===13){f=x=>base(x)+(i===12?v:0)*x*(x-2)*(x-4);if(i===12){h=base;mark=[1,f(1)];note='При x = 1 висота становить '+fmt(f(1))+' м'}else{cap='Різниця двох поліномів у трьох вузлах';z=[[0,0],[2,0],[4,0]];range=[-.6,4.6,-2,2];f=solved?x=>0:null;note='R(0) = R(2) = R(4) = 0'}}
+ if(i===14||i===17){cap='Нерівновіддалені вузли · x = 3';z=[[1,1],[2,4],[4,16]];range=[0,4.6,-2,19];note='L(3) = ?';if(solved||i===17){f=x=>x*x;mark=[3,9];note=i===17?'i = 1  ·  j = 0 → пропускаємо 1 → j = 2':'L(3) = 9'}}
+ if(i===18||i===19){range=[-.5,3,-.6,5];z=[[2,3]];f=x=>3;h=x=>1+x;note='f(x) = 3     ·     g(x) = 1 + x';if(i===19){mark=[v,1+v];z.push([v,3]);note='Різниця прогнозів — '+fmt(2-v)+' м'}}
+ if(i===20){z=[[0,2],[3,8]];range=[-.5,4,-1,10];note='Зміна висоти — 6 м';if(solved)f=x=>2+2*x}
+ if(i===21){f=x=>1+x+v;h=x=>1+x;mark=[4,5+v];note='Старт — '+fmt(1+v)+' м · через 4 с — '+fmt(5+v)+' м'}
+ if(i===22||i===24){cap='Червоні точки — потрібні нулі';z=[[i===22?1:2,0],[4,0]];range=[-.5,4.6,-6,10];note='Вибери вираз і перевір його на графіку'
+ if(guess!==null){f=(i===22?[x=>(x-1)*(x+4),x=>(x-1)*(x-4),x=>(x-1)**2]:[x=>(x-2)*(x-4),x=>x*(x-4),x=>x*(x-2)])[guess];if(i===22&&guess===0)range=[-4.6,4.6,-9,28];mark=[4,f(4)];note=z.map(([x])=>'P('+x+') = '+f(x)).join('  ·  ')}}
+ if(i===25){cap='Масштаб і нулі';z=[[0,1],[2,0],[4,0]];range=[-.4,4.4,-1.3,Math.max(2,9/v)];f=x=>(x-2)*(x-4)/v;mark=[0,f(0)];note='ℓ₀(0) = '+fmt(f(0))}
+ if(i===26){cap='Усі три виміри однакові';range=[-.4,4.4,-.5,1.6];z=[[0,1],[2,1],[4,1]];note='3/8 + 6/8 − 1/8';if(solved)f=x=>1}
+ if(i===27){cap='Вага правого вузла';range=[-.1,2.1,-.16,.06];z=[[0,0],[2,0]];f=x=>x*(x-2)/8;mark=[v,f(v)];note='ℓ₂('+fmt(v)+') = '+fmt(f(v),6)}
+ if(i===28){cap='Пунктир — початкова крива';range=[-.3,4.4,-2,19];h=base;note='Початкове значення L(1) = 1,5';mark=[1,1.5];if(guess!==null){f=x=>base(x)+x*(x-2);z[2]=[4,17];mark=[1,f(1)];note='Нове значення L(1) = 0,5'}}
+ if(i===29||i===30){cap='Вузли 0, 2, 4 · синя крива ℓ₁';range=[-.4,4.4,-.6,1.6];z=[[0,0],[2,1],[4,0]];f=x=>x*(x-4)/-4;note=i===29?'(ℓ₁(0), ℓ₁(2), ℓ₁(4))':'a · 0 + b · 1 + c · 0 = 0'}
+ if(i===31){cap='Концентрація → сигнал · умовні одиниці';range=[0,4.6,0,25];z=[[1,3],[2,7],[4,21]];note='L(3) = 3 · (−1/3) + 7 · 1 + 21 · (1/3)';if(solved){f=x=>x*x+x+1;mark=[3,f(3)];note='L(3) = 13'}}
 
-      <div class="stage-footer">
-        <button class="btn btn-secondary" onclick="goStage(1)">← Назад</button>
-        <button class="btn btn-primary" onclick="goStage(3)">Етап 3: Деформація та інваріанти →</button>
-      </div>
-    </div>
-  </section>
+ const p=plot('scene',...range)
+ if(h)p.curve(h,gold,true)
+ if(i===10||i===11)p.curve(x=>x*(x-2)/8,green,true)
+ if(f)p.curve(f)
+ z.forEach(([x,y])=>p.dot(x,y,red,'('+x+', '+y+')'))
+ if(mark)p.dot(...mark,green)
+ $('caption').textContent=cap;$('readout').textContent=note
+}
+let errors=new Set()
+try{errors=new Set(JSON.parse(localStorage.getItem('lagrange-review2')||'[]').filter(x=>Number.isInteger(x)&&x<lessons.length&&x>=0))}catch{}
+let review=false,homePos=0
+function storeReview(){try{localStorage.setItem('lagrange-review2',JSON.stringify([...errors]))}catch{}}
+function menu(){
+ $('retry').textContent=review?'Повернутися до уроку':'Повторити складні ('+errors.size+')'
+ $('retry').disabled=!review&&!errors.size
+}
+$('retry').onclick=()=>{if(review){review=false;pos=homePos}else if(errors.size){homePos=pos;review=true;pos=[...errors][0]}lesson()}
+function verify(n){
+ const l=lessons[pos],ok=Number.isFinite(n)&&Math.abs(n-l[3])<1e-7
+ guess=Number.isFinite(n)?n:null;solved=ok
+ const result=$('result')
+ if(!ok)errors.add(pos)
+ if(ok&&review)errors.delete(pos)
+ storeReview();menu()
+ result.className=ok?'right':''
+ let why=Array.isArray(l[6])?l[6][n]:((l.scene===2&&n===9)||(l.scene===7&&n===4))?l[6]:null
+ const specific={20:'Різниця висот — 6 м. За скільки секунд платформа подолала цю відстань?',31:'Перший внесок від’ємний. Скороти трійку в добутку 3 · (−1/3).',26:'Перевір знак останнього доданка. Його треба відняти.',30:'У середньому вузлі лишається b · 1. За умовою вся сума дорівнює нулю.'}
+ result.textContent=ok?l[5]:why||specific[l.scene]||l[4]
+ if(ok){
+ if(l.scene===10)result.innerHTML+=String.raw`$$\ell_i(x)=\prod_{\substack{0\le j\le n\\j\ne i}}\frac{x-x_j}{x_i-x_j}$$`
+ if(l.scene===8)result.innerHTML+=String.raw`$$\ell_0=\frac{(x-2)(x-4)}{8},\quad\ell_2=\frac{x(x-2)}{8}$$`
+ if(l.scene===11)result.innerHTML+=String.raw`$$L_n(x)=\sum_{i=0}^{n}y_i\ell_i(x)$$`
+ triggerMath(result);done=Math.max(done,pos+1);try{localStorage.setItem('lagrange-course-v2',done)}catch{}
+ }
+ all('#answers [data-pick]').forEach(b=>{b.className=+b.dataset.pick===n?(ok?'hit':'miss'):''})
+ show('forward',ok);scene();progress();if(l.scene===17){if(ok)walk();else $('tool').innerHTML=''}
+}
+function progress(){
+ $('rail').innerHTML=lessons.map((_,j)=>'<i class="'+(j===pos&&!solved?'now':j<done?'past':'')+'"></i>').join('')
+ $('count').textContent=(pos+1)+' / '+lessons.length
+}
+function lesson(){
+ const l=lessons[pos],a=l[2];guess=null;solved=false
+ $('part').textContent=l.section
+ $('ask').textContent=l[0];$('intro').textContent=l[1];$('hint').textContent=l[4];$('clue').open=false;$('result').textContent='';$('tool').innerHTML=''
+ menu();$('prev').disabled=review||pos===0;show('forward',false);$('forward').textContent=pos===lessons.length-1?'Відкрити практикум Python →':'Далі →'
+ const options=a&&typeof a[0]==='string'
+ $('answers').innerHTML=options?a.map((x,i)=>'<button type="button" data-pick="'+i+'">'+x+'</button>').join(''):(a?'':'<input id="answer" aria-label="Числова відповідь" placeholder="Введи число" required autocomplete="off">')+'<button class="check" type="submit">Перевірити</button>'
+ if(options)all('[data-pick]').forEach(b=>b.onclick=()=>verify(+b.dataset.pick))
+ else{
+ if(a){$('tool').innerHTML='<label>'+a[4]+' = <b id="amount">'+a[3]+'</b><input id="move" type="range" min="'+a[0]+'" max="'+a[1]+'" step="'+a[2]+'" value="'+a[3]+'"></label>'}
+ $(a?'move':'answer').oninput=()=>{solved=false;show('forward',false);$('result').textContent='';if(a){$('amount').textContent=$('move').value;scene()}}
+ }
+ $('response').onsubmit=e=>{e.preventDefault();if(options)return;let raw=$(a?'move':'answer').value.trim().replace(',','.').replace('−','-');verify(raw?Number(raw):NaN)}
+ progress();scene()
+ if(review)$('forward').textContent='Продовжити →';if(!review&&pos<done){if(!options){$(a?'move':'answer').value=l[3];if(a)$('amount').textContent=l[3]}verify(l[3])}
+}
+$('forward').onclick=()=>{if(!solved)return;if(review){if(errors.size)pos=[...errors][0];else{review=false;pos=homePos}lesson();return}if(pos===lessons.length-1){window.goStage(6);$('t6Mr1Btn').click();$('t6TraceTable').scrollIntoView({block:'center'});return}pos++;lesson();$('stage-0').scrollIntoView({block:'start'})}
+$('prev').onclick=()=>{if(pos>0){pos--;lesson();$('stage-0').scrollIntoView({block:'start'})}}
+$('resetLesson').onclick=()=>{review=false;errors.clear();storeReview();pos=done=0;try{localStorage.removeItem('lagrange-course-v2')}catch{}lesson()}
+function walk(){
+ const lines=[
+ ['Початок','num = 1, den = 1','Починаємо з одиниць, бо далі множимо.'],
+ ['j = 0 · вузол 1','num = 1 × (3 − 1) = 2','den = 1 × (2 − 1) = 1'],
+ ['j = 1 · вузол 2','if j == i: continue','Пропускаємо власний вузол. Добутки залишаються 2 і 1.'],
+ ['j = 2 · вузол 4','num = 2 × (3 − 4) = −2','den = 1 × (2 − 4) = −2'],
+ ['Внесок середнього вузла','ℓ₁(3) = (−2)/(−2) = 1','y₁ · ℓ₁(3) = 4 × 1 = 4'],
+ ['Усі три внески','L(3) = −1/3 + 4 + 16/3 = 9','Сума ваг дорівнює −1/3 + 1 + 1/3 = 1.']]
+ let k=0
+ function update(){
+ $('tool').innerHTML='<div style="line-height:1.6;margin:12px 0"><b>'+lines[k][0]+'</b><br>'+lines[k][1]+'<br>'+lines[k][2]+'</div><button class="btn btn-secondary" id="cycle">'+(k===5?'Повторити цикл':'Наступна дія →')+'</button>'
+ $('cycle').onclick=()=>{k=(k+1)%6;update()}
+ }
+ update()
+}
 
-  <!-- ==================== ЕТАП 3 ==================== -->
-  <section class="stage" id="stage-3">
-    <div class="card">
-      <h2>Етап 3. Деформація, лінійна суперпозиція та інваріант суми</h2>
-      <p>Зібравши перемикачі $l_0(x), l_1(x), l_2(x)$, ми отримуємо поліном Лагранжа як зважену суму: $$L_2(x) = y_0 l_0(x) + y_1 l_1(x) + y_2 l_2(x).$$ Перетягуйте вузли <strong>прямо на полотні</strong> або змінюйте висоти повзунками й спостерігайте, як змінюється кожен доданок $y_i l_i(x)$.</p>
+const content="#Сигнал детектора\nВимір загубився|У модельному досліді концентрації 1, 2 і 4 мг/л дали сигнали 3, 7 і 21. Чи можна точно встановити сигнал для 3 мг/л лише з цих даних?|2|Проведи подумки різні криві крізь три точки.|Між точками криву можна вигинати. На п’ятому кроці ти зможеш змінити вигин самостійно.|Так, це 14;Так, це 13;Потрібні додаткові умови\nПрочитай координати|Який сигнал зафіксовано при 2 мг/л?|7|Знайди 2 на горизонтальній осі й піднімися до точки.|Пара (2, 7) означає концентрацію 2 мг/л і сигнал 7 умовних одиниць.\nПоміняй напрям пошуку|Для якого з трьох зразків сигнал дорівнює 21? Введи концентрацію.|4|Від 21 рухайся горизонтально до точки, потім униз.|Тут відомий сигнал, і ми шукаємо відповідну концентрацію.\nКрок вимірювань|На скільки мг/л відрізняються дві найбільші концентрації?|2|Відніми попередню концентрацію від останньої.|4 − 2 = 2. Попередній крок був 2 − 1 = 1. Такі вузли називають нерівновіддаленими.\nПеревір гіпотезу|Зміни вигин кривої. Добийся прогнозу 11 при концентрації 3, зберігши всі виміри.|1|Рухай повзунок і стеж за зеленим маркером.|Прогноз 11 сумісний із вимірами так само, як і 13. Тепер з’ясуємо, як вибрати одну криву.|@-2,2,0.5,0\n#Що таке функція\nВхід і вихід|Позначимо концентрацію через x, а сигнал через f(x). Який запис описує другий вимір?|1|Аргумент стоїть у дужках.|f ставить кожному допустимому входу у відповідність одне значення.|f(7) = 2;f(2) = 7;f(2) = 3\nОдин вхід, два сигнали|Маємо повтори (2, 7) і (2, 8). Чи може одна функція точно приймати обидва значення при x = 2?|0|Скільки значень має функція при одному аргументі?|Повторні вимірювання можуть відрізнятися. Для точної інтерполяції за x ці дві умови несумісні.|Ні;Так, якщо взяти параболу;Так, якщо підвищити степінь\nДва входи, один сигнал|Чи може функція мати f(1) = f(2) = 7?|1|Спробуй горизонтальну пряму.|Різні входи можуть мати однаковий вихід. Стала функція f(x) = 7 це демонструє.|Ні;Так\nОдна точка|Залиш тільки вимір (1, 3). Підбери сталу c, щоб горизонтальна пряма y = c пройшла через нього.|3|Потрібна висота першої точки.|Ненульова стала є поліномом степеня 0. Поліном складається з суми числових кратних степенів x з цілими невід’ємними показниками.|@0,8,1,1\nНовий вимір|Який із записів спростовує припущення, що сигнал завжди 3?|1|Порівняй другі координати зі сталою.|Одного суперечливого виміру достатньо для відхилення точної моделі.|(1, 3);(2, 7);(4, 3)\n#Дві точки й пряма\nЩо змінилося?|На скільки зріс сигнал від першого зразка до другого?|4|Від більшої висоти відніми меншу.|7 − 3 = 4. Це приріст сигналу.\nНахил|Нахил k — приріст сигналу, поділений на приріст концентрації. Підбери k для прямої 3 + k(x − 1), яка проходить через (2, 7).|4|При x = 2 дужка дорівнює 1.|k = (7 − 3)/(2 − 1) = 4. При x = 1 доданок із k завжди нульовий.|@0,7,0.5,1\nВільний член|Розкрий дужки у 3 + 4(x − 1). Яке число залишається поряд із 4x зі своїм знаком?|-1|Помнож 4 на кожен доданок у дужках.|3 + 4x − 4 = 4x − 1. Це поліном першого степеня.\nПрогноз прямої|Яке значення дає 4x − 1 при x = 3?|11|Спочатку виконай множення.|4·3 − 1 = 11. Поки що враховано тільки два виміри.\nПеревір на третьому|Яке значення дає пряма при x = 4?|15|Підстав 4 замість x.|4·4 − 1 = 15. Детектор показав 21.\nЧи можна змінити нахил?|Спробуй пройти через (1, 3) і (4, 21). Який нахил потрібен?|6|Розділи зміну 18 на зміну 3.|При нахилі 6 пряма дає 9 замість 7 у другій точці. Змінюючи лише нахил, усіх трьох вимірів не відтворити.|@0,7,0.5,4\n#Третя точка\nВеличина поправки|На скільки треба підняти прогноз 15, щоб дійти до 21?|6|Обчисли різницю.|Поправка має дорівнювати 6 при x = 4.\nНевдалий зсув|Додай 6 до всієї прямої. Що тепер отримаємо при x = 1?|9|Перший прогноз був 3.|Перша точка зрушила. Нам потрібна поправка, яка в ній зникає.\nДва обмеження|Які значення поправки потрібні при x = 1 та x = 2?|0|Перші два прогнози вже правильні.|Потрібні два нулі. Їх забезпечують множники (x − 1) і (x − 2).|0 і 0;1 і 2;3 і 7\nПеревір добуток|Чому дорівнює (x − 1)(x − 2) при x = 4?|6|Обчисли обидві дужки окремо.|3·2 = 6. Саме стільки бракує.\nЗбери параболу|Змінюй a у 4x − 1 + a(x − 1)(x − 2). Влуч у третю точку.|1|При x = 4 маємо 15 + 6a.|Розкриваємо дужки. 4x − 1 + x² − 3x + 2 = x² + x + 1. Найвищий степінь 2.|@-1,2,0.25,0\nВіднови прогноз|Обчисли x² + x + 1 при концентрації 3.|13|Спочатку знайди квадрат трійки.|9 + 3 + 1 = 13. Це інтерполяція всередині діапазону вимірювань.\n#Корені й теорема Безу\nЗанулення|При якому x множник x − 4 дорівнює нулю?|4|Розв’яжи x − 4 = 0.|Число, за якого поліном дорівнює нулю, називають коренем.\nЗнак кореня|Потрібен нуль у −2. Вибери множник.|1|Напиши x − (−2).|Підстановка −2 дає −2 + 2 = 0.|x − 2;x + 2;2x\nРешта від ділення|Нехай P(x) = (x − c)Q(x) + r. Тут Q — частка, r — стала остача. Що лишиться при x = c?|2|Перша дужка перетвориться на нуль.|P(c) = 0·Q(c) + r = r. Це теорема Безу про остачу.|Q(c);Завжди 0;r\nВід кореня до множника|Якщо P(4) = 0, на що P ділиться без остачі?|0|У попередній формулі візьми c = 4.|Остача нульова. Отже, P(x) = (x − 4)Q(x).|x − 4;x + 4;x\nЗбережи три точки|Який вираз можна додати до параболи, зберігши всі три виміри?|1|Кожен із трьох вузлів повинен занулити добуток.|Многочлен ω(x) = (x − 1)(x − 2)(x − 4) називають вузловим.|(x − 1)(x − 2);(x − 1)(x − 2)(x − 4);x − 4\nОбчисли вплив поправки|Обчисли ω(3).|-2|Третя дужка від’ємна.|2·1·(−1) = −2. При x = 3 поправка cω(3) дорівнює −2c.\nПобудуй контрприклад|Зміни c у x² + x + 1 + cω(x). Отримай сигнал 17 при x = 3.|-2|Розв’яжи 13 − 2c = 17.|Тепер дві різні моделі проходять через усі три точки. Нова модель має степінь 3.|@-3,3,0.5,0\n#Базисні поліноми\nОдин незалежний регулятор|Хочемо змінювати лише другий сигнал. Який набір значень потрібен для одиничної зміни?|1|На першому й останньому місцях потрібні нулі.|Так працює другий базисний поліном ℓ₁. Індекси починаємо з 0.|(1, 0, 0);(0, 1, 0);(0, 0, 1)\nЗбери чисельник|Який добуток дасть нулі на краях 1 і 4?|2|Виключи власний вузол 2.|Множники відповідають усім чужим вузлам.|(x − 1)(x − 2);(x − 2)(x − 4);(x − 1)(x − 4)\nВласна висота|Обчисли (2 − 1)(2 − 4).|-2|Перша дужка додатна, друга від’ємна.|Значення −2 треба перетворити на одиницю.\nНормування|На яке число d поділити −2, щоб отримати 1?|-2|Число, поділене саме на себе, дає 1.|ℓ₁(x) = (x − 1)(x − 4)/(−2). Знаменник є чисельником у власному вузлі.\nПерший регулятор|Знайди знаменник для ℓ₀ із чисельником (x − 2)(x − 4).|3|Власний вузол тепер 1.|(1 − 2)(1 − 4) = (−1)(−3) = 3.\nОстанній регулятор|Знайди знаменник для ℓ₂ із чисельником (x − 1)(x − 2).|6|Власний вузол тепер 4.|(4 − 1)(4 − 2) = 6.\nОдночасне керування|У виразі 3ℓ₀ + bℓ₁ + 21ℓ₂ підбери b, щоб відновити другий сигнал.|7|При x = 2 виживає лише b·1.|Висоти 3, 7, 21 стали коефіцієнтами при базисних поліномах.|@0,14,1,3\nЧи може вага бути від’ємною?|Вага — значення базисного полінома в точці обчислення. Знайди ℓ₀(3) = (3 − 2)(3 − 4)/3. Введи дріб.|-0.3333333333333333|Знак другої дужки від’ємний. Можна ввести −1/3.|Якщо збільшити першу висоту на 3, прогноз у точці 3 зменшиться на 1.\n#Формула Лагранжа\nЧотири вузли|До вузлів 1, 2, 4 додали 5. Скільки множників у чисельнику для вузла 2?|3|Пропусти лише власний вузол.|Отримаємо (x − 1)(x − 4)(x − 5).\nП’ять вузлів|Додали ще вузол 7. Який множник з’явиться при побудові того самого базисного полінома?|1|Потрібен додатковий нуль.|Кожен новий чужий вузол додає один множник.|x + 7;x − 7;x − 2\nЗагальна кількість|Індекси від 0 до n включно. Скільки є вузлів?|2|Випиши номери при n = 2.|Індексів на один більше за останній номер.|n;n − 1;n + 1\nЗбери добуток|i — власний номер, j перебирає інші. ∏ означає перемножити. Який множник створює нуль у xⱼ й одиницю в xᵢ?|0|Перевір підстановкою двох вузлів.|ℓᵢ(x) = ∏ⱼ≠ᵢ (x − xⱼ)/(xᵢ − xⱼ). Знаменники ненульові для різних вузлів.|(x − xⱼ)/(xᵢ − xⱼ);(x − xᵢ)/(xⱼ − xᵢ);x − xⱼ\nЩо означає сума?|Σ означає додавання. На що помножити ℓᵢ, щоб у своєму вузлі отримати виміряне значення yᵢ?|1|У власному вузлі маємо 1.|Lₙ(x) = Σᵢ yᵢℓᵢ(x). Додаємо внески від i = 0 до n.|На xᵢ;На yᵢ;На n\nКонтроль ваг|При x = 3 маємо ваги −1/3, 1 і 1/3. Знайди суму.|1|Протилежні дроби взаємно знищуються.|Сума базисних поліномів відтворює сталу 1. Єдиність пояснить чому.\nПовне обчислення|Обчисли 3·(−1/3) + 7·1 + 21·(1/3).|13|Знайди кожен внесок окремо.|−1 + 7 + 7 = 13. Отримано той самий результат без розкриття дужок.\n#Існування й єдиність\nПерший крок доказу|Підстав xₖ у Lₙ. Скільки базисних поліномів дорівнює одиниці?|1|Лише власний поліном активний.|Тому Lₙ(xₖ) = yₖ. Побудована сума задовольняє кожну умову.\nСтепінь суми|Кожен ℓᵢ має n лінійних множників. Яка верхня межа степеня їх лінійної комбінації?|0|Чи може додавання створити вищий степінь?|Степінь не перевищує n. Старші члени можуть скоротитися. Існування доведено.|n;n + 1;2n\nПеревір слово «не вище»|Точки (1, 3), (2, 5), (4, 9) лежать на y = 2x + 1. Який степінь цього полінома?|1|Знайди найбільший показник x.|Для трьох точок степінь може бути меншим за 2.\nПрипусти два розв’язки|P і Q відтворюють ті самі три сигнали. Чому дорівнює P(2) − Q(2)?|0|Обидва значення дорівнюють 7.|Різниця R = P − Q має нулі в усіх трьох вузлах.\nСклади доказ|Вибери правильну послідовність. А — різниця тотожно нульова. Б — утворимо різницю. В — у неї три корені за степеня не вище двох.|2|Спочатку треба визначити об’єкт, потім встановити його властивості.|Ненульовий поліном із трьома різними коренями містив би три лінійні множники. Тому R ≡ 0, отже P = Q.|А → Б → В;В → А → Б;Б → В → А\nЗагальний висновок|Скільки різних вузлів гарантують єдиність серед усіх поліномів степеня до 5 включно? Знайди мінімум.|6|У ненульового полінома степеня 5 не більше п’яти різних коренів.|Для n + 1 вузлів різниця має більше коренів, ніж дозволяє степінь n. Це доводить єдиність.\n#Межі моделі\nПрогноз і контроль|Незалежний контрольний вимір при x = 3 дав 12,6. Модель дала 13. Знайди абсолютну різницю.|0.4|Обчисли модуль різниці.|Розбіжність 0,4 може бути пов’язана як із моделлю, так і з вимірюванням.\nЕкстраполяція|Який запит виходить за межі початкових концентрацій від 1 до 4?|1|Порівняй кожне значення з крайніми вузлами.|За межами даних криві можуть швидко розходитись.|x = 1,5;x = 5;x = 3\nЕксперимент Рунге|Для f(x) = 1/(1 + 25x²) порівняй 5 і 15 рівновіддалених вузлів. Установи 15 і знайди, де зростають коливання.|15|Посунь регулятор праворуч. Стеж за краями графіка.|Між крайніми вузлами похибка різко зростає. У самих вузлах збіг точний.|@5,15,2,5\nЧому це можливо?|Чи гарантує збіг у вузлах малу похибку між ними?|0|Розглянь червону криву між сусідніми точками.|Умови інтерполяції задають значення лише у вузлах.|Ні;Так, завжди\nЗміни сітку|Зеленим показано інтерполяцію за вузлами Чебишова. Де вони розташовані густіше?|2|Порівняй проміжки біля нуля і біля ±1.|Для цієї функції згущення біля країв зменшує великі коливання.|У центрі;Скрізь однаково;На краях\nВибір моделі|Як перевірити точність калібрування між вузлами?|1|Яких даних модель ще не бачила?|Незалежні контрольні точки дозволяють оцінити прогноз на нових даних.|Повторно підставити тільки вузли;Виміряти незалежні контрольні зразки;Завжди збільшувати степінь\n#Вектори та поля\nЗміни погляд|Поліному P поставимо у відповідність трійку (P(1), P(2), P(4)). Що отримаємо для ℓ₁?|2|Власний вузол має номер 1.|Одержали другий стандартний базисний вектор.|(1,0,0);(0,0,1);(0,1,0)\nПобудуй матрицю|Запиши три трійки ℓ₀, ℓ₁, ℓ₂ як стовпці. Скільки одиниць на головній діагоналі?|3|Кожна одиниця стоїть на своєму місці.|Отримали одиничну матрицю розміру 3 на 3.\nЛінійна незалежність|aℓ₀ + bℓ₁ + cℓ₂ ≡ 0. Підстав 2. Яке b?|0|У точці 2 маємо 0·a + 1·b + 0·c.|Аналогічно a = c = 0. Лише нульова комбінація дає нульовий поліном.\nКоординати полінома|Які координати x² + x + 1 у базисі Лагранжа для 1, 2, 4?|1|Обчисли значення у вузлах.|У базисі 1, x, x² координати (1,1,1). У базисі Лагранжа — (3,7,21). Поліном той самий.|(1,1,1);(3,7,21);(1,2,4)\nЧому це базис?|Що разом з незалежністю ще потрібно для базису простору поліномів степеня до 2?|0|Згадай, що робить формула Лагранжа.|Кожен поліном цього простору збігається зі своїм інтерполянтом за єдиністю. Тому ці три поліноми породжують весь простір.|Можливість виразити кожен поліном простору;Однакові корені;Додатні коефіцієнти\nАрифметика остач|У полі з 7 елементів записуємо остачі 0–6. Яка остача від ділення 17 на 7?|3|Віднімай повні сімки.|17 = 2·7 + 3. Пишемо 17 ≡ 3 (mod 7).\nЧим замінити ділення?|Знайди число від 0 до 6, яке при множенні на 3 дає остачу 1 за модулем 7.|5|Перевір кратні трійки до 18.|3·5 = 15 ≡ 1. Поділити на 3 в цьому полі означає помножити на 5.\nПеренеси формулу|Чому вузли 1 та 8 не підходять як різні вузли за модулем 7?|1|Знайди остачу різниці.|8 − 1 ≡ 0. Знаменник стає нульовим. Різність вузлів треба перевіряти у вибраному полі.|Вони надто далекі;Вони збігаються у полі;Вони мають різні знаки\n#Від формули до Python\nПідготовка|Маємо xs = [1, 2, 4]. Скільки разів виконається зовнішній цикл for i in range(len(xs))?|3|Один прохід на вузол.|Індекси 0, 1, 2 відповідають трьом доданкам.\nПочаток добутку|Яким числом ініціалізувати чисельник num перед множенням?|1|Що не змінює множник?|Одиниця нейтральна для множення. Для накопичення суми починаємо з нуля.\nПропусти індекс|При i = 1 який номер j пропускає команда if j == i: continue?|1|Пропусти власний номер.|Інакше отримаємо в знаменнику 2 − 2 = 0.\nПерший прохід|x = 3, i = 1, j = 0. num = 1. Виконай num *= (x − xs[j]).|2|Перший вузол дорівнює 1.|1·(3 − 1) = 2. Знаменник дорівнює 2 − 1 = 1.\nОстанній прохід|Тепер j = 2. Множимо попередній num на (3 − 4). Що вийде?|-2|Попереднє значення дорівнює 2.|Чисельник −2, знаменник 1·(2 − 4) = −2. Отже, вага 1.\nДодай внесок|Після першого вузла сума дорівнює −1. Додай другий сигнал 7 з вагою 1. Яка проміжна сума?|6|Застосуй total += ys[i] * li.|−1 + 7 = 6. Останній внесок 21/3 = 7 дає 13. Перевір це в таблиці практикуму.\n#Схема Шаміра\nІнша мета|У навчальному прикладі S = P(0). Яку координату x треба підставити для обчислення S?|0|Прочитай аргумент у дужках.|Шукаємо вільний член полінома. Працюємо в полі за модулем 17.\nПоріг|Яка мінімальна кількість різних значень потрібна для однозначного відновлення довільного полінома степеня до 2?|3|Скористайся теоремою єдиності.|Поріг 3 означає, що будь-які три коректні частки з різними ненульовими координатами визначають поліном.\nОбчисли частку|Навчальна модель P(x) = 11 + 5x + 2x². Знайди остачу P(1) за модулем 17.|1|Зведи 11 + 5 + 2 до остачі.|18 ≡ 1. Отримали пару (1, 1).\nДругий учасник|Знайди P(2) за модулем 17.|12|Спершу обчисли 2².|11 + 10 + 8 = 29 ≡ 12. Маємо (2, 12).\nТретій учасник|Знайди P(4) за модулем 17.|12|Відніми від 63 три повні сімнадцятки.|63 − 51 = 12. Значення можуть збігатися, координати x мають бути різними.\nПеревір результат|Ваги у нулі для вузлів 1, 2, 4 дорівнюють 14, 15, 6 за модулем 17. Обчисли остачу від 14·1 + 15·12 + 6·12.|11|Сума внесків 266. Відніми 15·17.|266 − 255 = 11. Відновлено початковий вільний член.\nЩо доведено?|Яке твердження випливає саме з теореми інтерполяції?|1|Відрізняй однозначність від випадковості.|Для конфіденційності у схемі Шаміра коефіцієнти при x і x² вибирають незалежно та рівномірно в полі. Фіксовані числа тут лише ілюструють обчислення.|Фіксовані коефіцієнти гарантують секретність;Три коректні частки визначають поліном степеня до 2;Дві частки завжди визначають такий поліном\n";
+const units=[],course=[]
+for(const row of content.trim().split('\n')){
+ if(row.startsWith('#')){units.push({name:row.slice(1),start:course.length});continue}
+ const [title,q,key,hint,why,mode='']=row.split('|')
+ course.push({title,q,key:+key,hint,why,mode,unit:units.length-1})
+}
+let track={at:0,pass:[],hard:[]},passed=false
+try{let saved=JSON.parse(localStorage.getItem('detector77'));if(saved&&course[saved.at]&&Array.isArray(saved.pass)&&Array.isArray(saved.hard))track=saved}catch{}
+const saveTrack=()=>{try{localStorage.setItem('detector77',JSON.stringify(track))}catch{}}
+function numberOf(t){let parts=String(t).trim().replace(/−/g,'-').replace(/,/g,'.').split('/');return parts.length>2||parts.some(v=>!v.trim())?NaN:Number(parts[0])/(parts.length===2?Number(parts[1]):1)}
+function graph77(){
+ const n=track.at+1,t=course[n-1],v=t.mode.startsWith('@')?val('knob'):0
+ let a=[-.4,4.6,-3,26],z=[[1,3],[2,7],[4,21]],f=null,h=null,mark=null,info='',label='Концентрація (мг/л) → сигнал (ум. од.)'
+ const base=x=>x*x+x+1,w=x=>(x-1)*(x-2)*(x-4),lin=x=>4*x-1
+ $('board').innerHTML='';show('chart77',true)
+ if(n<=5||n===29){if(n===1&&!passed){h=x=>base(x)+w(x);f=base;info='Дві криві проходять через три виміри.'}else if(n===1||n===5||n===29){h=base;f=x=>base(x)+v*w(x);mark=[3,f(3)];info='Прогноз при x = 3 дорівнює '+fmt(f(3))}}
+ if(n===7)z=[[2,7],[2,8]]
+ if(n===8){z=[[1,7],[2,7]];if(passed)f=x=>7}
+ if(n===9){z=z.slice(0,1);f=x=>v;a=[0,3,-1,9]}
+ if(n===10)f=x=>3
+ if(n>=11&&n<=15){if(n<15)z=z.slice(0,2);f=n===12?x=>3+v*(x-1):n===11?null:lin;if(n===12)mark=[2,f(2)]}
+ if(n===16){f=x=>3+v*(x-1);mark=[4,f(4)]}
+ if(n===17)f=lin
+ if(n===18){h=lin;f=x=>lin(x)+6}
+ if(n>=19&&n<=22){h=lin;if(n===21){f=x=>lin(x)+v*(x-1)*(x-2);mark=[4,f(4)]}if(n===22)f=base}
+ if(n>=23&&n<=28){label='Аргумент x → значення полінома';z=[[4,0]];f=x=>x-4;a=[-1,5,-9,7];if(n===24){z=[[-2,0]];f=passed?x=>x+2:null;a=[-4,3,-3,6]}if(n>=27){z=[[1,0],[2,0],[4,0]];f=w}}
+ if(n>=30&&n<=36){label='Значення у трьох вузлах';let i=n===34?0:n===35?2:1;z=[1,2,4].map((x,j)=>[x,+(j===i)]);a=[0,5,-2,3];if(n<32||n>=34||passed)f=x=>lagrangeBasis(nodes(z),i,x);else f=x=>(x-1)*(x-4)
+ if(n===36){z=[[1,3],[2,7],[4,21]];a=[0,4.6,-5,26];f=x=>lagrangeEval(nodes([[1,3],[2,v],[4,21]]),x);mark=[2,v]}}
+ if(n===37){z=[[1,1],[2,0],[4,0]];f=x=>(x-2)*(x-4)/3;a=[0,5,-1,3];label='Перший базисний поліном'}
+ if(n>=38&&n<=52){f=base;if(n===38||n===39){z=[1,2,4,5,7].slice(0,n===38?4:5).map(x=>[x,+(x===2)]);a=[0,8,-2,3];label='Вузли базисного полінома';const ns=nodes(z);f=x=>lagrangeBasis(ns,1,x)}if(n===47){z=[[1,3],[2,5],[4,9]];f=x=>2*x+1}if(n===51)z.push([3,12.6]);if(n===52)a=[0,5.5,-2,36]}
+ if(n>=53&&n<=56){
+ const N=n===53?v:15,cheb=n===55
+ z=Array.from({length:N},(_,j)=>{let x=cheb?Math.cos((2*j+1)*Math.PI/(2*N)):2*j/(N-1)-1;return [x,runge(x)]})
+ const ns=nodes(z);f=x=>lagrangeEval(ns,x);h=runge;a=[-1,1,-8,9];label='Пунктир — f(x) = 1/(1 + 25x²)'
+ info=N+' вузлів · '+(cheb?'сітка Чебишова':'рівномірна сітка')
+ if(cheb)a=[-1,1,-.2,1.3]
+ }
+ if(n===56){z=[[1,3],[2,7],[4,21],[3,12.6]];a=[0,5,-2,26];f=base;h=null;label='Виміри та контроль';info=''}
+ if(n>=57){
+ show('chart77',false);label=n<=61?'Значення базисних поліномів':n<=64?'Остачі за модулем 7':n<=70?'Внутрішній цикл · x = 3':'Дослід у полі з 17 елементів'
+ let rows=n<=61?[['x','ℓ₀','ℓ₁','ℓ₂'],[1,1,0,0],[2,0,1,0],[4,0,0,1]]:n<=64?[['x','3x','3x mod 7'],...Array.from({length:7},(_,i)=>[i,i*3,i*3%7])]:n<=70?[['i','xs[i]','ys[i]'],[0,1,3],[1,2,7],[2,4,21]]:[['x','P(x) mod 17'],[1,n>72||n===72&&passed?1:'?'],[2,n>73||n===73&&passed?12:'?'],[4,n>74||n===74&&passed?12:'?']]
+ $('board').innerHTML='<table class="nice-table">'+rows.map((r,j)=>'<tr>'+r.map(y=>j?'<td>'+y+'</td>':'<th>'+y+'</th>').join('')+'</tr>').join('')+'</table>'
+ if(n>=65&&n<=70)info='num *= x − xs[j]   ·   den *= xs[i] − xs[j]'
+ if(n>=73)info='P(x) = 11 + 5x + 2x² (mod 17)'
+ }else{
+ const p=plot('chart77',...a);if(h)p.curve(h,gold,true);if(f)p.curve(f,n===55?green:n===53||n===54?red:blue)
+ z.forEach(([x,y])=>p.dot(x,y,red,z.length<6?'('+x+', '+y+')':''))
+ if(mark)p.dot(...mark,green)
+ }
+ $('label77').textContent=label;$('info77').textContent=info
+}
+function meter77(){
+ $('score77').textContent='Виконано '+track.pass.length+' із 77'
+ $('bar77').value=track.pass.length
+ $('hard77').disabled=!track.hard.length
+ $('hard77').textContent='Повторити складні · '+track.hard.length
+}
+function answer77(x){
+ const i=track.at,t=course[i];passed=Number.isFinite(x)&&Math.abs(t.key-x)<1e-7
+ if(passed){if(!track.pass.includes(i))track.pass.push(i);if(reviewing)track.hard=track.hard.filter(k=>k!==i)}
+ else if(!track.hard.includes(i))track.hard.push(i)
+ const tip=i===0?'Простеж обидві криві при x = 3. Чи однакові їхні висоти?':i===31&&x===2?'Перевір знак другої дужки. 2 − 4 = −2.':t.hint
+ feedback('reply77',passed?t.why:tip,passed?'ok':'err')
+ all('[data-option]').forEach(b=>b.className='choice-btn'+(+b.dataset.option===x?(passed?' correct':' wrong'):''))
+ show('continue77',passed);meter77();saveTrack();graph77()
+}
+let reviewing=false,back77=0
+function step77(i){
+ track.at=i;passed=false;const t=course[i],u=units[t.unit]
+ $('unit77').value=t.unit;$('step77').textContent='Завдання '+(i+1)+' / 77'
+ $('head77').textContent=t.title;$('query77').textContent=t.q
+ $('help77').open=false;$('hint77').textContent=t.hint;feedback('reply77','')
+ $('before77').disabled=i===0;$('continue77').textContent=reviewing?'Далі →':i===76?'Перейти до досліду Шаміра →':'Далі →'
+ show('continue77',false)
+ const slider=t.mode.startsWith('@'),choice=t.mode&&!slider
+ $('control77').innerHTML='';$('option77').innerHTML=''
+ if(slider){
+ const [a,b,d,v]=t.mode.slice(1).split(',')
+ $('control77').innerHTML='<label>'+({4:'Вигин',8:'Стала c',11:'Нахил k',15:'Нахил k',20:'Коефіцієнт a',28:'Коефіцієнт c',35:'Висота b',52:'Кількість вузлів'}[i])+' <output id="out77">'+v+'</output><input type="range" id="knob" min="'+a+'" max="'+b+'" step="'+d+'" value="'+v+'"></label>'
+ }
+ if(choice){$('option77').innerHTML=t.mode.split(';').map((x,j)=>'<button class="choice-btn" type="button" data-option="'+j+'">'+x+'</button>').join('');all('[data-option]').forEach(b=>b.onclick=()=>answer77(+b.dataset.option))}
+ else{
+ $('option77').innerHTML=(slider?'':'<input id="num77" class="num-input" placeholder="Число або дріб" aria-label="Відповідь" required>')+'<button class="btn btn-primary">Перевірити</button>'
+ $(slider?'knob':'num77').oninput=()=>{passed=false;show('continue77',false);feedback('reply77','');if(slider){$('out77').textContent=$('knob').value;graph77()}}
+ }
+ $('form77').onsubmit=e=>{e.preventDefault();if(!choice)answer77(numberOf($(slider?'knob':'num77').value))}
+ meter77();saveTrack();graph77()
+}
+$('unit77').innerHTML=units.map((u,j)=>'<option value="'+j+'">'+(j+1)+'. '+u.name+'</option>').join('')
+$('unit77').onchange=()=>{reviewing=false;step77(units[val('unit77')].start)}
+$('before77').onclick=()=>{reviewing=false;if(track.at)step77(track.at-1)}
+$('hard77').onclick=()=>{if(!reviewing)back77=track.at;reviewing=true;step77(track.hard[0])}
+$('continue77').onclick=()=>{
+ if(!passed)return
+ if(reviewing){if(track.hard.length)step77(track.hard[0]);else{reviewing=false;step77(back77)}}
+ else if(track.at===76){window.goStage(7);$('shamirMod').scrollIntoView({block:'center'});return}
+ else step77(track.at+1)
+ $('stage-8').scrollIntoView({block:'start'})
+}
 
-      <div class="lab-grid">
-        <div>
-          <div class="control-group">
-            <strong>Висоти вузлів $y_0, y_1, y_2$</strong>
-            <div class="slider-row">
-              <div class="slider-head"><label for="s3y0">$y_0$ при $x_0 = -1$</label><span class="mono-val" id="s3y0Val">1.0</span></div>
-              <input type="range" id="s3y0" min="-4" max="5" step="0.2" value="1" />
-            </div>
-            <div class="slider-row">
-              <div class="slider-head"><label for="s3y1">$y_1$ при $x_1 = 1$</label><span class="mono-val" id="s3y1Val">3.0</span></div>
-              <input type="range" id="s3y1" min="-4" max="5" step="0.2" value="3" />
-            </div>
-            <div class="slider-row">
-              <div class="slider-head"><label for="s3y2">$y_2$ при $x_2 = 4$</label><span class="mono-val" id="s3y2Val">0.0</span></div>
-              <input type="range" id="s3y2" min="-4" max="5" step="0.2" value="0" />
-            </div>
-            <div class="btn-row">
-              <button class="btn btn-subtle btn-sm" id="s3AllOnesBtn">Поставити всі $y_i = 1$</button>
-              <button class="btn btn-secondary btn-sm" id="s3ResetBtn">Скинути</button>
-            </div>
-          </div>
+function draw(){[scene,draw1,draw2,draw3,draw4,()=>{},draw6,draw7,graph77][stage]()}
+window.goStage=n=>{
+ stage=n;all('.stage').forEach(t=>t.classList.toggle('active',t.id==='stage-'+n))
+ all('.nav-pill').forEach(t=>{const active=+t.dataset.stage===n;t.classList.toggle('active',active);t.setAttribute('aria-current',active?'step':'false');if(active)t.scrollIntoView({block:'nearest',inline:'nearest'})})
+ window.scrollTo(0,0);if(n===6)sync();draw()
+}
+all('.nav-pill').forEach(t=>t.onclick=()=>window.goStage(+t.dataset.stage))
+all('.theory-toc a').forEach(a=>a.onclick=()=>all('.theory-toc a').forEach(t=>t.classList.toggle('active',t===a)))
+fields();shares();lesson();step77(track.at)
+window.addEventListener('resize',draw)
+document.addEventListener('DOMContentLoaded',()=>{triggerMath();draw()})
 
-          <div class="status-strip">
-            <span class="stat-pill" id="s3SumReadout">Σ lᵢ(x) = 1.000 (при x = 2)</span>
-          </div>
-
-          <div class="challenge-box">
-            <span class="challenge-tag">Інваріант Лагранжа</span>
-            <p class="challenge-q">Що відбудеться з графіком $L_2(x)$, якщо виставити всі висоти рівними $y_0 = y_1 = y_2 = 1$?</p>
-            <div class="choice-list" id="s3QChoices">
-              <button class="choice-btn" data-ok="0" data-msg="Парабола не може пройти через три колінеарні точки на висоті y = 1, не виродившись у пряму.">Буде парабола, що проходить через ці три точки.</button>
-              <button class="choice-btn" data-ok="1" data-msg="Саме так! Єдиним многочленом степеня ≤ 2, який дорівнює 1 у трьох точках, є константа 1. Тому сума базисних поліномів Лагранжа завжди тотожно дорівнює 1: ∑ lᵢ(x) ≡ 1.">Отримаємо горизонтальну пряму $y \equiv 1$ — тотожність $\sum_{i=0}^{n} l_i(x) \equiv 1$.</button>
-            </div>
-            <div class="feedback" id="s3QFb"></div>
-          </div>
-        </div>
-
-        <div class="canvas-box">
-          <canvas id="canvasS3" width="600" height="390"></canvas>
-          <div class="canvas-legend">
-            <span><span class="legend-line" style="background:#214e4a;"></span>Сума $L_2(x)$</span>
-            <span><span class="legend-line" style="background:#c9a24b;"></span>$y_0 l_0(x)$</span>
-            <span><span class="legend-line" style="background:#256f49;"></span>$y_1 l_1(x)$</span>
-            <span><span class="legend-line" style="background:#b43c32;"></span>$y_2 l_2(x)$</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="stage-footer">
-        <button class="btn btn-secondary" onclick="goStage(2)">← Назад</button>
-        <button class="btn btn-primary" onclick="goStage(4)">Етап 4: Катастрофа на краях →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== ЕТАП 4 ==================== -->
-  <section class="stage" id="stage-4">
-    <div class="card">
-      <h2>Етап 4. Феномен Рунге: чому більше вузлів іноді гірше?</h2>
-      <p>Інтуїція підказує: «Більше точок — точніше наближення». Але на рівномірній сітці для гладкої функції Рунге $f(x) = \frac{1}{1 + 25x^2}$ на $[-1, 1]$ інтерполяція високого степеня починає <strong>катастрофічно коливатися біля країв</strong>.</p>
-
-      <div class="lab-grid">
-        <div>
-          <div class="control-group">
-            <div class="slider-row">
-              <div class="slider-head">
-                <label for="s4n">Степінь полінома $n$ (кількість вузлів $n+1$)</label>
-                <span class="mono-val" id="s4nVal">8</span>
-              </div>
-              <input type="range" id="s4n" min="2" max="16" step="2" value="8" />
-            </div>
-            <div style="margin-top:12px;">
-              <div style="font-size:0.84rem; font-weight:600; margin-bottom:6px;">Тип вузлів:</div>
-              <div class="seg-toggle" id="s4ModeToggle">
-                <button class="active" data-mode="uniform">Рівномірні</button>
-                <button data-mode="chebyshev">Вузли Чебишова</button>
-              </div>
-            </div>
-            <div class="status-strip" style="margin-top:12px;">
-              <span class="stat-pill bad" id="s4ErrPill">Макс. похибка |f − L| ≈ 0.000</span>
-            </div>
-          </div>
-
-          <div class="challenge-box">
-            <span class="challenge-tag">Ліки від коливань</span>
-            <p class="challenge-q">Перемкніть режим на <strong>«Вузли Чебишова»</strong> при $n = 14$. Чому зникли вибухові осциляції?</p>
-            <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">Вузли Чебишова $x_k = \cos\!\left(\frac{(2k+1)\pi}{2(n+1)}\right)$ згущуються біля країв інтервалу $[-1, 1]$, мінімізуючи максимум добутку $|\omega_{n+1}(x)| = \prod_{i=0}^{n}|x - x_i|$ у залишковому члені похибки.</p>
-          </div>
-        </div>
-
-        <div class="canvas-box">
-          <canvas id="canvasS4" width="600" height="390"></canvas>
-          <div class="canvas-legend">
-            <span><span class="legend-line" style="background:#214e4a;"></span>Функція Рунге $f(x)$</span>
-            <span><span class="legend-line" style="background:#b43c32;"></span>Інтерполянт $L_n(x)$</span>
-            <span><span class="legend-dot" style="background:#c9a24b;"></span>Вузли інтерполяції</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="stage-footer">
-        <button class="btn btn-secondary" onclick="goStage(3)">← Назад</button>
-        <button class="btn btn-primary" onclick="goStage(5)">Етап 5: Теоретична довідка →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== ЕТАП 5 ==================== -->
-  <section class="stage" id="stage-5">
-    <div class="theory-layout">
-      <aside class="theory-toc">
-        <div class="theory-toc-title">Зміст довідки</div>
-        <a href="#t-def" class="active">1. Означення та формула</a>
-        <a href="#t-unique">2. Теорема єдиності</a>
-        <a href="#t-err">3. Залишковий член похибки</a>
-        <a href="#t-props">4. Властивості базису</a>
-      </aside>
-
-      <div class="card">
-        <section class="theory-section" id="t-def">
-          <h2>1. Означення та формула <button class="jump-link" onclick="goStage(2)">← до експерименту</button></h2>
-          <p>Нехай на відрізку $[a,b]$ задано $n+1$ попарно різних вузлів $x_0, x_1, \dots, x_n$ і відповідні значення $y_i = f(x_i)$.</p>
-          <div class="theorem-box">
-            <div class="theorem-label">Означення</div>
-            <p><strong>Базисні поліноми Лагранжа</strong> (степеня $n$) визначаються як:</p>
-            <div class="math-display">$$l_i(x) = \prod_{\substack{j=0 \\ j \neq i}}^{n} \frac{x - x_j}{x_i - x_j}, \qquad l_i(x_k) = \delta_{ik} = \begin{cases} 1, & k = i, \\ 0, & k \neq i. \end{cases}$$</div>
-            <p><strong>Інтерполяційний поліном Лагранжа</strong> має вигляд:</p>
-            <div class="math-display">$$L_n(x) = \sum_{i=0}^{n} y_i \, l_i(x).$$</div>
-          </div>
-        </section>
-
-        <section class="theory-section" id="t-unique">
-          <h2>2. Теорема існування та єдиності</h2>
-          <div class="theorem-box">
-            <div class="theorem-label">Теорема</div>
-            <p>Для будь-яких $n+1$ попарно різних вузлів $x_0, \dots, x_n$ існує <strong>єдиний</strong> алгебраїчний многочлен $L_n(x)$ степеня не вище $n$, такий що $L_n(x_i) = y_i$ для всіх $i = 0, \dots, n$.</p>
-          </div>
-          <p class="cond-note"><em>Ідея доведення:</em> Якщо $P_n$ і $Q_n$ — два такі поліноми, то їхня різниця $R(x) = P_n(x) - Q_n(x)$ має степінь $\le n$ і щонайменше $n+1$ різних коренів ($x_0, \dots, x_n$). За основною теоремою алгебри $R(x) \equiv 0$, отже $P_n \equiv Q_n$.</p>
-        </section>
-
-        <section class="theory-section" id="t-err">
-          <h2>3. Залишковий член (похибка) <button class="jump-link" onclick="goStage(4)">← до Рунге</button></h2>
-          <div class="theorem-box">
-            <div class="theorem-label">Оцінка похибки</div>
-            <p>Якщо $f \in C^{n+1}[a,b]$, то для будь-якого $x \in [a,b]$ існує точка $\xi \in (a,b)$ така, що:</p>
-            <div class="math-display">$$R_n(x) = f(x) - L_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!} \, \omega_{n+1}(x), \qquad \omega_{n+1}(x) = \prod_{i=0}^{n} (x - x_i).$$</div>
-          </div>
-        </section>
-
-        <section class="theory-section" id="t-props">
-          <h2>4. Ключові властивості базису</h2>
-          <div class="table-wrap">
-            <table class="nice-table">
-              <thead><tr><th>Властивість</th><th>Формула</th><th>Сенс</th></tr></thead>
-              <tbody>
-                <tr><td>Розбиття одиниці</td><td>$\sum_{i=0}^{n} l_i(x) \equiv 1$</td><td>Точність для констант</td></tr>
-                <tr><td>Символ Кронекера</td><td>$l_i(x_j) = \delta_{ij}$</td><td>Незалежність від чужих вузлів</td></tr>
-                <tr><td>Складність</td><td>$O(n^2)$ на точку</td><td>Для багатьох точок краще барицентрична форма $O(n)$</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <div class="stage-footer">
-          <button class="btn btn-secondary" onclick="goStage(4)">← Назад</button>
-          <button class="btn btn-primary" onclick="goStage(6)">Етап 6: Техніка обчислювань →</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== ЕТАП 6 ==================== -->
-  <section class="stage" id="stage-6">
-    <div class="card">
-      <h2>Етап 6. Алгоритм і реалізація на Python</h2>
-      <div class="algo-steps">
-        <div class="algo-step">
-          <div class="algo-step-head"><span class="algo-num">1</span>Перевірка вузлів</div>
-          Переконайтесь, що всі $x_i$ попарно різні, інакше знаменник $x_i - x_j$ дорівнюватиме нулю.
-        </div>
-        <div class="algo-step">
-          <div class="algo-step-head"><span class="algo-num">2</span>Цикл по базису</div>
-          Для кожного $i$ обчисліть добуток $l_i(x)$ по всіх $j \neq i$ та помножте на $y_i$.
-        </div>
-        <div class="algo-step">
-          <div class="algo-step-head"><span class="algo-num">3</span>Сумування / поле $\mathbb{F}_p$</div>
-          У криптографії ділення замінюється множенням на обернений елемент $d^{-1} \bmod p$.
-        </div>
-      </div>
-
-      <div class="code-tabs">
-        <button class="code-tab active" data-tab="classic">Класичний (float)</button>
-        <button class="code-tab" data-tab="modp">Над скінченним полем $\mathbb{F}_p$</button>
-      </div>
-
-      <div class="code-panel active" id="tab-classic">
-        <div class="code-wrap">
-          <div class="code-header"><span>lagrange.py</span><button class="copy-btn" onclick="copyCode(this)">Копіювати</button></div>
-<pre class="py-code">def lagrange_eval(xs, ys, x):
-    """Обчислює значення полінома Лагранжа L_n(x)."""
-    n = len(xs)
-    total = 0.0
-    for i in range(n):
-        term = ys[i]
-        for j in range(n):
-            if i != j:
-                term *= (x - xs[j]) / (xs[i] - xs[j])
-        total += term
-    return total
-
-# Приклад з Етапу 1: (0, 1), (2, 3), (5, 18)
-xs, ys = [0, 2, 5], [1, 3, 18]
-print(f"L(3) = {lagrange_eval(xs, ys, 3):.4f}")  # 6.4000</pre>
-        </div>
-      </div>
-
-      <div class="code-panel" id="tab-modp">
-        <div class="code-wrap">
-          <div class="code-header"><span>lagrange_fp.py</span><button class="copy-btn" onclick="copyCode(this)">Копіювати</button></div>
-<pre class="py-code">def lagrange_at_zero_mod(points, p):
-    """Відновлює секрет S = P(0) mod p за частками (x_i, y_i)."""
-    secret = 0
-    for i, (xi, yi) in enumerate(points):
-        num, den = 1, 1
-        for j, (xj, _) in enumerate(points):
-            if i != j:
-                num = (num * (-xj)) % p
-                den = (den * (xi - xj)) % p
-        secret = (secret + yi * num * pow(den, -1, p)) % p
-    return secret
-
-# Схема Шаміра (p = 257, поріг k = 3)
-print("S =", lagrange_at_zero_mod([(1, 134), (2, 22), (4, 152)], 257))</pre>
-        </div>
-      </div>
-
-      <div class="stage-footer">
-        <button class="btn btn-secondary" onclick="goStage(5)">← Назад</button>
-        <button class="btn btn-primary" onclick="goStage(7)">Етап 7: Прикладні задачі →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== ЕТАП 7 ==================== -->
-  <section class="stage" id="stage-7">
-    <div class="card">
-      <h2>Етап 7. Схема розділення секрету Шаміра (над $\mathbb{F}_{257}$)</h2>
-      <p>У криптографії поліном Лагранжа використовується, щоб розділити секрет $S = P(0)$ між учасниками. Поліном степеня $k - 1 = 2$ має вигляд $P(x) = S + a_1 x + a_2 x^2 \pmod{257}$. Оберіть будь-які <strong>3 частки</strong> із 5, щоб відновити секрет — або переконайтеся, що 2 часток недостатньо!</p>
-
-      <div class="control-group">
-        <strong>Секретні параметри:</strong> просте число $p = 257$, поріг $k = 3$.
-        <div class="share-grid" id="shamirShares"></div>
-        <div class="status-strip">
-          <span class="stat-pill" id="shamirStatus">Оберіть рівно 3 частки…</span>
-        </div>
-        <div class="feedback" id="shamirFb"></div>
-      </div>
-
-      <div class="stage-footer">
-        <button class="btn btn-secondary" onclick="goStage(6)">← Назад</button>
-        <button class="btn btn-primary" onclick="goStage(1)">Повернутися на Етап 1 ↺</button>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  Поліном Лагранжа · Інтерактивна лабораторія та конспект
-</footer>
-
-<script>
-  // ---------- НАВІГАЦІЯ ----------
-  const navPills = document.querySelectorAll('.nav-pill');
-  const stages = document.querySelectorAll('.stage');
-  function goStage(n) {
-    stages.forEach(s => s.classList.remove('active'));
-    navPills.forEach(p => {
-      const st = Number(p.dataset.stage);
-      p.classList.toggle('active', st === n);
-      if (st < n) p.classList.add('done');
-    });
-    const el = document.getElementById('stage-' + n);
-    if (el) el.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    if (n === 1) drawS1();
-    if (n === 2) drawS2();
-    if (n === 3) drawS3();
-    if (n === 4) drawS4();
-  }
-  navPills.forEach(p => p.addEventListener('click', () => goStage(Number(p.dataset.stage))));
-
-  // ---------- УТИЛІТА МАЛЮВАННЯ ----------
-  function setupPlot(canvas, xMin, xMax, yMin, yMax) {
-    const ctx = canvas.getContext('2d');
-    const W = canvas.width, H = canvas.height;
-    const pad = 42;
-    const tx = x => pad + (x - xMin) / (xMax - xMin) * (W - 2 * pad);
-    const ty = y => H - pad - (y - yMin) / (yMax - yMin) * (H - 2 * pad);
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, W, H);
-
-    // Сітка
-    ctx.strokeStyle = '#efeae0';
-    ctx.lineWidth = 1;
-    for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x++) {
-      ctx.beginPath(); ctx.moveTo(tx(x), pad); ctx.lineTo(tx(x), H - pad); ctx.stroke();
-    }
-    for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y++) {
-      if ((yMax - yMin) > 12 && y % 5 !== 0) continue;
-      ctx.beginPath(); ctx.moveTo(pad, ty(y)); ctx.lineTo(W - pad, ty(y)); ctx.stroke();
-    }
-
-    // Осі
-    ctx.strokeStyle = '#a9b3b1';
-    ctx.lineWidth = 1.5;
-    if (yMin <= 0 && yMax >= 0) {
-      ctx.beginPath(); ctx.moveTo(pad, ty(0)); ctx.lineTo(W - pad, ty(0)); ctx.stroke();
-    }
-    if (xMin <= 0 && xMax >= 0) {
-      ctx.beginPath(); ctx.moveTo(tx(0), pad); ctx.lineTo(tx(0), H - pad); ctx.stroke();
-    }
-    return { ctx, tx, ty, W, H, pad };
-  }
-
-  function plotFn(plot, fn, xMin, xMax, color, width = 2.5, dashed = false) {
-    const { ctx, tx, ty } = plot;
-    ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = width;
-    if (dashed) ctx.setLineDash([6, 5]);
-    ctx.beginPath();
-    const steps = 260;
-    for (let i = 0; i <= steps; i++) {
-      const x = xMin + (xMax - xMin) * (i / steps);
-      const y = fn(x);
-      if (i === 0) ctx.moveTo(tx(x), ty(y));
-      else ctx.lineTo(tx(x), ty(y));
-    }
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function plotDot(plot, x, y, color = '#b43c32', label = '') {
-    const { ctx, tx, ty } = plot;
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.arc(tx(x), ty(y), 5.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    if (label) {
-      ctx.fillStyle = '#1f2928';
-      ctx.font = '600 12px "JetBrains Mono", monospace';
-      ctx.fillText(label, tx(x) + 8, ty(y) - 8);
-    }
-  }
-
-  function lagrangeBasis(xs, i, x) {
-    let prod = 1;
-    for (let j = 0; j < xs.length; j++) {
-      if (i !== j) prod *= (x - xs[j]) / (xs[i] - xs[j]);
-    }
-    return prod;
-  }
-  function lagrangeEval(xs, ys, x) {
-    let s = 0;
-    for (let i = 0; i < xs.length; i++) s += ys[i] * lagrangeBasis(xs, i, x);
-    return s;
-  }
-
-  // ---------- ВІДПОВІДІ НА ВИБІР ----------
-  function bindChoices(containerId, fbId, onCorrect) {
-    const box = document.getElementById(containerId);
-    const fb = document.getElementById(fbId);
-    if (!box || !fb) return;
-    box.querySelectorAll('.choice-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        box.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('correct', 'wrong'));
-        const ok = btn.dataset.ok === '1';
-        btn.classList.add(ok ? 'correct' : 'wrong');
-        fb.textContent = btn.dataset.msg;
-        fb.className = 'feedback show ' + (ok ? 'ok' : 'err');
-        if (ok && onCorrect) onCorrect();
-      });
-    });
-  }
-
-  // ---------- ЕТАП 1 ----------
-  let s1Mode = 'line';
-  const s1k = document.getElementById('s1k');
-  const s1a = document.getElementById('s1a');
-  const s1c = document.getElementById('s1c');
-
-  function drawS1() {
-    const canvas = document.getElementById('canvasS1');
-    const p = setupPlot(canvas, -0.5, 5.8, -2, 22);
-    if (s1Mode === 'line') {
-      const k = parseFloat(s1k.value);
-      document.getElementById('s1kVal').textContent = k.toFixed(2);
-      const y2 = 1 + 2 * k;
-      const st = document.getElementById('s1StatusLine');
-      st.textContent = `У точці t=2: y = ${y2.toFixed(2)} (ціль: 3.00)`;
-      st.className = 'stat-pill ' + (Math.abs(y2 - 3) < 0.06 ? 'good' : '');
-      plotFn(p, t => 1 + k * t, -0.5, 5.8, '#214e4a', 2.8);
-      plotDot(p, 0, 1, '#b43c32', '(0,1)');
-      plotDot(p, 2, 3, '#b43c32', '(2,3)');
-    } else {
-      const a = parseFloat(s1a.value);
-      const c = parseFloat(s1c.value);
-      document.getElementById('s1aVal').textContent = a.toFixed(2);
-      document.getElementById('s1cVal').textContent = c.toFixed(2);
-      const y5 = 1 + 5 + a * 5 * 3;
-      const st = document.getElementById('s1StatusQuad');
-      st.textContent = `У точці t=5: y = ${y5.toFixed(2)} (ціль: 18.00)`;
-      st.className = 'stat-pill ' + (Math.abs(y5 - 18) < 0.1 ? 'good' : '');
-      if (Math.abs(c) > 0.001) {
-        plotFn(p, t => 1 + t + 0.8 * t * (t - 2), -0.5, 5.8, '#c9a24b', 2, true);
-      }
-      plotFn(p, t => 1 + t + a * t * (t - 2) + c * t * (t - 2) * (t - 5), -0.5, 5.8, '#214e4a', 2.8);
-      plotDot(p, 0, 1, '#b43c32', '(0,1)');
-      plotDot(p, 2, 3, '#b43c32', '(2,3)');
-      plotDot(p, 5, 18, '#b43c32', '(5,18)');
-      if (Math.abs(y5 - 18) < 0.1) {
-        document.getElementById('s1Q2Box').style.display = 'block';
-      }
-    }
-  }
-  s1k.addEventListener('input', drawS1);
-  s1a.addEventListener('input', drawS1);
-  s1c.addEventListener('input', drawS1);
-  document.getElementById('s1AddThirdBtn').addEventListener('click', () => {
-    document.getElementById('s1Q1Box').style.display = 'block';
-  });
-  bindChoices('s1Q1Choices', 's1Q1Fb', () => {
-    s1Mode = 'quad';
-    document.getElementById('s1StepB').style.display = 'block';
-    drawS1();
-  });
-  bindChoices('s1Q2Choices', 's1Q2Fb', () => {
-    document.getElementById('s1CubicWrap').style.display = 'block';
-  });
-
-  // ---------- ЕТАП 2 ----------
-  const s2z1 = document.getElementById('s2z1');
-  const s2z2 = document.getElementById('s2z2');
-  const s2C = document.getElementById('s2C');
-  function drawS2() {
-    const z1 = parseFloat(s2z1.value);
-    const z2 = parseFloat(s2z2.value);
-    const C = parseFloat(s2C.value);
-    document.getElementById('s2z1Val').textContent = z1.toFixed(1);
-    document.getElementById('s2z2Val').textContent = z2.toFixed(1);
-    document.getElementById('s2CVal').textContent = C.toFixed(2);
-    const f = x => C * (x - z1) * (x - z2);
-    const p0 = f(-1), p1 = f(1), p2 = f(4);
-    document.getElementById('s2P0').textContent = `P(−1) = ${p0.toFixed(2)}`;
-    document.getElementById('s2P1').textContent = `P(1) = ${p1.toFixed(2)}`;
-    document.getElementById('s2P2').textContent = `P(4) = ${p2.toFixed(2)}`;
-    const ok = Math.abs(p0 - 1) < 0.06 && Math.abs(p1) < 0.05 && Math.abs(p2) < 0.05;
-    document.getElementById('s2P0').className = 'stat-pill ' + (Math.abs(p0 - 1) < 0.06 ? 'good' : '');
-    document.getElementById('s2P1').className = 'stat-pill ' + (Math.abs(p1) < 0.05 ? 'good' : '');
-    document.getElementById('s2P2').className = 'stat-pill ' + (Math.abs(p2) < 0.05 ? 'good' : '');
-    const fb = document.getElementById('s2SuccessFb');
-    if (ok) {
-      fb.textContent = 'Чудово! Ви щойно зібрали перший базисний поліном l₀(x) = (x−1)(x−4) / 10.';
-      fb.className = 'feedback show ok';
-    } else {
-      fb.className = 'feedback';
-    }
-    const plot = setupPlot(document.getElementById('canvasS2'), -2, 5, -1.2, 2.2);
-    plotFn(plot, x => (x - 1) * (x - 4) / 10, -2, 5, '#c9a24b', 2, true);
-    plotFn(plot, f, -2, 5, '#214e4a', 2.8);
-    plotDot(plot, -1, 1, '#b43c32', '(-1,1)');
-    plotDot(plot, 1, 0, '#b43c32', '(1,0)');
-    plotDot(plot, 4, 0, '#b43c32', '(4,0)');
-  }
-  [s2z1, s2z2, s2C].forEach(el => el.addEventListener('input', drawS2));
-  document.getElementById('s2AutoBtn').addEventListener('click', () => {
-    s2z1.value = 1; s2z2.value = 4; s2C.value = 0.10;
-    drawS2();
-  });
-  bindChoices('s2Q2Choices', 's2Q2Fb');
-
-  // ---------- ЕТАП 3 ----------
-  const s3xs = [-1, 1, 4];
-  const s3y0 = document.getElementById('s3y0');
-  const s3y1 = document.getElementById('s3y1');
-  const s3y2 = document.getElementById('s3y2');
-  function drawS3() {
-    const ys = [parseFloat(s3y0.value), parseFloat(s3y1.value), parseFloat(s3y2.value)];
-    document.getElementById('s3y0Val').textContent = ys[0].toFixed(1);
-    document.getElementById('s3y1Val').textContent = ys[1].toFixed(1);
-    document.getElementById('s3y2Val').textContent = ys[2].toFixed(1);
-    const sumL = lagrangeBasis(s3xs, 0, 2) + lagrangeBasis(s3xs, 1, 2) + lagrangeBasis(s3xs, 2, 2);
-    document.getElementById('s3SumReadout').textContent = `Σ lᵢ(2) = ${sumL.toFixed(3)} (інваріант!)`;
-    const plot = setupPlot(document.getElementById('canvasS3'), -2, 5, -5, 6);
-    const colors = ['#c9a24b', '#256f49', '#b43c32'];
-    for (let i = 0; i < 3; i++) {
-      plotFn(plot, x => ys[i] * lagrangeBasis(s3xs, i, x), -2, 5, colors[i], 1.6, true);
-    }
-    plotFn(plot, x => lagrangeEval(s3xs, ys, x), -2, 5, '#214e4a', 3);
-    for (let i = 0; i < 3; i++) plotDot(plot, s3xs[i], ys[i], colors[i]);
-  }
-  [s3y0, s3y1, s3y2].forEach(el => el.addEventListener('input', drawS3));
-  document.getElementById('s3AllOnesBtn').addEventListener('click', () => {
-    s3y0.value = 1; s3y1.value = 1; s3y2.value = 1; drawS3();
-  });
-  document.getElementById('s3ResetBtn').addEventListener('click', () => {
-    s3y0.value = 1; s3y1.value = 3; s3y2.value = 0; drawS3();
-  });
-  bindChoices('s3QChoices', 's3QFb');
-
-  // ---------- ЕТАП 4 ----------
-  const s4n = document.getElementById('s4n');
-  let s4Mode = 'uniform';
-  const runge = x => 1 / (1 + 25 * x * x);
-  function drawS4() {
-    const n = parseInt(s4n.value, 10);
-    document.getElementById('s4nVal').textContent = n;
-    const xs = [];
-    for (let i = 0; i <= n; i++) {
-      if (s4Mode === 'uniform') xs.push(-1 + 2 * i / n);
-      else xs.push(Math.cos((2 * i + 1) * Math.PI / (2 * (n + 1))));
-    }
-    const ys = xs.map(runge);
-    let maxErr = 0;
-    for (let k = 0; k <= 200; k++) {
-      const x = -1 + 2 * k / 200;
-      maxErr = Math.max(maxErr, Math.abs(runge(x) - lagrangeEval(xs, ys, x)));
-    }
-    const pill = document.getElementById('s4ErrPill');
-    pill.textContent = `Макс. похибка |f − L| ≈ ${maxErr.toFixed(3)}`;
-    pill.className = 'stat-pill ' + (maxErr < 0.15 ? 'good' : 'bad');
-    const plot = setupPlot(document.getElementById('canvasS4'), -1.05, 1.05, -0.5, 1.6);
-    plotFn(plot, runge, -1, 1, '#214e4a', 2.4);
-    plotFn(plot, x => lagrangeEval(xs, ys, x), -1, 1, '#b43c32', 2.2);
-    xs.forEach((x, i) => plotDot(plot, x, ys[i], '#c9a24b'));
-  }
-  s4n.addEventListener('input', drawS4);
-  document.querySelectorAll('#s4ModeToggle button').forEach(b => {
-    b.addEventListener('click', () => {
-      document.querySelectorAll('#s4ModeToggle button').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      s4Mode = b.dataset.mode;
-      drawS4();
-    });
-  });
-
-  // ---------- ЕТАП 6: ВКЛАДКИ ТА КОПІЮВАННЯ ----------
-  document.querySelectorAll('.code-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.code-tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.code-panel').forEach(p => p.classList.remove('active'));
-      tab.classList.add('active');
-      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
-    });
-  });
-  function copyCode(btn) {
-    const code = btn.closest('.code-wrap').querySelector('pre').innerText;
-    navigator.clipboard.writeText(code).then(() => {
-      const old = btn.textContent;
-      btn.textContent = 'Скопійовано!';
-      setTimeout(() => btn.textContent = old, 1400);
-    });
-  }
-
-  // ---------- ЕТАП 7: SHAMIR SECRET SHARING ----------
-  const P = 257;
-  const shamirPts = [[1, 134], [2, 22], [3, 221], [4, 152], [5, 137]]; // P(x) = 42 + 73x + 19x^2 mod 257
-  function mod(a, m) { return ((a % m) + m) % m; }
-  function modInv(a, m) {
-    a = mod(a, m);
-    for (let x = 1; x < m; x++) if ((a * x) % m === 1) return x;
-    return 1;
-  }
-  function shamirRecover(pts) {
-    let secret = 0;
-    for (let i = 0; i < pts.length; i++) {
-      let num = 1, den = 1;
-      for (let j = 0; j < pts.length; j++) {
-        if (i !== j) {
-          num = mod(num * (-pts[j][0]), P);
-          den = mod(den * (pts[i][0] - pts[j][0]), P);
-        }
-      }
-      secret = mod(secret + pts[i][1] * num * modInv(den, P), P);
-    }
-    return secret;
-  }
-  const shareBox = document.getElementById('shamirShares');
-  shamirPts.forEach(([x, y], idx) => {
-    const lbl = document.createElement('label');
-    lbl.className = 'share-chip';
-    lbl.innerHTML = `<input type="checkbox" value="${idx}" /> (${x}, ${y})`;
-    lbl.querySelector('input').addEventListener('change', (e) => {
-      lbl.classList.toggle('checked', e.target.checked);
-      const selected = [...shareBox.querySelectorAll('input:checked')].map(i => shamirPts[Number(i.value)]);
-      const st = document.getElementById('shamirStatus');
-      const fb = document.getElementById('shamirFb');
-      if (selected.length < 3) {
-        st.textContent = `Обрано ${selected.length} з 3 часток — секрет неможливо визначити однозначно`;
-        st.className = 'stat-pill';
-        fb.className = 'feedback';
-      } else {
-        const s = shamirRecover(selected);
-        st.textContent = `Відновлений секрет P(0) mod 257 = ${s}`;
-        st.className = 'stat-pill good';
-        fb.textContent = 'Секрет успішно відновлено за формулою Лагранжа над скінченним полем!';
-        fb.className = 'feedback show ok';
-      }
-    });
-    shareBox.appendChild(lbl);
-  });
-
-  // ---------- ІНІЦІАЛІЗАЦІЯ ----------
-  document.addEventListener('DOMContentLoaded', () => {
-    if (window.renderMathInElement) {
-      renderMathInElement(document.body, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '$', right: '$', display: false }
-        ]
-      });
-    }
-    drawS1();
-  });
+})();
 </script>
 </body>
 </html>
