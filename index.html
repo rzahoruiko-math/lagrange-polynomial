@@ -1,876 +1,1685 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Поліном Лагранжа:Інтерполяція Лагранжа: інтерактивна лабораторія</title>
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['\\(', '\\)']],
-    displayMath: [['\\[', '\\]']]
-  }
-};
-</script>
-<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Поліном Лагранжа — Інтерактивна лабораторія та конспект</title>
 
-<style>
-  :root {
-    --bg: #f6f8fb;
-    --surface: #ffffff;
-    --border: #dce3ec;
-    --text: #1b2432;
-    --muted: #5a677d;
-    --primary: #1a4f8b;
-    --primary-light: #e8f0fa;
-    --accent: #b8860b;
-    --accent-bg: #fdf8e8;
-    --green: #15803d;
-    --red: #b91c1c;
-    --radius: 10px;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.62;
-  }
-  header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 20px 24px 0;
-  }
-  .header-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-  }
-  .uni-badge {
-    font-size: 0.85rem;
-    color: var(--muted);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    margin-bottom: 6px;
-  }
-  h1 {
-    margin: 0 0 6px;
-    font-size: 1.75rem;
-    color: #0f172a;
-  }
-  .subtitle {
-    margin: 0 0 18px;
-    color: var(--muted);
-    font-size: 0.98rem;
-  }
-  nav.tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .tab-btn {
-    background: transparent;
-    border: 1px solid transparent;
-    border-bottom: none;
-    padding: 10px 13px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--muted);
-    cursor: pointer;
-    border-radius: 8px 8px 0 0;
-    transition: 0.15s;
-  }
-  .tab-btn:hover {
-    color: var(--primary);
-    background: var(--primary-light);
-  }
-  .tab-btn.active {
-    background: var(--bg);
-    color: var(--primary);
-    border-color: var(--border);
-    margin-bottom: -1px;
-    border-bottom: 1px solid var(--bg);
-  }
-  .tab-num {
-    display: inline-block;
-    background: var(--primary-light);
-    color: var(--primary);
-    width: 20px;
-    height: 20px;
-    line-height: 20px;
-    text-align: center;
-    border-radius: 50%;
-    font-size: 0.76rem;
-    margin-right: 5px;
-  }
-  .tab-btn.active .tab-num {
-    background: var(--primary);
-    color: #fff;
-  }
-  main {
-    max-width: 1120px;
-    margin: 24px auto 48px;
-    padding: 0 24px;
-  }
-  section.panel { display: none; }
-  section.panel.active { display: block; }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px 28px;
-    margin-bottom: 20px;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-  }
-  h2 {
-    margin-top: 0;
-    font-size: 1.4rem;
-    color: #0f172a;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 10px;
-  }
-  h3 {
-    margin-top: 22px;
-    margin-bottom: 10px;
-    font-size: 1.12rem;
-    color: var(--primary);
-  }
-  .arnold-quote {
-    border-left: 4px solid var(--primary);
-    background: #f0f6ff;
-    padding: 12px 16px;
-    margin: 14px 0;
-    border-radius: 0 8px 8px 0;
-    font-style: italic;
-    color: #1e3a8a;
-  }
-  .def-box, .thm-box {
-    border-left: 4px solid var(--primary);
-    background: #f8fbff;
-    padding: 14px 18px;
-    margin: 16px 0;
-    border-radius: 0 8px 8px 0;
-  }
-  .def-box {
-    border-left-color: var(--accent);
-    background: var(--accent-bg);
-  }
-  .box-title {
-    font-weight: 700;
-    display: block;
-    margin-bottom: 6px;
-    color: #0f172a;
-  }
-  .lab-grid {
-    display: grid;
-    grid-template-columns: 350px 1fr;
-    gap: 20px;
-    align-items: start;
-  }
-  @media (max-width: 860px) {
-    .lab-grid { grid-template-columns: 1fr; }
-  }
-  .controls-pane {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 16px;
-  }
-  .control-group { margin-bottom: 14px; }
-  .control-group label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.88rem;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
-  input[type="range"] { width: 100%; cursor: pointer; }
-  input[type="number"], select {
-    width: 100%;
-    padding: 7px 10px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 0.92rem;
-  }
-  .btn {
-    display: inline-block;
-    padding: 8px 14px;
-    border: 1px solid var(--border);
-    background: #fff;
-    color: var(--text);
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: 0.88rem;
-    cursor: pointer;
-    margin: 4px 4px 4px 0;
-  }
-  .btn:hover { background: #f1f5f9; }
-  .btn-primary {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  .btn-primary:hover { background: #143d6b; }
-  .btn-next {
-    margin-top: 16px;
-    background: #15803d;
-    color: #fff;
-    border-color: #15803d;
-    width: 100%;
-    text-align: center;
-  }
-  .btn-next:hover { background: #166534; }
-  canvas {
-    width: 100%;
-    height: 400px;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    display: block;
-    touch-action: none;
-  }
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    font-size: 0.85rem;
-    margin-top: 10px;
-    color: var(--muted);
-  }
-  .legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .dot {
-    width: 12px;
-    height: 4px;
-    display: inline-block;
-    border-radius: 2px;
-  }
-  .status-banner {
-    margin-top: 10px;
-    padding: 10px 12px;
-    border-radius: 6px;
-    font-size: 0.88rem;
-    background: #eef2f6;
-  }
-  .quiz-opt {
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    background: #fff;
-    border-radius: 6px;
-    margin-bottom: 8px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: 0.15s;
-  }
-  .quiz-opt:hover { border-color: var(--primary); background: var(--primary-light); }
-  .quiz-opt.ok { border-color: var(--green); background: #dcfce7; color: #14532d; font-weight: 600; }
-  .quiz-opt.bad { border-color: var(--red); background: #fee2e2; color: #7f1d1d; }
-  table.logic-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 16px 0;
-    font-size: 0.92rem;
-  }
-  table.logic-table th, table.logic-table td {
-    border: 1px solid var(--border);
-    padding: 10px 12px;
-    text-align: left;
-    vertical-align: top;
-  }
-  table.logic-table th { background: #f1f5f9; }
-  .task-card {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 18px;
-    margin-bottom: 20px;
-    background: #fafbfc;
-  }
-  .inline-input-row {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    margin-top: 10px;
-    flex-wrap: wrap;
-  }
-  .inline-input-row input { width: 120px; }
-  footer {
-    max-width: 1120px;
-    margin: 0 auto 30px;
-    padding: 16px 24px 0;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 0.85rem;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-  }
-</style>
+  <!-- Шрифти (як у класичному академічному посібнику) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX для чітких математичних формул -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg-page: #f6f3ec;
+      --bg-card: #ffffff;
+      --bg-soft: #faf8f3;
+      --bg-theorem: #f1f5f3;
+      --accent: #214e4a;
+      --accent-dark: #183b38;
+      --accent-soft: #e3ece9;
+      --gold: #c9a24b;
+      --gold-line: #dfd3b5;
+      --gold-soft: #efe3be;
+      --text: #1f2928;
+      --text-muted: #52615f;
+      --danger: #b43c32;
+      --danger-soft: #fbeceb;
+      --ok: #256f49;
+      --ok-soft: #e9f6ef;
+      --warn: #9a6b16;
+      --warn-soft: #fdf5e4;
+      --code-bg: #1b2827;
+      --code-text: #eaf0ee;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 12px rgba(31, 41, 40, 0.05);
+      --shadow-md: 0 6px 24px rgba(31, 41, 40, 0.08);
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--text);
+      font-family: var(--font-serif);
+      line-height: 1.68;
+      font-size: 16.5px;
+    }
+
+    /* ---------- ВЕРХНЯ ШАПКА ТА НАВІГАЦІЯ-ПІГУЛКИ ---------- */
+    .site-header {
+      background: var(--bg-page);
+      border-bottom: 1px solid rgba(201, 162, 75, 0.28);
+      padding: 18px 20px 10px;
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .site-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+      line-height: 1.2;
+      color: var(--text);
+      font-weight: 700;
+    }
+    .site-subtitle {
+      margin: 6px 0 0;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .nav-bar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 243, 236, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--gold-line);
+      padding: 10px 16px;
+    }
+    .nav-pills {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 2px;
+    }
+    .nav-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--gold-line);
+      background: #ffffff;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 7px 14px 7px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.12s;
+      white-space: nowrap;
+    }
+    .nav-pill:hover {
+      border-color: var(--gold);
+      background: #fffdf8;
+    }
+    .nav-pill .badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s, color 0.18s;
+    }
+    .nav-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .nav-pill.active .badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+    .nav-pill.done:not(.active) .badge {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    /* ---------- ОСНОВНИЙ КОНТЕЙНЕР ---------- */
+    .main-wrap {
+      max-width: 1220px;
+      margin: 22px auto 60px;
+      padding: 0 18px;
+    }
+    .stage { display: none; animation: fadeIn 0.22s ease; }
+    .stage.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #ece6d8;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 680px) {
+      .card { padding: 20px 18px; }
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      color: var(--accent);
+      font-size: 1.55rem;
+      line-height: 1.28;
+      border-bottom: 1.5px solid var(--gold-line);
+      padding-bottom: 8px;
+    }
+    h3 {
+      margin: 20px 0 10px;
+      font-family: var(--font-sans);
+      color: var(--text);
+      font-size: 1.06rem;
+      font-weight: 700;
+    }
+
+    .quote-bar {
+      background: var(--bg-soft);
+      border-left: 3px solid var(--gold);
+      padding: 12px 18px;
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      color: var(--text-muted);
+      margin: 12px 0 18px;
+      font-size: 0.96rem;
+    }
+
+    /* ---------- СІТКА ІНТЕРАКТИВНИХ СЦЕН ---------- */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: 24px;
+      align-items: start;
+      margin-top: 14px;
+    }
+    @media (max-width: 920px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-box {
+      background: #fffefb;
+      border: 1px solid var(--gold-line);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .canvas-box canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background: #ffffff;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .canvas-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .legend-line {
+      display: inline-block;
+      width: 18px;
+      height: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+      border-radius: 2px;
+    }
+
+    /* ---------- КОНТРОЛИ, КНОПКИ, СЛАЙДЕРИ ---------- */
+    .control-group {
+      background: var(--bg-soft);
+      border: 1px solid #e7e0cf;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+    .slider-row {
+      margin: 10px 0;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+    .slider-head label { font-weight: 600; color: var(--text); }
+    .mono-val {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    input[type="range"]:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 9px 16px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-secondary:hover { background: var(--accent-soft); }
+    .btn-subtle {
+      background: var(--gold-soft);
+      color: var(--text);
+      border-color: var(--gold-line);
+    }
+    .btn-subtle:hover { background: #e8d7a8; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 8px; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    /* ---------- МЕХАНІКА BRILLIANT: ПИТАННЯ ТА ДІАГНОСТИКА ---------- */
+    .challenge-box {
+      background: #fcfaf4;
+      border: 1.5px solid var(--gold-line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 14px 0;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+    .challenge-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--warn);
+      background: var(--warn-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .challenge-q {
+      margin: 0 0 10px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.48;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+    }
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .choice-btn {
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      line-height: 1.42;
+      background: #ffffff;
+      border: 1.5px solid #ddd6c5;
+      border-radius: 10px;
+      padding: 10px 13px;
+      cursor: pointer;
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .choice-btn:hover { border-color: var(--accent); background: #f8fbfa; }
+    .choice-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: #16472d;
+      font-weight: 600;
+    }
+    .choice-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #7d251d;
+    }
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      display: none;
+      font-family: var(--font-sans);
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-soft); color: #16472d; border-left: 3px solid var(--ok); }
+    .feedback.err { background: var(--danger-soft); color: #7d251d; border-left: 3px solid var(--danger); }
+    .feedback.info { background: var(--accent-soft); color: var(--accent-dark); border-left: 3px solid var(--accent); }
+
+    details.hint-box {
+      margin-top: 12px;
+      border: 1px dashed var(--gold);
+      border-radius: 10px;
+      padding: 8px 13px;
+      background: #fffdf6;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+    }
+    details.hint-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--warn);
+      user-select: none;
+    }
+    details.hint-box[open] summary { margin-bottom: 8px; }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+    }
+    .stat-pill {
+      background: #ffffff;
+      border: 1px solid #dfd7c4;
+      border-radius: 8px;
+      padding: 5px 10px;
+    }
+    .stat-pill.good { border-color: var(--ok); background: var(--ok-soft); color: #16472d; font-weight: 600; }
+    .stat-pill.bad { border-color: var(--danger); background: var(--danger-soft); color: #7d251d; font-weight: 600; }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--gold-line);
+    }
+
+    /* ---------- СТИЛЬ ВИКЛАДАЧА: ТЕОРЕТИЧНА ДОВІДКА ---------- */
+    .theory-layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .theory-layout { grid-template-columns: 1fr; }
+      .theory-toc { position: static !important; }
+    }
+    .theory-toc {
+      position: sticky;
+      top: 72px;
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 16px 14px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #ece6d8;
+      font-family: var(--font-sans);
+    }
+    .theory-toc-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0 10px 8px;
+      border-bottom: 1px solid #ece6d8;
+      margin-bottom: 8px;
+    }
+    .theory-toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.86rem;
+      line-height: 1.38;
+      padding: 7px 10px;
+      border-radius: 8px;
+      transition: background 0.14s, color 0.14s;
+    }
+    .theory-toc a:hover { background: var(--bg-soft); color: var(--accent); }
+    .theory-toc a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .theory-section {
+      scroll-margin-top: 82px;
+      margin-bottom: 34px;
+    }
+    .theory-section:last-child { margin-bottom: 0; }
+    .theory-section h2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 1.36rem;
+    }
+    .jump-link {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .jump-link:hover { background: #cfe0db; }
+
+    .theorem-box {
+      background: var(--bg-theorem);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 15px 20px;
+      margin: 14px 0;
+    }
+    .theorem-label {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .theorem-box p { margin: 6px 0; }
+    .math-display {
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+    .cond-note {
+      font-size: 0.96rem;
+      color: #2c3836;
+      margin: 8px 0 14px;
+    }
+
+    /* ---------- ТАБЛИЦІ ---------- */
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table.nice-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 0.87rem;
+    }
+    table.nice-table th, table.nice-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid #e6dfd0;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.nice-table th {
+      background: var(--bg-theorem);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    table.nice-table tr:last-child td { border-bottom: none; }
+    table.nice-table td.num, table.nice-table th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+    table.nice-table tr.total-row td {
+      background: var(--bg-soft);
+      font-weight: 700;
+      border-top: 2px solid var(--gold-line);
+    }
+
+    /* ---------- ЕТАП 6: КОД, АЛГОРИТМ, ПОШАГОВІ ВКЛАДКИ ---------- */
+    .algo-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+    .algo-step {
+      background: var(--bg-soft);
+      border: 1px solid #e6dfd0;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-family: var(--font-sans);
+      font-size: 0.87rem;
+      line-height: 1.48;
+    }
+    .algo-step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .algo-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.74rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .code-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .code-tab {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--gold-line);
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .code-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .code-panel { display: none; }
+    .code-panel.active { display: block; }
+    .code-wrap {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.06);
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: #b7c9c6;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .copy-btn {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.22); }
+    pre.py-code {
+      margin: 0;
+      padding: 15px 18px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.56;
+      color: var(--code-text);
+    }
+
+    /* ---------- ЕТАП 7: ЗАДАЧІ ТА SHAMIR LAB ---------- */
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+    .num-input, select.ui-select {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      padding: 8px 12px;
+      border: 1.5px solid #d5ccb7;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+    }
+    .num-input { width: 110px; }
+    .num-input:focus, select.ui-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .share-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .share-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      background: #ffffff;
+      border: 1.5px solid #d5ccb7;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .share-chip input { accent-color: var(--accent); cursor: pointer; }
+    .share-chip.checked {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .seg-toggle {
+      display: inline-flex;
+      border: 1px solid var(--gold-line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .seg-toggle button {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 7px 13px;
+      cursor: pointer;
+    }
+    .seg-toggle button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    footer.site-footer {
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 20px 16px 36px;
+      border-top: 1px solid var(--gold-line);
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+  </style>
 </head>
 <body>
 
-<header>
+<header class="site-header">
   <div class="header-inner">
-    <div class="uni-badge">Індуктивний курс математичного аналізу · Методика В. І. Арнольда та Discovery Learning</div>
-    <h1>Як відновити неперервний рух за окремими спалахами?</h1>
-    <p class="subtitle">Від фізичного експерименту та геометричної інтуїції — до формально-логічної теорії та прикладних моделей</p>
-    <nav class="tabs" role="tablist">
-      <button class="tab-btn active" id="tab-0" onclick="switchTab(0)"><span class="tab-num">1</span>Природна проблема</button>
-      <button class="tab-btn" id="tab-1" onclick="switchTab(1)"><span class="tab-num">2</span>Винахід «перемикачів»</button>
-      <button class="tab-btn" id="tab-2" onclick="switchTab(2)"><span class="tab-num">3</span>Деформація та інваріанти</button>
-      <button class="tab-btn" id="tab-3" onclick="switchTab(3)"><span class="tab-num">4</span>Катастрофа на краях</button>
-      <button class="tab-btn" id="tab-4" onclick="switchTab(4)"><span class="tab-num">5</span>Формальна теорія</button>
-      <button class="tab-btn" id="tab-5" onclick="switchTab(5)"><span class="tab-num">6</span>Прикладні задачі</button>
-    </nav>
+    <div class="eyebrow">Індуктивна лабораторія · Конспект · Обчислювальний практикум</div>
+    <h1 class="site-title">Інтерполяційний поліном Лагранжа</h1>
+    <p class="site-subtitle">Від геометричного експерименту й нерівновіддалених вузлів — до строгої теорії, коду на Python і схеми Шаміра над $\mathbb{F}_p$</p>
   </div>
 </header>
 
-<main>
-  <!-- ЕТАП 1: ПРИРОДНА ПРОБЛЕМА -->
-  <section id="panel-0" class="panel active">
-    <div class="card">
-      <h2>Етап 1. Фізична задача замість аксіом</h2>
-      <div class="arnold-quote">
-        «Математика — це експериментальна наука, частина фізики. Формула без геометричного образу мертва». — В. І. Арнольд
-      </div>
-      <p>Уявіть, що датчик зафіксував висоту тіла лише у три моменти часу: <strong>\(t = -2\)</strong> (висота 2), <strong>\(t = 0\)</strong> (висота \(-1\)) та <strong>\(t = 2\)</strong> (висота 2). Між цими спалахами — порожнеча. Нам потрібно відновити найпростішу гладку траєкторію.</p>
-      
-      <div class="lab-grid">
-        <div class="controls-pane">
-          <div class="control-group">
-            <label>Кривизна траєкторії \(a\): <span id="lbl-s1-a">0.30</span></label>
-            <input type="range" id="sl-s1-a" min="-1.0" max="1.5" step="0.05" value="0.30" oninput="drawStep1()">
-          </div>
-          <p style="font-size:0.88rem; color:var(--muted);">Змінюйте кривизну параболи \(y = a t^2 - 1\), доки крива не пройде крізь усі три спалахи радара.</p>
-          <div class="status-banner" id="st-s1">Поточне відхилення у точці t = 2: 1.80</div>
-          <button class="btn btn-next" onclick="switchTab(1)">Перейти до Етапу 2: А як для довільних точок? →</button>
-        </div>
-        <div>
-          <canvas id="cv-0" width="660" height="400"></canvas>
-          <div class="legend">
-            <span><i class="dot" style="background:#1a4f8b"></i> Ваша гіпотеза траєкторії</span>
-            <span><i class="dot" style="background:#b91c1c"></i> Зафіксовані вимірювання датчика</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<nav class="nav-bar-wrap" aria-label="Етапи курсу">
+  <div class="nav-pills" id="navPills">
+    <button class="nav-pill active" data-stage="1"><span class="badge">1</span>Природна проблема</button>
+    <button class="nav-pill" data-stage="2"><span class="badge">2</span>Винахід «перемикачів»</button>
+    <button class="nav-pill" data-stage="3"><span class="badge">3</span>Деформація та інваріанти</button>
+    <button class="nav-pill" data-stage="4"><span class="badge">4</span>Катастрофа на краях</button>
+    <button class="nav-pill" data-stage="5"><span class="badge">5</span>Теоретична довідка</button>
+    <button class="nav-pill" data-stage="6"><span class="badge">6</span>Техніка обчислювань</button>
+    <button class="nav-pill" data-stage="7"><span class="badge">7</span>Прикладні задачі</button>
+  </div>
+</nav>
 
-  <!-- ЕТАП 2: ВИНАХІД ПЕРЕМИКАЧІВ -->
-  <section id="panel-1" class="panel">
+<main class="main-wrap">
+
+  <!-- ==================== ЕТАП 1 ==================== -->
+  <section class="stage active" id="stage-1">
     <div class="card">
-      <h2>Етап 2. Пошук «атомів»: як не розв'язувати громіздкі системи?</h2>
-      <p>Якщо вимірювань стане 5 або 10, підбирати коефіцієнти вручну чи розв'язувати систему рівнянь — складно і некрасиво. Жозеф-Луї Лагранж поставив геніальне геометричне питання:</p>
-      <p><strong>«Чи можна побудувати криву-перемикач, яка дорівнює \(1\) у першій точці (\(x = -2\)), але притискається до нуля (\(0\)) у всіх інших точках (\(x = 1\) та \(x = 3\))?»</strong></p>
+      <h2>Етап 1. Як відновити неперервний рух за окремими спалахами?</h2>
+      <div class="quote-bar">«Математика — це експериментальна наука, частина фізики. Формула без геометричного образу мертва». — В. І. Арнольд</div>
+
+      <p>Датчик висоти спрацював не через рівні проміжки часу, а коли прорвався сигнал: у момент $t = 0$ висота дорівнювала $y = 1$, а в момент $t = 2$ — уже $y = 3$. На першому кроці через дві точки легко провести пряму $y = 1 + kt$.</p>
 
       <div class="lab-grid">
-        <div class="controls-pane">
-          <div class="control-group">
-            <label>Перший нуль на осі X (\(z_1\)): <span id="lbl-s2-z1">0.0</span></label>
-            <input type="range" id="sl-s2-z1" min="-3.5" max="3.5" step="0.5" value="0.0" oninput="drawStep2()">
-          </div>
-          <div class="control-group">
-            <label>Другий нуль на осі X (\(z_2\)): <span id="lbl-s2-z2">2.0</span></label>
-            <input type="range" id="sl-s2-z2" min="-3.5" max="3.5" step="0.5" value="2.0" oninput="drawStep2()">
-          </div>
-          <div class="control-group">
-            <label>Масштаб висоти (\(C\)): <span id="lbl-s2-c">0.12</span></label>
-            <input type="range" id="sl-s2-c" min="0.01" max="0.30" step="0.01" value="0.12" oninput="drawStep2()">
-          </div>
-          <button class="btn" onclick="solveStep2()">Зібрати автоматично</button>
-          <div class="status-banner" id="st-s2">Спрямуйте червоні точки-нулі у x = 1 та x = 3.</div>
-          <button class="btn btn-next" onclick="switchTab(2)">Перейти до Етапу 3: Збираємо цілу криву →</button>
-        </div>
         <div>
-          <canvas id="cv-1" width="660" height="400"></canvas>
-          <div class="legend">
-            <span><i class="dot" style="background:#1a4f8b"></i> Крива \(P(x) = C(x - z_1)(x - z_2)\)</span>
-            <span><i class="dot" style="background:#15803d"></i> Ціль у своєму вузлі \((-2, 1)\)</span>
-            <span><i class="dot" style="background:#b91c1c"></i> Чужі вузли \((1, 0)\) та \((3, 0)\)</span>
+          <div class="control-group" id="s1StepA">
+            <strong>Крок 1А. Дві точки — пряма</strong>
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="s1k">Нахил прямої $k$ у $y = 1 + kt$</label>
+                <span class="mono-val" id="s1kVal">0.30</span>
+              </div>
+              <input type="range" id="s1k" min="-0.5" max="3.0" step="0.05" value="0.30" />
+            </div>
+            <div class="status-strip">
+              <span class="stat-pill" id="s1StatusLine">У точці t=2: y = 1.60 (ціль: 3.00)</span>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="s1AddThirdBtn" style="margin-top:8px;">Додати 3-й сигнал датчика: (5, 18) →</button>
+          </div>
+
+          <div class="challenge-box" id="s1Q1Box" style="display:none;">
+            <span class="challenge-tag">Прогноз перед дією</span>
+            <p class="challenge-q">З’явився третій (нерівновіддалений!) спалах у момент $t = 5$, висота $y = 18$. Чи вистачить прямої лінії, щоб пройти крізь усі три точки $(0,1)$, $(2,3)$ і $(5,18)$?</p>
+            <div class="choice-list" id="s1Q1Choices">
+              <button class="choice-btn" data-ok="0" data-msg="Якщо змінити нахил k, щоб влучити в (5, 18), пряма негайно «злетить» із точки (2, 3).">Так, треба лише збільшити кут нахилу $k$.</button>
+              <button class="choice-btn" data-ok="0" data-msg="Нерівновіддаленість сама по собі не заважає прямій: точка (5, 6) лягла б на ту саму пряму y = 1 + t. Проблема саме в зміні швидкості росту.">Ні, бо відстані між вузлами різні ($2 - 0 \neq 5 - 2$).</button>
+              <button class="choice-btn" data-ok="1" data-msg="Точно! На ділянці [0, 2] середня швидкість дорівнює (3−1)/2 = 1, а на [2, 5] вона стрибнула до (18−3)/3 = 5. Пряма має сталий нахил, тож потрібен квадратичний «вигин» a·t(t−2), який дорівнює 0 у перших двох точках.">Ні: на $[0,2]$ нахил дорівнює $1$, а на $[2,5]$ уже $5$ — потрібен вигин (крива 2-го степеня).</button>
+            </div>
+            <div class="feedback" id="s1Q1Fb"></div>
+          </div>
+
+          <div class="control-group" id="s1StepB" style="display:none;">
+            <strong>Крок 1Б. Парабола, «приколота» в $(0,1)$ і $(2,3)$</strong>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin:6px 0;">Множник $t(t-2)$ обертається в нуль при $t=0$ і $t=2$, тому він <em>не псує</em> перші дві точки. Підберіть кривизну $a$ для $(5,18)$.</p>
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="s1a">Кривизна $a$ у $y = 1 + t + a\cdot t(t-2)$</label>
+                <span class="mono-val" id="s1aVal">0.00</span>
+              </div>
+              <input type="range" id="s1a" min="-0.4" max="1.6" step="0.05" value="0.00" />
+            </div>
+            <div class="status-strip">
+              <span class="stat-pill" id="s1StatusQuad">У точці t=5: y = 6.00 (ціль: 18.00)</span>
+            </div>
+          </div>
+
+          <div class="challenge-box" id="s1Q2Box" style="display:none;">
+            <span class="challenge-tag">Пастка єдиності</span>
+            <p class="challenge-q">Параболу $P(t) = 0.8t^2 - 0.6t + 1$ знайдено. Чи може існувати <strong>інший</strong> многочлен, який теж проходить через усі три точки $(0,1)$, $(2,3)$, $(5,18)$?</p>
+            <div class="choice-list" id="s1Q2Choices">
+              <button class="choice-btn" data-ok="0" data-msg="Обережно! Парабола єдина лише серед многочленів степеня ≤ 2. Без обмеження степеня кривих безліч.">Ні, через три точки проходить узагалі єдиний многочлен.</button>
+              <button class="choice-btn" data-ok="1" data-msg="Блискуче! Доданок c·t(t−2)(t−5) дорівнює 0 у всіх трьох вузлах. Покрутіть повзунок c нижче, щоб побачити цілу родину кубічних кривих!">Так — можна додати $c\cdot t(t-2)(t-5)$, отримавши многочлен 3-го степеня.</button>
+              <button class="choice-btn" data-ok="0" data-msg="І на рівномірній, і на нерівномірній сітці обмеження на степінь працює однаково.">Так, але тільки тому, що вузли нерівновіддалені.</button>
+            </div>
+            <div class="feedback" id="s1Q2Fb"></div>
+            <div id="s1CubicWrap" style="display:none; margin-top:12px;">
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="s1c">Кубічне збурення $c$ у $P(t) + c\cdot t(t-2)(t-5)$</label>
+                  <span class="mono-val" id="s1cVal">0.00</span>
+                </div>
+                <input type="range" id="s1c" min="-0.25" max="0.25" step="0.01" value="0.00" />
+              </div>
+              <p style="font-size:0.82rem; color:var(--text-muted); margin:4px 0 0;">Усі три вузли лишаються «прибитими», а крива між ними вільно змінюється!</p>
+            </div>
           </div>
         </div>
+
+        <div class="canvas-box">
+          <canvas id="canvasS1" width="600" height="390"></canvas>
+          <div class="canvas-legend">
+            <span><span class="legend-line" style="background:#214e4a;"></span>Ваша крива</span>
+            <span><span class="legend-line" style="background:#c9a24b;"></span>Базова парабола (при $c \neq 0$)</span>
+            <span><span class="legend-dot" style="background:#b43c32;"></span>Вимірювання датчика</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <span style="font-family:var(--font-sans); font-size:0.85rem; color:var(--text-muted);">Підказка: уже тут ви використали «занулення у відомих точках». Далі — зробимо з цього універсальний механізм.</span>
+        <button class="btn btn-primary" onclick="goStage(2)">Етап 2: Винахід «перемикачів» →</button>
       </div>
     </div>
   </section>
 
-  <!-- ЕТАП 3: ДЕФОРМАЦІЯ ТА ІНВАРІАНТИ -->
-  <section id="panel-2" class="panel">
+  <!-- ==================== ЕТАП 2 ==================== -->
+  <section class="stage" id="stage-2">
     <div class="card">
-      <h2>Етап 3. Принцип суперпозиції та геометричні інваріанти</h2>
-      <p>Коли у вас є «перемикач» для кожної точки, достатньо помножити кожен із них на потрібну висоту \(y_i\) і додати їх разом. У точці \(x_i\) працює лише її власний перемикач, а всі інші вимкнені (\(0\)).</p>
+      <h2>Етап 2. Пошук «атомів»: як не розв’язувати громіздкі системи?</h2>
+      <p>Якщо вимірювань стане 5 або 10, підбирати $a, b, c$ чи розв’язувати систему лінійних рівнянь — довго й неприємно. Лагранж поставив геометричне питання: чи можна для кожного вузла збудувати незалежний <strong>«перемикач»</strong> $l_i(x)$ — криву, яка дає $1$ у своєму вузлі та «вимкнена» ($0$) у всіх чужих?</p>
+
+      <p>Маємо три <strong>нерівновіддалені</strong> вузли на осі $x$: <strong class="mono-val">x₀ = −1</strong>, <strong class="mono-val">x₁ = 1</strong>, <strong class="mono-val">x₂ = 4</strong>. Спробуйте зібрати перемикач $l_0(x)$ для першого вузла $x_0 = -1$.</p>
 
       <div class="lab-grid">
-        <div class="controls-pane">
-          <p style="font-size:0.88rem; margin-top:0;"><strong>Експеримент Арнольда (деформація):</strong> потягніть мишкою (або пальцем) <strong>червону точку</strong> вгору чи вниз на графіку.</p>
-          <div class="control-group">
-            <label style="justify-content:flex-start; gap:8px; cursor:pointer;"><input type="checkbox" id="chk-s3-waves" checked onchange="drawStep3()"> Показувати базисні перемикачі \(l_i(x)\)</label>
-          </div>
-          <p style="font-size:0.88rem; font-weight:600;">Концептуальне запитання (Harvard ConcepTest):</p>
-          <p style="font-size:0.86rem; color:var(--muted);">Коли ви тягаєте червону точку вертикально (\(y_1\)), як змінюється зелений базисний перемикач \(l_2(x)\)?</p>
-          <div class="quiz-opt" onclick="checkS3Quiz(this, false)">Він розтягується слідом за червоною точкою</div>
-          <div class="quiz-opt" onclick="checkS3Quiz(this, true)">Залишається незмінним (інваріантним), бо залежить лише від X-координат</div>
-          <div class="status-banner" id="st-s3">Потягніть будь-який вузол на площині.</div>
-          <button class="btn btn-next" onclick="switchTab(3)">Перейти до Етапу 4: Де ламається модель? →</button>
-        </div>
         <div>
-          <canvas id="cv-2" width="660" height="400"></canvas>
-          <div class="legend">
-            <span><i class="dot" style="background:#1a4f8b"></i> Підсумкова крива \(L(x)\)</span>
-            <span><i class="dot" style="background:#15803d"></i> Базисний перемикач \(l_2(x)\) (пунктир)</span>
+          <div class="challenge-box">
+            <span class="challenge-tag">Мікрозадача перед дією</span>
+            <p class="challenge-q">Як перетворити загальний вигляд $P(x) = C(x - z_1)(x - z_2)$ на «прожектор», що світить рівно на $x_0 = -1$ і не заважає іншим точкам? Пересувайте нулі $z_1, z_2$ та масштаб $C$.</p>
+            <div class="control-group" style="margin:10px 0 0; background:#fff;">
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="s2z1">Перший нуль $z_1$</label>
+                  <span class="mono-val" id="s2z1Val">0.0</span>
+                </div>
+                <input type="range" id="s2z1" min="-2" max="5" step="0.5" value="0" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="s2z2">Другий нуль $z_2$</label>
+                  <span class="mono-val" id="s2z2Val">2.5</span>
+                </div>
+                <input type="range" id="s2z2" min="-2" max="5" step="0.5" value="2.5" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head">
+                  <label for="s2C">Масштаб висоти $C$</label>
+                  <span class="mono-val" id="s2CVal">0.22</span>
+                </div>
+                <input type="range" id="s2C" min="-0.35" max="0.35" step="0.01" value="0.22" />
+              </div>
+            </div>
+
+            <div class="status-strip" id="s2Readout">
+              <span class="stat-pill" id="s2P0">P(−1) = ?</span>
+              <span class="stat-pill" id="s2P1">P(1) = ?</span>
+              <span class="stat-pill" id="s2P2">P(4) = ?</span>
+            </div>
+
+            <div class="feedback" id="s2SuccessFb"></div>
+
+            <details class="hint-box">
+              <summary>Застрягли? Відкрити підказку</summary>
+              <p style="margin:4px 0;">Щоб перемикач не спотворював висоти $y_1$ та $y_2$, він повинен дорівнювати нулю у чужих вузлах $x_1 = 1$ і $x_2 = 4$ (в будь-якому порядку). Після цього підберіть $C = \frac{1}{(-1-1)(-1-4)}$.</p>
+              <button class="btn btn-subtle btn-sm" id="s2AutoBtn">Показати готову збірку</button>
+            </details>
+          </div>
+
+          <div class="challenge-box" id="s2CheckBox">
+            <span class="challenge-tag">Перевірка конструкції</span>
+            <p class="challenge-q">Яким має бути <strong>знаменник</strong> у формулі другого перемикача $l_1(x)$ для тих самих нерівновіддалених вузлів $(-1, 1, 4)$?</p>
+            <div class="choice-list" id="s2QChoices">
+              <button class="choice-btn" data-ok="0" data-msg="Це значення дасть −1·(−4) = 4, але нам потрібно підставляти саме «свій» вузол x₁ = 1.">$(0 - (-1))(0 - 4)$</button>
+              <button class="choice-btn" data-ok="1" data-msg="Саме так! Підставляємо x₁ = 1 у чисельник (x + 1)(x − 4): отримуємо (1+1)(1−4) = 2·(−3) = −6, тож l₁(1) = 1. Зверніть увагу на знак «−»!">$(1 - (-1))(1 - 4) = -6$</button>
+              <button class="choice-btn" data-ok="0" data-msg="Цей вираз не дає одиницю при x = 1; перемножувати треба різниці від свого вузла x₁ до кожного чужого.">$(4 - (-1))(4 - 1) = 15$</button>
+            </div>
+            <div class="feedback" id="s2QFb"></div>
+          </div>
+
+          <div class="control-group" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span>Оглянути готові перемикачі для $(-1, 1, 4)$:</span>
+            <div class="seg-toggle" id="s2InspectToggle">
+              <button class="active" data-mode="custom">Ваш $P(x)$</button>
+              <button data-mode="l0">$l_0(x)$</button>
+              <button data-mode="l1">$l_1(x)$</button>
+              <button data-mode="l2">$l_2(x)$</button>
+            </div>
           </div>
         </div>
+
+        <div class="canvas-box">
+          <canvas id="canvasS2" width="600" height="390"></canvas>
+          <div class="canvas-legend">
+            <span><span class="legend-line" style="background:#214e4a;"></span>Крива перемикача</span>
+            <span><span class="legend-dot" style="background:#256f49;"></span>Ціль $(x_i, 1)$</span>
+            <span><span class="legend-dot" style="background:#b43c32;"></span>Нулі у чужих вузлах $(x_j, 0)$</span>
+          </div>
+          <div id="s2FormulaOut" style="margin-top:12px; font-family:var(--font-mono); font-size:0.84rem; background:var(--bg-soft); padding:10px 12px; border-radius:8px; color:var(--accent-dark);"></div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goStage(1)">← Етап 1</button>
+        <button class="btn btn-primary" onclick="goStage(3)">Етап 3: Деформація та інваріанти →</button>
       </div>
     </div>
   </section>
 
-  <!-- ЕТАП 4: КАТАСТРОФА НА КРАЯХ -->
-  <section id="panel-3" class="panel">
+  <!-- ==================== ЕТАП 3 ==================== -->
+  <section class="stage" id="stage-3">
     <div class="card">
-      <h2>Етап 4. Межі моделі та «катастрофа» на краях (Явище Рунге)</h2>
-      <div class="arnold-quote">
-        «Будь-яка математична модель має межі застосовності. Справжнє розуміння починається там, де ви бачите, як і чому модель руйнується».
+      <h2>Етап 3. Суперпозиція, деформація та нерівновіддалені вузли</h2>
+      <p>Зібравши перемикачі $l_i(x)$, ми просто множимо кожен на потрібну висоту $y_i$ і додаємо: $L(x) = \sum y_i l_i(x)$. Тягніть <strong>будь-який вузол</strong> на графіку мишею або пальцем — як <strong>по вертикалі ($y_i$)</strong>, так і <strong>по горизонталі ($x_i$)</strong>!</p>
+
+      <div class="btn-row" style="margin-bottom:12px;">
+        <span style="font-family:var(--font-sans); font-size:0.84rem; font-weight:600; color:var(--text-muted);">Набори вузлів:</span>
+        <button class="btn btn-subtle btn-sm" id="presetDefault">Базові нерівновіддалені (4)</button>
+        <button class="btn btn-subtle btn-sm" id="presetMathros2">MathRos: $y = x^2$ (1, 2, 4)</button>
+        <button class="btn btn-subtle btn-sm" id="presetMathros3">MathRos: $y = x^3$ (0, 1, 3, 4)</button>
+        <button class="btn btn-secondary btn-sm" id="presetClose">Зламати: зблизити вузли</button>
       </div>
-      <p>Інтуїція підказує: чим більше точок вимірювання ми візьмемо для гладкої дзвоноподібної кривої \(f(x) = \frac{1}{1+25x^2}\), тим точнішим буде поліном. Перевірте цю гіпотезу на експерименті!</p>
 
       <div class="lab-grid">
-        <div class="controls-pane">
-          <div class="control-group">
-            <label>Кількість точок вимірювання: <span id="lbl-s4-n">5</span></label>
-            <input type="range" id="sl-s4-n" min="3" max="15" step="2" value="5" oninput="drawStep4()">
-          </div>
-          <div class="control-group">
-            <label>Як розташовані точки:</label>
-            <select id="sel-s4-mode" onchange="drawStep4()">
-              <option value="uniform">Рівномірно по відрізку (класика)</option>
-              <option value="chebyshev">Згущення до країв (вузли Чебишова)</option>
-            </select>
-          </div>
-          <div class="status-banner" id="st-s4">Збільште кількість точок до 13–15 і подивіться на краї!</div>
-          <button class="btn btn-next" onclick="switchTab(4)">Перейти до Етапу 5: Формально-логічні висновки →</button>
-        </div>
         <div>
-          <canvas id="cv-3" width="660" height="400"></canvas>
-          <div class="legend">
-            <span><i class="dot" style="background:#15803d"></i> Справжня природна крива \(f(x)\)</span>
-            <span><i class="dot" style="background:#b91c1c"></i> Інтерполяційний поліном \(L_n(x)\)</span>
+          <div class="canvas-box">
+            <canvas id="canvasS3" width="640" height="410"></canvas>
+            <div class="canvas-legend">
+              <span><span class="legend-line" style="background:#214e4a;"></span>$L(x)$</span>
+              <span><span class="legend-line" style="background:#256f49;"></span>Виділений базис $l_2(x)$ (пунктир)</span>
+              <span><span class="legend-dot" style="background:#b43c32;"></span>Вузол $P_0$</span>
+              <span><span class="legend-dot" style="background:#c9a24b;"></span>Контрольна точка $x^*$</span>
+            </div>
+            <div class="control-group" style="margin:12px 0 0; padding:10px 14px;">
+              <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;">
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-weight:600;">
+                  <input type="checkbox" id="s3ShowBasis" checked style="accent-color:var(--accent);" />
+                  Показувати перемикач $l_2(x)$
+                </label>
+                <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                  <input type="checkbox" id="s3ShowAllBasis" style="accent-color:var(--accent);" />
+                  Усі $l_i(x)$
+                </label>
+              </div>
+              <div class="slider-row" style="margin:10px 0 2px;">
+                <div class="slider-head">
+                  <label for="s3ProbeX">Вертикальний зонд $x^*$ (синхронізовано з Етапом 6)</label>
+                  <span class="mono-val" id="s3ProbeVal">0.50</span>
+                </div>
+                <input type="range" id="s3ProbeX" min="-3" max="4.5" step="0.1" value="0.5" />
+              </div>
+              <div class="status-strip" id="s3Stats"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="challenge-box">
+            <span class="challenge-tag">ConcepTest 1 · Вертикаль</span>
+            <p class="challenge-q">Тягніть <strong>червону точку $P_0$</strong> лише <em>вгору або вниз</em> (змінюючи $y_0$). Як поводиться пунктирний зелений перемикач $l_2(x)$?</p>
+            <div class="choice-list" id="s3Q1Choices">
+              <button class="choice-btn" data-ok="0" data-msg="Ні, піднімається лише сама крива L(x) через доданок y₀·l₀(x). Подивіться на пунктирний l₂(x) під час перетягування!">Він розтягується слідом за червоною точкою.</button>
+              <button class="choice-btn" data-ok="1" data-msg="Правильно! У формулі l₂(x) взагалі немає жодного yᵢ — це геометричний інваріант, що залежить лише від розташування вузлів на осі X.">Залишається незмінним (інваріантним), бо залежить лише від $x$-координат.</button>
+            </div>
+            <div class="feedback" id="s3Q1Fb"></div>
+          </div>
+
+          <div class="challenge-box">
+            <span class="challenge-tag">ConcepTest 2 · Горизонталь (нерівновіддалені вузли)</span>
+            <p class="challenge-q">Тепер потягніть ту саму точку $P_0$ <em>ліворуч або праворуч</em> (змінюючи $x_0$). Що станеться з $l_2(x)$, хоча сам вузол $x_2$ не рухався?</p>
+            <div class="choice-list" id="s3Q2Choices">
+              <button class="choice-btn" data-ok="0" data-msg="Хибна аналогія з вертикальним тестом: l₂(x) зобов’язаний проходити крізь (x₀, 0), тож він не може лишатися старим.">Не зміниться, бо точка $x_2$ на місці.</button>
+              <button class="choice-btn" data-ok="1" data-msg="Точно! Його нуль мусить переїхати за новим x₀, а знаменник (x₂ − x₀) змінюється. Спробуйте натиснути «Зламати: зблизити вузли» і подивіться, як lᵢ(x) вистрілює до нескінченності!">Перебудується повністю: його корінь рухається за $x_0$, а знаменник $(x_2 - x_0)$ перераховується.</button>
+            </div>
+            <div class="feedback" id="s3Q2Fb"></div>
+          </div>
+
+          <div class="control-group" style="font-size:0.86rem;">
+            <strong>Поточні координати вузлів:</strong>
+            <div id="s3NodesList" class="mono-val" style="display:block; margin-top:6px; white-space:normal; line-height:1.6;"></div>
+            <p style="margin:8px 0 0; color:var(--text-muted);">Натисніть на Етапі 6, щоб побачити повну таблицю обчислень $l_i(x^*)$ і Python-перевірку саме для цих вузлів.</p>
           </div>
         </div>
       </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goStage(2)">← Етап 2</button>
+        <button class="btn btn-primary" onclick="goStage(4)">Етап 4: Де ламається модель? →</button>
+      </div>
     </div>
   </section>
 
-  <!-- ЕТАП 5: ФОРМАЛЬНА ТЕОРІЯ -->
-  <section id="panel-4" class="panel">
+  <!-- ==================== ЕТАП 4 ==================== -->
+  <section class="stage" id="stage-4">
     <div class="card">
-      <h2>Етап 5. Кристалізація: формально-логічна система</h2>
-      <p>Тепер, коли кожен геометричний механізм досліджено на практиці, ми можемо перекласти наші спостереження на строгу мову університетської математики (дедуктивну систему означень і теорем).</p>
+      <h2>Етап 4. Межі моделі та «катастрофа» на краях (явище Рунге)</h2>
+      <div class="quote-bar">«Справжнє розуміння моделі починається там, де ви бачите, як і чому вона руйнується».</div>
 
-      <h3>Таблиця переходу: від інтуїції до формалізму</h3>
-      <table class="logic-table">
-        <thead>
-          <tr>
-            <th>Що ви робили на практиці (Індукція)</th>
-            <th>Формально-логічний висновок (Дедукція)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Притискали криву до нуля в точках \(x_j\) множниками \((x - x_j)\) на Етапі 2.</td>
-            <td><strong>Теорема Безу:</strong> число \(c\) є коренем многочлена \(P(x)\) тоді й лише тоді, коли \(P(x)\) ділиться на \((x - c)\) без остачі.</td>
-          </tr>
-          <tr>
-            <td>Переконалися, що через 3 точки проходить тільки одна парабола (Етап 1).</td>
-            <td><strong>Єдиність інтерполяції:</strong> ненульовий многочлен степеня \(\le n\) має не більше \(n\) коренів; різниця двох розв'язків має \(n+1\) корінь, отже тотожно дорівнює нулю.</td>
-          </tr>
-          <tr>
-            <td>Налаштували «перемикачі» \(l_i(x)\), що дають \(1\) у своєму вузлі та \(0\) в інших (Етап 2).</td>
-            <td><strong>Символ Кронекера:</strong> \(l_i(x_j) = \delta_{ij}\). Лінійна незалежність базисних поліномів у просторі \(\mathbb{R}_n[x]\).</td>
-          </tr>
-          <tr>
-            <td>Побачили вибух похибки на краях відрізка при рівномірній сітці (Етап 4).</td>
-            <td><strong>Теорема про залишковий член та мінімаксність Чебишова:</strong> похибка пропорційна \(\omega_{n+1}(x) = \prod (x-x_i)\), максимум якої мінімізується коренями многочлена Чебишова \(T_{n+1}(x)\).</td>
-          </tr>
-        </tbody>
-      </table>
+      <p>Розгляньмо абсолютно гладку, нескінченно диференційовну дзвоноподібну криву Рунге $f(x) = \dfrac{1}{1 + 25x^2}$ на відрізку $[-1, 1]$. Спочатку — ваша гіпотеза, потім — експеримент.</p>
 
-      <h3>Суворі формулювання для іспиту</h3>
+      <div class="lab-grid">
+        <div>
+          <div class="challenge-box">
+            <span class="challenge-tag">Predict → Test</span>
+            <p class="challenge-q">Якщо взяти <strong>15 рівномірно розташованих вузлів</strong> на $[-1, 1]$ і побудувати $L_{14}(x)$, що відбудеться між вузлами?</p>
+            <div class="choice-list" id="s4QChoices">
+              <button class="choice-btn" data-ok="0" data-msg="Здавалося б, логічно — але саме тут класична інтуїція підводить! Повзунок розблоковано: докрутіть до 15 точок і переконайтесь на власні очі.">Похибка рівномірно зменшиться по всьому відрізку $[-1, 1]$.</button>
+              <button class="choice-btn" data-ok="1" data-msg="Ви вгадали механізм катастрофи Рунге! Тепер перевірте це на графіку й перемкніться на вузли Чебишова, щоб побачити, як згущення біля країв усе рятує.">У центрі буде чудове наближення, а біля країв $\pm 1$ виникнуть гігантські паразитні осциляції.</button>
+              <button class="choice-btn" data-ok="0" data-msg="Ні, формула гарантує точний збіг у всіх 15 вузлах. Помилка вибухає саме МІЖ ними.">Поліном перестане проходити через самі вузли інтерполяції.</button>
+            </div>
+            <div class="feedback" id="s4QFb"></div>
+          </div>
 
-      <div class="def-box">
-        <span class="box-title">Означення 1 (Базисні поліноми Лагранжа)</span>
-        Нехай \(x_0, x_1, \dots, x_n \in \mathbb{R}\) — попарно різні вузли інтерполяції. <em>Базисними поліномами Лагранжа</em> називають многочлени степеня \(n\):
-        \[l_i(x) = \prod_{\substack{j=0 \\ j \neq i}}^{n} \frac{x - x_j}{x_i - x_j}, \qquad i = 0, 1, \dots, n.\]
+          <div class="control-group" id="s4Controls">
+            <div class="slider-row">
+              <div class="slider-head">
+                <label for="s4N">Кількість вузлів $N$ (степінь полінома $n = N - 1$)</label>
+                <span class="mono-val" id="s4NVal">5</span>
+              </div>
+              <input type="range" id="s4N" min="3" max="17" step="2" value="5" disabled />
+              <div id="s4LockHint" style="font-size:0.78rem; color:var(--warn); margin-top:3px;">🔒 Спочатку оберіть гіпотезу вище, щоб розблокувати повзунок.</div>
+            </div>
+
+            <div style="margin:12px 0;">
+              <div style="font-weight:600; font-size:0.86rem; margin-bottom:6px;">Розташування вузлів:</div>
+              <div class="seg-toggle" id="s4GridToggle">
+                <button class="active" data-grid="uniform">Рівномірні</button>
+                <button data-grid="chebyshev">Вузли Чебишова</button>
+              </div>
+            </div>
+
+            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-size:0.86rem;">
+              <input type="checkbox" id="s4AutoY" style="accent-color:var(--accent);" />
+              Автомасштаб осі Y (показати всю висоту піків)
+            </label>
+
+            <div class="status-strip" style="margin-top:12px;">
+              <span class="stat-pill" id="s4ErrUniform">max |похибка| (рівном.): —</span>
+              <span class="stat-pill" id="s4ErrCheb">max |похибка| (Чебишов): —</span>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-subtle btn-sm" id="s4Jump15" disabled>Стрибнути одразу до N = 15</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-box">
+          <canvas id="canvasS4" width="620" height="400"></canvas>
+          <div class="canvas-legend">
+            <span><span class="legend-line" style="background:#214e4a;"></span>Справжня $f(x) = \frac{1}{1+25x^2}$</span>
+            <span><span class="legend-line" style="background:#b43c32;"></span>Поліном Лагранжа $L_{N-1}(x)$</span>
+            <span><span class="legend-dot" style="background:#c9a24b;"></span>Вузли інтерполяції</span>
+          </div>
+          <p id="s4OffscreenNote" style="margin:8px 0 0; font-family:var(--font-sans); font-size:0.82rem; color:var(--danger); display:none;"></p>
+        </div>
       </div>
 
-      <div class="thm-box">
-        <span class="box-title">Теорема 1 (Існування та єдиність інтерполяційного полінома Лагранжа)</span>
-        Для довільних попарно різних вузлів \(x_0, \dots, x_n\) та довільних значень \(y_0, \dots, y_n \in \mathbb{R}\) існує єдиний многочлен \(L_n(x)\) степеня \(\deg L_n \le n\), такий що \(L_n(x_i) = y_i\) для всіх \(i \in \{0, \dots, n\}\). Він подається у вигляді:
-        \[L_n(x) = \sum_{i=0}^{n} y_i \, l_i(x).\]
-        <strong>Логічне доведення:</strong>
-        <ol style="margin: 8px 0 0 18px; padding: 0;">
-          <li><em>Існування:</em> Оскільки \(\deg l_i = n\), їхня лінійна комбінація \(L_n(x)\) має степінь \(\le n\). Підставляючи \(x = x_k\), отримуємо \(L_n(x_k) = \sum_{i=0}^n y_i \delta_{ik} = y_k\).</li>
-          <li><em>Єдиність:</em> Припустимо, існує інший многочлен \(Q_n(x)\) (\(\deg Q_n \le n\)) із \(Q_n(x_k) = y_k\). Розглянемо \(R(x) = L_n(x) - Q_n(x)\). Маємо \(\deg R \le n\), але \(R(x_k) = 0\) у \(n+1\) різних точках. За наслідком із теореми Безу многочлен степеня \(\le n\), що має \(n+1\) корінь над полем \(\mathbb{R}\), є нульовим: \(R(x) \equiv 0 \Rightarrow L_n(x) \equiv Q_n(x)\). \(\blacksquare\)</li>
-        </ol>
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goStage(3)">← Етап 3</button>
+        <button class="btn btn-primary" onclick="goStage(5)">Етап 5: Теоретична довідка →</button>
       </div>
-
-      <div class="thm-box">
-        <span class="box-title">Теорема 2 (Оцінка похибки інтерполяції)</span>
-        Якщо \(f \in C^{n+1}[a,b]\), то для кожного \(x \in [a,b]\) існує точка \(\xi \in (a,b)\) така, що:        \[f(x) - L_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!} \prod_{i=0}^{n}(x - x_i).\]
-      </div>
-
-      <button class="btn btn-next" onclick="switchTab(5)">Перейти до Етапу 6: Вирішення прикладних задач →</button>
     </div>
   </section>
 
-  <!-- ЕТАП 6: ПРИКЛАДНІ ЗАДАЧІ -->
-  <section id="panel-5" class="panel">
+  <!-- ==================== ЕТАП 5 (АТЛАС ВИКЛАДАЧА) ==================== -->
+  <section class="stage" id="stage-5">
+    <div class="theory-layout">
+      <aside class="theory-toc" id="theoryToc">
+        <div class="theory-toc-title">Зміст довідки</div>
+        <a href="#th-1" class="active">1. Постановка задачі та нерівні вузли</a>
+        <a href="#th-2">2. Базисні поліноми і $\delta_{ij}$</a>
+        <a href="#th-3">3. Існування та єдиність</a>
+        <a href="#th-4">4. Інваріанти та контрольна сума</a>
+        <a href="#th-5">5. Оцінка залишкового члена</a>
+        <a href="#th-6">6. Мінімаксність Чебишова</a>
+        <a href="#th-7">7. Чому умови суттєві</a>
+        <a href="#th-8">8. Порівняння з формою Ньютона</a>
+        <a href="#th-9">9. Техніка обчислювань</a>
+        <a href="#th-10">10. Скінченне поле $\mathbb{F}_p$</a>
+        <a href="#th-11">11. Дивовижні приклади</a>
+      </aside>
+
+      <div class="card" id="theoryContent">
+        <!-- 1 -->
+        <section class="theory-section" id="th-1">
+          <h2>1. Постановка задачі та нерівновіддалені вузли <button class="jump-link" onclick="goStage(1)">↗ Етап 1</button></h2>
+          <p>Нехай на відрізку $[a, b]$ задано $n + 1$ <strong>попарно різних</strong> вузлів інтерполяції $a \le x_0 < x_1 < \dots < x_n \le b$ і відповідні значення $y_0, y_1, \dots, y_n$. Зверніть увагу: жодної вимоги рівного кроку $h = x_{i+1} - x_i$ немає — формула Лагранжа однаково працює для довільних нерівновіддалених сіток (як у реальних датчиків чи прикладів із курсу MathRos).</p>
+
+          <div class="table-wrap">
+            <table class="nice-table">
+              <thead>
+                <tr><th>Що ви спостерігали (Індукція)</th><th>Строга мова курсу (Дедукція)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>«Притискання» кривої до нуля множниками $(x - x_j)$</td><td><strong>Теорема Безу:</strong> $P(c)=0 \iff (x-c) \mid P(x)$.</td></tr>
+                <tr><td>Єдина парабола через 3 точки, але безліч кубічних</td><td><strong>Єдиність при $\deg L_n \le n$:</strong> різниця двох розв’язків має $n+1$ корінь.</td></tr>
+                <tr><td>Незалежність форми $l_2(x)$ від руху $y_0$</td><td><strong>Символ Кронекера</strong> $l_i(x_j) = \delta_{ij}$ та базис простору $\mathbb{R}_n[x]$.</td></tr>
+                <tr><td>Вибух похибки біля $\pm 1$ для рівної сітки</td><td>Залежність похибки від $\omega_{n+1}(x) = \prod (x-x_i)$ та мінімізація вузлами Чебишова.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 2 -->
+        <section class="theory-section" id="th-2">
+          <h2>2. Базисні поліноми («перемикачі») і символ Кронекера <button class="jump-link" onclick="goStage(2)">↗ Етап 2</button></h2>
+          <div class="theorem-box">
+            <div class="theorem-label">Означення 1 (Базисні поліноми Лагранжа)</div>
+            <p>Для попарно різних вузлів $x_0, x_1, \dots, x_n$ <em>базисними поліномами Лагранжа</em> називають многочлени степеня $n$:</p>
+            <div class="math-display">$$l_i(x) = \prod_{\substack{j=0 \\ j \neq i}}^{n} \frac{x - x_j}{x_i - x_j} = \frac{\omega_{n+1}(x)}{(x - x_i)\,\omega'_{n+1}(x_i)}, \qquad i = 0, 1, \dots, n,$$</div>
+            <p>де $\omega_{n+1}(x) = \prod_{j=0}^{n}(x - x_j)$ — вузловий многочлен. Кожен $l_i$ задовольняє властивість символу Кронекера: $l_i(x_j) = \delta_{ij}$ ($1$ при $i=j$, і $0$ при $i \neq j$).</p>
+          </div>
+          <p class="cond-note">Поліноми $l_0, \dots, l_n$ лінійно незалежні: якщо $\sum c_i l_i(x) \equiv 0$, то підстановка $x = x_k$ миттєво дає $c_k = 0$. Отже, вони утворюють базис векторного простору $\mathbb{R}_n[x]$.</p>
+        </section>
+
+        <!-- 3 -->
+        <section class="theory-section" id="th-3">
+          <h2>3. Теорема існування та єдиності</h2>
+          <div class="theorem-box">
+            <div class="theorem-label">Теорема 1 (Існування та єдиність полінома Лагранжа)</div>
+            <p>Над довільним полем $\mathbb{K}$ (зокрема $\mathbb{R}$, $\mathbb{C}$ або $\mathbb{F}_p$) для будь-яких попарно різних $x_0, \dots, x_n \in \mathbb{K}$ і будь-яких $y_0, \dots, y_n \in \mathbb{K}$ існує <strong>єдиний</strong> многочлен $L_n(x)$ степеня $\deg L_n \le n$, такий що $L_n(x_i) = y_i$ для всіх $i = 0, \dots, n$. Він записується як:</p>
+            <div class="math-display">$$L_n(x) = \sum_{i=0}^{n} y_i\, l_i(x).$$</div>
+          </div>
+
+          <details class="hint-box">
+            <summary>Спочатку подумайте, потім відкрийте доведення: скільки коренів матиме $R(x) = L_n(x) - Q_n(x)$?</summary>
+            <p><strong>1. Існування:</strong> $\deg l_i = n \Rightarrow \deg L_n \le n$. При $x = x_k$: $L_n(x_k) = \sum_{i=0}^n y_i \delta_{ik} = y_k$.</p>
+            <p><strong>2. Єдиність:</strong> нехай $Q_n$ — інший розв’язок із $\deg Q_n \le n$. Тоді $R(x) = L_n(x) - Q_n(x)$ має $\deg R \le n$, але обертається в нуль у $n+1$ різних точках $x_0, \dots, x_n$. Над полем ненульовий многочлен степеня $\le n$ має не більше $n$ коренів (наслідок із теореми Безу), отже $R(x) \equiv 0 \Rightarrow L_n \equiv Q_n$. $\blacksquare$</p>
+          </details>
+        </section>
+
+        <!-- 4 -->
+        <section class="theory-section" id="th-4">
+          <h2>4. Інваріанти та контрольна тотожність <button class="jump-link" onclick="goStage(3)">↗ Етап 3</button></h2>
+          <div class="theorem-box">
+            <div class="theorem-label">Наслідок (Розбиття одиниці)</div>
+            <p>Для довільної точки $x \in \mathbb{K}$ і будь-яких попарно різних вузлів виконується тотожність:</p>
+            <div class="math-display">$$\sum_{i=0}^{n} l_i(x) \equiv 1.$$</div>
+          </div>
+          <p class="cond-note">Справді, стала функція $f(x) \equiv 1$ має степінь $0 \le n$, а за єдиністю інтерполяційний поліном для $y_0 = \dots = y_n = 1$ мусить збігатися з нею тотожно. На практиці це найшвидша контрольна перевірка й вручну, і в коді.</p>
+        </section>
+
+        <!-- 5 -->
+        <section class="theory-section" id="th-5">
+          <h2>5. Оцінка залишкового члена (похибка)</h2>
+          <div class="theorem-box">
+            <div class="theorem-label">Теорема 2 (Залишковий член інтерполяції)</div>
+            <p>Якщо $f \in C^{n+1}[a, b]$, то для кожного $x \in [a, b]$ існує точка $\xi = \xi(x) \in (a, b)$ така, що:</p>
+            <div class="math-display">$$f(x) - L_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!} \prod_{i=0}^{n}(x - x_i) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\,\omega_{n+1}(x).$$</div>
+          </div>
+          <p class="cond-note">Похибка розкладається на два незалежні фактори: властивість самої функції ($f^{(n+1)}$) і геометрію сітки ($\omega_{n+1}$). Навіть при гладкій функції великі значення $f^{(n+1)}$ здатні перебити ділення на $(n+1)!$.</p>
+        </section>
+
+        <!-- 6 -->
+        <section class="theory-section" id="th-6">
+          <h2>6. Мінімаксність вузлів Чебишова <button class="jump-link" onclick="goStage(4)">↗ Етап 4</button></h2>
+          <div class="theorem-box">
+            <div class="theorem-label">Теорема 3 (Оптимальний вибір сітки)</div>
+            <p>Серед усіх наборів $n+1$ вузлів на $[-1, 1]$ найбільше значення $|\omega_{n+1}(x)|$ на $[-1, 1]$ досягає мінімуму ($2^{-n}$), коли вузлами є корені многочлена Чебишова першого роду $T_{n+1}(x) = \cos\big((n+1)\arccos x\big)$:</p>
+            <div class="math-display">$$x_k = \cos\!\left(\frac{2k + 1}{2(n + 1)}\,\pi\right), \qquad k = 0, 1, \dots, n.$$</div>
+          </div>
+          <p class="cond-note">Для довільного відрізка $[a, b]$ застосовують афінне відображення $t_k = \frac{a+b}{2} + \frac{b-a}{2}x_k$. Вузли згущуються біля кінців, «притискаючи» крайові піки.</p>
+        </section>
+
+        <!-- 7 -->
+        <section class="theory-section" id="th-7">
+          <h2>7. Чому умови суттєві (контрприклади)</h2>
+          <p class="cond-note">У кожній теоремі вище немає «зайвих слів» — варто зламати бодай одну умову, і конструкція розсипається:</p>
+          <div class="theorem-box">
+            <div class="theorem-label">Перевірка меж застосовності</div>
+            <p><strong>1. Збіг вузлів ($x_i = x_j$):</strong> у знаменнику з’являється $0$, задача або суперечлива ($y_i \neq y_j$), або недовизначена ($y_i = y_j$ — тоді потрібна інтерполяція Ерміта із похідною).</p>
+            <p><strong>2. Зняття обмеження $\deg L_n \le n$:</strong> єдиність втрачається, бо для довільного $c \neq 0$ многочлен $L_n(x) + c\,\omega_{n+1}(x)$ дає ті самі значення у вузлах.</p>
+            <p><strong>3. Заміна поля $\mathbb{F}_p$ на кільце $\mathbb{Z}_m$ зі складеним $m$:</strong> якщо $\gcd(x_i - x_j, m) > 1$, оберненого елемента $(x_i - x_j)^{-1} \bmod m$ не існує — і ділення неможливе.</p>
+          </div>
+        </section>
+
+        <!-- 8 -->
+        <section class="theory-section" id="th-8">
+          <h2>8. Порівняння з формою Ньютона</h2>
+          <p>Оскільки поліном єдиний, форми Лагранжа й Ньютона описують <strong>одну й ту саму криву</strong>, але відрізняються обчислювальним зручністю:</p>
+          <p class="cond-note">У формі Лагранжа додавання нового вузла $(x_{n+1}, y_{n+1})$ змушує <strong>перераховувати всі базисні поліноми $l_i(x)$ заново</strong>. У формі Ньютона через розділені різниці до попереднього полінома просто дописується один новий доданок. Натомість Лагранж ідеально прозорий для аналізу залежності від $y_i$ і для відновлення секрету в одній точці $x=0$.</p>
+        </section>
+
+        <!-- 9 -->
+        <section class="theory-section" id="th-9">
+          <h2>9. Техніка обчислювань <button class="jump-link" onclick="goStage(6)">↗ Етап 6</button></h2>
+          <p>Обчислення $L_n(x^*)$ за прямою формулою має складність $O(n^2)$. Якщо окремо накопичувати чисельник <code>num</code> і знаменник <code>den</code>, замість $n(n+1)$ ділень виконується лише $n+1$. Для багаторазового обчислення (побудови графіка) ваги $w_i = 1 / \prod_{j\neq i}(x_i - x_j)$ обчислюють один раз — так народжується стійка <strong>барицентрична форма Лагранжа</strong> складності $O(n)$ на нову точку:</p>
+          <div class="math-display">$$L_n(x) = \frac{\sum_{i=0}^{n} \frac{w_i}{x - x_i}\, y_i}{\sum_{i=0}^{n} \frac{w_i}{x - x_i}}, \qquad x \neq x_i.$$</div>
+        </section>
+
+        <!-- 10 -->
+        <section class="theory-section" id="th-10">
+          <h2>10. Інтерполяція над скінченним полем $\mathbb{F}_p$ <button class="jump-link" onclick="goStage(7)">↗ Етап 7</button></h2>
+          <div class="theorem-box">
+            <div class="theorem-label">Теорема 4 (Фундамент схеми Шаміра)</div>
+            <p>Для простого числа $p$ множина залишків $\mathbb{F}_p = \{0, 1, \dots, p-1\}$ утворює поле. Секрет $S = P(0)$ випадкового полінома степеня $< k$ однозначно відновлюється за <strong>будь-якими $k$ частками</strong> $(x_i, y_i)$:</p>
+            <div class="math-display">$$S = L_{k-1}(0) \equiv \sum_{i=1}^{k} y_i \left(\prod_{j \neq i} (-x_j)\right) \left(\prod_{j \neq i}(x_i - x_j)\right)^{-1} \pmod{p}.$$</div>
+          </div>
+          <p class="cond-note">Жодні $k - 1$ часток не дають жодної інформації про $S$: для кожного гіпотетичного $S' \in \mathbb{F}_p$ існує рівно один многочлен степеня $< k$, що проходить через відомі $k - 1$ точок та $(0, S')$.</p>
+        </section>
+
+        <!-- 11 -->
+        <section class="theory-section" id="th-11">
+          <h2>11. Дивовижні приклади</h2>
+          <p><strong>1. Феномен Рунге:</strong> нескінченно гладка функція $1/(1+25x^2)$ розходиться при рівномірному збільшенні кількості вузлів на $[-1, 1]$ (дивіться Етап 4).</p>
+          <p><strong>2. Пастка Фібоначчі:</strong> єдиний многочлен степеня $\le 5$ через шість перших чисел Фібоначчі $(1,1), (2,1), (3,2), (4,3), (5,5), (6,8)$ у точці $x=7$ дає <strong>$8$</strong>, а не $13$ (графічна перевірка — на Етапі 7).</p>
+          <p><strong>3. Криптографія без втрат точності:</strong> над $\mathbb{R}$ інтерполяція має похибку округлення; над $\mathbb{F}_p$ арифметика абсолютно точна — жодних `0.9999999999999998`, а секрет захищено інформаційно-теоретично.</p>
+        </section>
+      </div>
+    </div>
+
+    <div class="stage-footer">
+      <button class="btn btn-secondary" onclick="goStage(4)">← Етап 4</button>
+      <button class="btn btn-primary" onclick="goStage(6)">Етап 6: Техніка обчислювань і Python →</button>
+    </div>
+  </section>
+
+  <!-- ==================== ЕТАП 6 (ТЕХНІКА ОБЧИСЛЮВАНЬ) ==================== -->
+  <section class="stage" id="stage-6">
     <div class="card">
-      <h2>Етап 6. Від формули до моделі: прикладні задачі</h2>
-      <p>Розв'яжіть три задачі математичного моделювання, спираючись на формулу Лагранжа та принцип роботи «перемикачів».</p>
+      <h2>Етап 6. Техніка обчислювань: від алгоритму до коду на Python</h2>
+      <p>Щоб формула перетворилася на надійну програму, потрібні три речі: чітка послідовність кроків (замість громіздкої блок-схеми), захист від ділення на нуль та перевірка інваріанта $\sum l_i(x^*) = 1$.</p>
 
-      <div class="task-card">
-        <h3 style="margin-top:0;">Задача 1. Криптографія: розшифрування коду доступу (Схема Шаміра)</h3>
-        <p>Секретний код сейфа \(S\) заховано як вільний член параболи \(P(x) = S + a_1 x + a_2 x^2\), тобто \(S = P(0)\). Трьом інженерам видали їхні «ключі» — точки на цій параболі: <strong>\((1, 12)\)</strong>, <strong>\((2, 15)\)</strong> та <strong>\((3, 22)\)</strong>.</p>
-        <p><strong>Завдання:</strong> обчисліть секретний код \(S = P(0)\), підставивши \(x = 0\) у формулу Лагранжа \(L_2(0) = y_1 l_1(0) + y_2 l_2(0) + y_3 l_3(0)\).</p>
-        <div class="inline-input-row">
-          <label for="ans-task1"><strong>Ваша відповідь \(S =\)</strong></label>
-          <input type="number" id="ans-task1" placeholder="Число">
-          <button class="btn btn-primary" onclick="checkTask1()">Перевірити</button>
-          <button class="btn" onclick="toggleHint('hint-1')">Показати підказку</button>
-        </div>
-        <div class="status-banner" id="hint-1" style="display:none; background:#fffbeb; border:1px solid #fde68a;">
-          💡 <strong>Підказка:</strong> обчисліть значення базисних перемикачів у точці \(x=0\):<br>
-          \(l_1(0) = \frac{(0-2)(0-3)}{(1-2)(1-3)} = \frac{6}{2} = 3\); &nbsp;
-          \(l_2(0) = \frac{(0-1)(0-3)}{(2-1)(2-3)} = \frac{3}{-1} = -3\); &nbsp;
-          \(l_3(0) = \frac{(0-1)(0-2)}{(3-1)(3-2)} = \frac{2}{2} = 1\).<br>
-          Далі помножте їх на відповідні значення \(y_i\): \(12 \cdot 3 + 15 \cdot (-3) + 22 \cdot 1\).
-        </div>
-        <div class="status-banner" id="fb-task1" style="display:none;"></div>
+      <h3>Покроковий маршрут алгоритму</h3>
+      <div class="algo-steps">
+        <div class="algo-step"><div class="algo-step-head"><span class="algo-num">1</span>Перевірка вузлів</div>Відхилити порожні або різні за довжиною списки. Переконатися, що всі $x_i$ попарно різні (інакше знаменник $x_i - x_j = 0$).</div>
+        <div class="algo-step"><div class="algo-step-head"><span class="algo-num">2</span>Точний збіг із вузлом</div>Якщо $x^* = x_k$, одразу повернути $y_k$. Це економить $O(n^2)$ дій і прибирає чисельний шум.</div>
+        <div class="algo-step"><div class="algo-step-head"><span class="algo-num">3</span>Зовнішній цикл по $i$</div>Накопичувач $L = 0$. Для кожного вузла $i$ ініціалізуємо окремі змінні <code>num = 1</code> та <code>den = 1</code>.</div>
+        <div class="algo-step"><div class="algo-step-head"><span class="algo-num">4</span>Внутрішній цикл ($j \neq i$)</div>Множимо <code>num *= (x* - x_j)</code> і <code>den *= (x_i - x_j)</code> окремо, не виконуючи ділення всередині циклу.</div>
+        <div class="algo-step"><div class="algo-step-head"><span class="algo-num">5</span>Внесок вузла</div>Після внутрішнього циклу обчислюємо $l_i(x^*) = \text{num}/\text{den}$ і додаємо <code>y_i * l_i</code> до $L$.</div>
+        <div class="algo-step"><div class="algo-step-head"><span class="algo-num">6</span>Контроль суми ваг</div>Перевіряємо $\sum l_i(x^*) = 1$: для <code>Fraction</code> — рівно $1$, для <code>float</code> — відхилення порядку $10^{-14}$–$10^{-12}$.</div>
       </div>
 
-      <div class="task-card">
-        <h3 style="margin-top:0;">Задача 2. Фізика руху: відновлення втраченого сигналу датчика</h3>
-        <p>Метеозонд передавав температуру повітря залежно від висоти \(h\) (у км): на висоті <strong>\(h = 0\) км</strong> було <strong>\(15^\circ\text{C}\)</strong>, на висоті <strong>\(h = 2\) км</strong> — <strong>\(3^\circ\text{C}\)</strong>, а на висоті <strong>\(h = 4\) км</strong> — <strong>\(-5^\circ\text{C}\)</strong>. На висоті \(h = 1\) км зв'язок перервався.</p>
-        <p><strong>Завдання:</strong> побудуйте квадратичну модель \(L_2(h)\) і оцініть температуру на висоті <strong>\(h = 1\) км</strong>.</p>
-        <div class="inline-input-row">
-          <label for="ans-task2"><strong>Температура \(T(1) =\)</strong></label>
-          <input type="number" id="ans-task2" placeholder="Число (°C)">
-          <button class="btn btn-primary" onclick="checkTask2()">Перевірити</button>
-          <button class="btn" onclick="toggleHint('hint-2')">Показати підказку</button>
+      <div class="challenge-box">
+        <span class="challenge-tag">Пастка обчислювальної техніки</span>
+        <p class="challenge-q">Порівняйте два варіанти внутрішнього циклу: <strong>(А)</strong> <code>li *= (x - xs[j]) / (xs[i] - xs[j])</code> та <strong>(Б)</strong> окремо множимо <code>num</code> і <code>den</code>, а ділимо <em>один раз</em> після циклу. Що зміниться при $n = 10$?</p>
+        <div class="choice-list" id="s6QChoices">
+          <button class="choice-btn" data-ok="0" data-msg="У світі ідеальних чисел — так, але на процесорі та в модульній арифметиці різниця принципова.">Нічого, результат математично й технічно однаковий.</button>
+          <button class="choice-btn" data-ok="1" data-msg="Точно! Варіант (Б) виконує лише n+1 ділень замість n(n+1), краще тримає точність (float і Fraction) і дозволяє у полі 𝔽ₚ замінити ділення одним викликом pow(den, -1, p).">Варіант (Б) виконує в $n$ разів менше ділень, зменшує накопичення похибки і прямо переноситься у $\mathbb{F}_p$ через <code>pow(den, -1, p)</code>.</button>
         </div>
-        <div class="status-banner" id="hint-2" style="display:none; background:#fffbeb; border:1px solid #fde68a;">
-          💡 <strong>Підказка:</strong> у точці \(h = 1\) значення базисних поліномів для сітки \(0, 2, 4\) дорівнюють:<br>
-          \(l_1(1) = \frac{(1-2)(1-4)}{(0-2)(0-4)} = \frac{3}{8}\); &nbsp;
-          \(l_2(1) = \frac{(1-0)(1-4)}{(2-0)(2-4)} = \frac{-3}{-4} = \frac{3}{4}\); &nbsp;
-          \(l_3(1) = \frac{(1-0)(1-2)}{(4-0)(4-2)} = -\frac{1}{8}\).<br>
-          Залишилось обчислити \(15 \cdot \frac{3}{8} + 3 \cdot \frac{3}{4} + (-5) \cdot \left(-\frac{1}{8}\right)\).
-        </div>
-        <div class="status-banner" id="fb-task2" style="display:none;"></div>
+        <div class="feedback" id="s6QFb"></div>
       </div>
 
-      <div class="task-card" style="margin-bottom:0;">
-        <h3 style="margin-top:0;">Задача 3. Інженерний вибір моделі (Концептуальна)</h3>
-        <p>Інженеру потрібно описати складний аеродинамічний профіль крила літака за <strong>25 точками</strong> вимірювань на відрізку \([0, 10]\), розташованими на однаковій відстані одна від одної. Чому використання єдиного полінома Лагранжа 24-го степеня \(L_{24}(x)\) є небезпечною інженерною помилкою?</p>
-        <div class="quiz-opt" onclick="checkTask3(this, false)">Тому що поліном 24-го степеня не може пройти через усі 25 точок</div>
-        <div class="quiz-opt" onclick="checkTask3(this, true)">Через явище Рунге: на краях крила виникнуть величезні паразитні осциляції між вузлами</div>
-        <div class="quiz-opt" onclick="checkTask3(this, false)">Тому що формула Лагранжа працює лише для степенів не вище 4</div>
-        <div class="status-banner" id="fb-task3" style="display:none;"></div>
+      <h3>Три шари Python-коду (без зовнішніх бібліотек)</h3>
+      <div class="code-tabs" id="codeTabs">
+        <button class="code-tab active" data-ctab="layer1">Шар 1: База без захисту</button>
+        <button class="code-tab" data-ctab="layer2">Шар 2: Точні Fraction + MathRos</button>
+        <button class="code-tab" data-ctab="layer3">Шар 3: Скінченне поле 𝔽ₚ (Шамір)</button>
+      </div>
+
+      <div class="code-panel active" id="layer1">
+        <p style="font-size:0.9rem; color:var(--text-muted); margin:6px 0;">Найкоротший варіант для розуміння подвійного циклу. Запитання: у яких двох ситуаціях він впаде з помилкою? <em>(Відповідь: дублікат $x_i = x_j$ або різна довжина масивів.)</em></p>
+        <div class="code-wrap">
+          <div class="code-header"><span>lagrange_basic.py</span><button class="copy-btn" data-copy="code1">Копіювати код</button></div>
+<pre class="py-code" id="code1">def lagrange_basic(xs, ys, x_star):
+    n = len(xs)
+    total = 0.0
+    for i in range(n):
+        num = 1.0
+        den = 1.0
+        for j in range(n):
+            if j != i:
+                num *= (x_star - xs[j])
+                den *= (xs[i] - xs[j])
+        total += ys[i] * (num / den)
+    return total
+
+print(lagrange_basic([1, 2, 4], [1, 4, 16], 3))  # 9.0</pre>
+        </div>
+      </div>
+
+      <div class="code-panel" id="layer2">
+        <p style="font-size:0.9rem; color:var(--text-muted); margin:6px 0;">Захищений навчальний модуль із перевіркою вузлів, контролем $\sum l_i(x^*) = 1$ та нерівновіддаленими прикладами зі статті MathRos (чистий Python: модуль <code>fractions</code> уже вбудовано).</p>
+        <div class="code-wrap">
+          <div class="code-header"><span>lagrange_exact.py</span><button class="copy-btn" data-copy="code2">Копіювати код</button></div>
+<pre class="py-code" id="code2">from fractions import Fraction
+
+
+def lagrange_eval(xs, ys, x_star, exact=True, trace=False):
+    n = len(xs)
+    if n != len(ys) or n == 0:
+        raise ValueError("Списки вузлів і значень мають бути непорожні та однакової довжини.")
+    if len(set(xs)) != n:
+        raise ValueError("Усі вузли x_i мають бути попарно різними.")
+
+    cast = Fraction if exact else float
+    xs_c = [cast(v) for v in xs]
+    ys_c = [cast(v) for v in ys]
+    x_c = cast(x_star)
+
+    for xi, yi in zip(xs_c, ys_c):
+        if x_c == xi:
+            return yi
+
+    total = cast(0)
+    weights_sum = cast(0)
+
+    for i in range(n):
+        num = cast(1)
+        den = cast(1)
+        for j in range(n):
+            if j == i:
+                continue
+            num *= (x_c - xs_c[j])
+            den *= (xs_c[i] - xs_c[j])
+
+        li = num / den
+        term = ys_c[i] * li
+        total += term
+        weights_sum += li
+
+        if trace:
+            print(f"i={i}: x={xs_c[i]}, y={ys_c[i]} | l_{i}({x_c}) = {li} | внесок = {term}")
+
+    if trace:
+        print(f"Контроль Σ l_i({x_c}) = {weights_sum}")
+
+    return total
+
+
+# Нерівновіддалені приклади MathRos:
+print("y=x^2 у x*=3 ->", lagrange_eval([1, 2, 4], [1, 4, 16], 3, trace=True))
+print("y=x^3 у x*=2 ->", lagrange_eval([0, 1, 3, 4], [0, 1, 27, 64], 2, trace=True))
+print("y=x^4 у x*=2 ->", lagrange_eval([0, 1, 3, 5, 6], [0, 1, 81, 625, 1296], 2))</pre>
+        </div>
+      </div>
+
+      <div class="code-panel" id="layer3">
+        <p style="font-size:0.9rem; color:var(--text-muted); margin:6px 0;">Завдяки розділеним <code>num</code> і <code>den</code> перехід до криптографії змінює лише <strong>два рядки</strong> — замість звичайного ділення беремо модульний обернений <code>pow(den, -1, p)</code>. Обов’язкова умова: <strong>$p$ має бути простим числом</strong>!</p>
+        <div class="code-wrap">
+          <div class="code-header"><span>shamir_mod_p.py</span><button class="copy-btn" data-copy="code3">Копіювати код</button></div>
+<pre class="py-code" id="code3">def lagrange_mod_p(xs, ys, x_star, p):
+    if len(set(x % p for x in xs)) != len(xs):
+        raise ValueError("Вузли мають бути попарно різними за модулем p.")
+    total = 0
+    n = len(xs)
+    for i in range(n):
+        num, den = 1, 1
+        for j in range(n):
+            if j == i:
+                continue
+            num = (num * (x_star - xs[j])) % p
+            den = (den * (xs[i] - xs[j])) % p
+        # Дві ключові зміни замість num / den:
+        li = (num * pow(den, -1, p)) % p
+        total = (total + ys[i] * li) % p
+    return total
+
+
+# Секрет S = 11, P(x) = 11 + 5x + 2x^2 mod 17
+# Нерівновіддалені частки (1, 1), (2, 12), (4, 12):
+print("Відновлений секрет S =", lagrange_mod_p([1, 2, 4], [1, 12, 12], 0, 17))  # 11</pre>
+        </div>
+      </div>
+
+      <h3>Жива таблиця трасування (повторює <code>trace=True</code> для вузлів з Етапу 3)</h3>
+      <div class="btn-row" style="margin-top:0; margin-bottom:10px;">
+        <button class="btn btn-subtle btn-sm" id="t6SyncBtn">Взяти поточні вузли з Етапу 3</button>
+        <button class="btn btn-subtle btn-sm" id="t6Mr1Btn">MathRos 1: (1,1),(2,4),(4,16), x*=3</button>
+        <button class="btn btn-subtle btn-sm" id="t6Mr2Btn">MathRos 2: (0,0),(1,1),(3,27),(4,64), x*=2</button>
+      </div>
+      <div class="input-row" style="margin-bottom:8px;">
+        <label for="t6XInput"><strong>Точка обчислення $x^*$ =</strong></label>
+        <input type="number" step="0.1" class="num-input" id="t6XInput" value="0.5" />
+      </div>
+      <div class="table-wrap">
+        <table class="nice-table" id="t6TraceTable">
+          <thead>
+            <tr>
+              <th>i</th>
+              <th class="num">xᵢ</th>
+              <th class="num">yᵢ</th>
+              <th class="num">num = ∏(x*−xⱼ)</th>
+              <th class="num">den = ∏(xᵢ−xⱼ)</th>
+              <th class="num">Вага lᵢ(x*)</th>
+              <th class="num">Внесок yᵢ·lᵢ(x*)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goStage(5)">← Етап 5</button>
+        <button class="btn btn-primary" onclick="goStage(7)">Етап 7: Прикладні задачі та $\mathbb{F}_p$ →</button>
       </div>
     </div>
   </section>
+
+  <!-- ==================== ЕТАП 7 (ПРИКЛАДНІ ЗАДАЧІ + SHAMIR LAB) ==================== -->
+  <section class="stage" id="stage-7">
+    <div class="card">
+      <h2>Етап 7. Прикладні задачі та лабораторія схеми Шаміра</h2>
+
+      <!-- Задача 1: Метеозонд на нерівній сітці -->
+      <h3>Задача 1. Метеозонд на нерівновіддаленій сітці</h3>
+      <p>Зонд передав температуру повітря на нерівних висотах: $h = 0$ км ($15^\circ\text{C}$), $h = 1$ км ($8^\circ\text{C}$) і $h = 4$ км ($-1^\circ\text{C}$). Оцініть температуру на висоті <strong>$h = 2$ км</strong> за квадратичною моделлю $L_2(h)$.</p>
+      <div class="input-row">
+        <label for="t7z1Ans"><strong>$T(2) =$</strong></label>
+        <input type="number" step="any" class="num-input" id="t7z1Ans" placeholder="число" />
+        <button class="btn btn-primary btn-sm" id="t7z1Btn">Перевірити</button>
+      </div>
+      <div class="feedback" id="t7z1Fb"></div>
+      <details class="hint-box">
+        <summary>Показати підказку</summary>
+        У точці $h = 2$: $l_0(2) = \frac{(2-1)(2-4)}{(0-1)(0-4)} = -\frac{1}{2}$, $l_1(2) = \frac{(2-0)(2-4)}{(1-0)(1-4)} = \frac{4}{3}$, $l_2(2) = \frac{(2-0)(2-1)}{(4-0)(4-1)} = \frac{1}{6}$. Перевірте суму: $-\frac{1}{2}+\frac{4}{3}+\frac{1}{6}=1$. Далі обчисліть $15(-\frac{1}{2}) + 8(\frac{4}{3}) + (-1)(\frac{1}{6})$.
+      </details>
+
+      <!-- Задача 2: Шамір над R та інтерактив над F_p -->
+      <h3 style="margin-top:28px;">Задача 2. Криптографія: схема розподілу секрету Шаміра</h3>
+      <p><strong>Частина А (над $\mathbb{R}$):</strong> секрет $S = P(0)$ сховано в параболі $P(x) = S + a_1 x + a_2 x^2$. Трьом інженерам видано частки $(1, 12)$, $(2, 15)$ та $(3, 22)$. Обчисліть секрет $S = L_2(0)$.</p>
+      <div class="input-row">
+        <label for="t7z2Ans"><strong>$S =$</strong></label>
+        <input type="number" step="any" class="num-input" id="t7z2Ans" placeholder="число" />
+        <button class="btn btn-primary btn-sm" id="t7z2Btn">Перевірити</button>
+      </div>
+      <div class="feedback" id="t7z2Fb"></div>
+      <details class="hint-box">
+        <summary>Показати підказку</summary>
+        При $x = 0$: $l_0(0) = 3$, $l_1(0) = -3$, $l_2(0) = 1$. Обчисліть $12\cdot 3 + 15\cdot(-3) + 22\cdot 1$.
+      </details>
+
+      <div class="control-group" style="margin-top:16px; background:var(--bg-theorem); border-color:#c6d7d3;">
+        <strong style="color:var(--accent);">Частина Б. Живий стенд Шаміра у скінченному полі $\mathbb{F}_p$ (поріг $k = 3$)</strong>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin:5px 0 10px;">Над $\mathbb{R}$ часткові ключі дають витік інформації про масштаб секрету. У реальній криптографії все рахують за простим модулем $p$. Секрет $S = 11$, многочлен $P(x) = 11 + 5x + 2x^2 \pmod p$. Оберіть модуль і позначте частки!</p>
+        <div class="input-row" style="margin-top:0;">
+          <label for="shamirMod"><strong>Модуль $p$:</strong></label>
+          <select id="shamirMod" class="ui-select">
+            <option value="17" selected>p = 17 (просте — поле 𝔽₁₇)</option>
+            <option value="23">p = 23 (просте — поле 𝔽₂₃)</option>
+            <option value="29">p = 29 (просте — поле 𝔽₂₉)</option>
+            <option value="15">m = 15 (складене — пастка!)</option>
+          </select>
+        </div>
+        <div class="share-grid" id="shamirShares"></div>
+        <div class="feedback show info" id="shamirOut"></div>
+      </div>
+
+      <!-- Задача 3: Пастка Фібоначчі -->
+      <h3 style="margin-top:28px;">Задача 3. Пастка послідовності Фібоначчі (інтерполяція $\neq$ екстраполяція)</h3>
+      <div class="lab-grid" style="margin-top:10px;">
+        <div>
+          <div class="challenge-box" style="margin-top:0;">
+            <span class="challenge-tag">Бліц-пастка Brilliant</span>
+            <p class="challenge-q">Побудовано єдиний многочлен $L_5(x)$ степеня $\le 5$ через шість перших чисел Фібоначчі: $(1,1), (2,1), (3,2), (4,3), (5,5), (6,8)$. Чому дорівнює <strong>$L_5(7)$</strong>?</p>
+            <div class="choice-list" id="t7FibChoices">
+              <button class="choice-btn" data-ok="0" data-msg="13 — це сьоме число Фібоначчі, але поліном 5-го степеня не знає рекурентного правила! Погляньте на графік праворуч.">$13$</button>
+              <button class="choice-btn" data-ok="1" data-msg="Неймовірно, але факт! Поліном степеня ≤ 5 різко загинається донизу і дає L₅(7) = 8 (бо 6·8 − 15·5 + 20·3 − 15·2 + 6·1 − 1 = 8). Інтерполяція не вгадує «природу закону» за межами вузлів!">$8$</button>
+              <button class="choice-btn" data-ok="0" data-msg="Перевірте через п’яту скінченну різницю або подивіться на графік праворуч — там є сюрприз.">$11$</button>
+            </div>
+            <div class="feedback" id="t7FibFb"></div>
+          </div>
+        </div>
+        <div class="canvas-box">
+          <canvas id="canvasFib" width="540" height="300"></canvas>
+          <div class="canvas-legend">
+            <span><span class="legend-line" style="background:#214e4a;"></span>$L_5(x)$</span>
+            <span><span class="legend-dot" style="background:#b43c32;"></span>Точки Фібоначчі (1–6)</span>
+            <span><span class="legend-dot" style="background:#256f49;"></span>$L_5(7) = 8$ (після перевірки)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Задача 4: Інженерний вибір -->
+      <h3 style="margin-top:28px;">Задача 4. Інженерний вибір моделі</h3>
+      <div class="challenge-box">
+        <span class="challenge-tag">Концептуальне питання</span>
+        <p class="challenge-q">Інженер отримав <strong>25 рівномірних вимірювань</strong> профілю крила літака на $[0, 10]$. Чому будувати єдиний поліном $L_{24}(x)$ небезпечно?</p>
+        <div class="choice-list" id="t7EngChoices">
+          <button class="choice-btn" data-ok="0" data-msg="Може — теорема гарантує точне проходження через усі 25 вузлів. Небезпека виникає між ними.">Поліном 24-го степеня не може пройти через 25 точок.</button>
+          <button class="choice-btn" data-ok="1" data-msg="Саме так! На практиці у таких задачах використовують кускові сплайни або вузли Чебишова, а не високий глобальний поліном на рівномірній сітці.">Через явище Рунге на краях крила виникнуть величезні паразитні осциляції між вузлами (плюс нестійкість обчислень).</button>
+          <button class="choice-btn" data-ok="0" data-msg="Формула Лагранжа теоретично діє для будь-якого скінченного степеня n.">Формула Лагранжа працює лише для степенів не вище 4.</button>
+        </div>
+        <div class="feedback" id="t7EngFb"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goStage(6)">← Етап 6</button>
+        <button class="btn btn-subtle" onclick="goStage(1)">↺ Повернутися на Етап 1</button>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<footer>
-  <span>Індуктивний курс: Інтерполяція Лагранжа · Методика В. І. Арнольда</span>
-  <span>Автор: Roman Zahoruiko · Автономний HTML5-модуль</span>
+<footer class="site-footer">
+  Індуктивна лабораторія: Інтерполяційний поліном Лагранжа · Методика В. І. Арнольда та Discovery Learning · Автор: Roman Zahoruiko · Автономний HTML5-модуль
 </footer>
+
 <script>
-function switchTab(idx) {
-  document.querySelectorAll('section.panel').forEach((p, i) => p.classList.toggle('active', i === idx));
-  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
-  if (idx === 0) drawStep1();
-  if (idx === 1) drawStep2();
-  if (idx === 2) drawStep3();
-  if (idx === 3) drawStep4();
-}
-
-function setupAxes(ctx, w, h, xMin, xMax, yMin, yMax) {
-  ctx.clearRect(0, 0, w, h);
-  const toX = x => ((x - xMin) / (xMax - xMin)) * w;
-  const toY = y => h - ((y - yMin) / (yMax - yMin)) * h;
-
-  ctx.strokeStyle = '#eef2f6';
-  ctx.lineWidth = 1;
-  for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x++) {
-    ctx.beginPath(); ctx.moveTo(toX(x), 0); ctx.lineTo(toX(x), h); ctx.stroke();
-  }
-  for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y++) {
-    ctx.beginPath(); ctx.moveTo(0, toY(y)); ctx.lineTo(w, toY(y)); ctx.stroke();
+(() => {
+  /* ================== ДОПОМІЖНА МАТЕМАТИКА ================== */
+  function lagrangeBasis(nodes, i, x) {
+    let num = 1, den = 1;
+    const xi = nodes[i].x;
+    for (let j = 0; j < nodes.length; j++) {
+      if (j === i) continue;
+      num *= (x - nodes[j].x);
+      den *= (xi - nodes[j].x);
+    }
+    return num / den;
   }
 
-  ctx.strokeStyle = '#94a3b8';
-  ctx.lineWidth = 1.5;
-  if (yMin <= 0 && yMax >= 0) {
-    ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(w, toY(0)); ctx.stroke();
-  }
-  if (xMin <= 0 && xMax >= 0) {
-    ctx.beginPath(); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), h); ctx.stroke();
-  }
-
-  ctx.fillStyle = '#64748b';
-  ctx.font = '12px sans-serif';
-  for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x++) {
-    if (x !== 0) ctx.fillText(x, toX(x) - 4, toY(0) + 15);
-  }
-  for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y++) {
-    if (y !== 0) ctx.fillText(y, toX(0) + 6, toY(y) + 4);
-  }
-  return { toX, toY };
-}
-
-function drawCurve(ctx, fn, xMin, xMax, toX, toY, color, width, dash) {
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = width || 2.5;
-  ctx.setLineDash(dash || new Array());
-  ctx.beginPath();
-  for (let i = 0; i <= 400; i++) {
-    const x = xMin + (i / 400) * (xMax - xMin);
-    const y = fn(x);
-    if (i === 0) ctx.moveTo(toX(x), toY(y));
-    else ctx.lineTo(toX(x), toY(y));
-  }
-  ctx.stroke();
-  ctx.restore();
-}
-
-function drawNode(ctx, x, y, toX, toY, color, r) {
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.arc(toX(x), toY(y), r || 7, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#fff';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-}
-
-// ЕТАП 1
-function drawStep1() {
-  const a = parseFloat(document.getElementById('sl-s1-a').value);
-  document.getElementById('lbl-s1-a').innerText = a.toFixed(2);
-  const cv = document.getElementById('cv-0');
-  const ctx = cv.getContext('2d');
-  const { toX, toY } = setupAxes(ctx, cv.width, cv.height, -3.5, 3.5, -2.5, 4.5);
-
-  drawCurve(ctx, t => a * t * t - 1, -3.5, 3.5, toX, toY, '#1a4f8b', 3);
-  drawNode(ctx, -2, 2, toX, toY, '#b91c1c', 7);
-  drawNode(ctx, 0, -1, toX, toY, '#b91c1c', 7);
-  drawNode(ctx, 2, 2, toX, toY, '#b91c1c', 7);
-
-  const err = Math.abs((a * 4 - 1) - 2);
-  const st = document.getElementById('st-s1');
-  if (err < 0.05) {
-    st.innerHTML = '✅ <strong>Траєкторію відновлено!</strong> При a = 0.75 парабола проходить крізь усі три спалахи.';
-  } else {
-    st.innerHTML = `Поточне відхилення у точці t = 2: <strong>${err.toFixed(2)}</strong>`;
-  }
-}
-
-// ЕТАП 2
-function drawStep2() {
-  const z1 = parseFloat(document.getElementById('sl-s2-z1').value);
-  const z2 = parseFloat(document.getElementById('sl-s2-z2').value);
-  const c = parseFloat(document.getElementById('sl-s2-c').value);
-  document.getElementById('lbl-s2-z1').innerText = z1.toFixed(1);
-  document.getElementById('lbl-s2-z2').innerText = z2.toFixed(1);
-  document.getElementById('lbl-s2-c').innerText = c.toFixed(2);
-
-  const cv = document.getElementById('cv-1');
-  const ctx = cv.getContext('2d');
-  const { toX, toY } = setupAxes(ctx, cv.width, cv.height, -4, 4.5, -1.5, 2.5);
-
-  const P = x => c * (x - z1) * (x - z2);
-  drawCurve(ctx, P, -4, 4.5, toX, toY, '#1a4f8b', 3);
-  drawNode(ctx, -2, 1, toX, toY, '#15803d', 7);
-  drawNode(ctx, 1, 0, toX, toY, '#b91c1c', 7);
-  drawNode(ctx, 3, 0, toX, toY, '#b91c1c', 7);
-
-  const zerosOk = (z1 === 1 && z2 === 3) || (z1 === 3 && z2 === 1);
-  const val = P(-2);
-  const st = document.getElementById('st-s2');
-  if (zerosOk && Math.abs(val - 1) < 0.08) {
-    st.innerHTML = '✅ <strong>Перемикач створено!</strong> Ви щойно сконструювали базисний поліном l₁(x).';
-  } else if (zerosOk) {
-    st.innerHTML = `Нулі на місці! Тепер підкрутіть масштаб C (поточне значення у x=-2: <strong>${val.toFixed(2)}</strong>, ціль: 1.00).`;
-  } else {
-    st.innerHTML = `Значення у своєму вузлі: ${val.toFixed(2)}. Спрямуйте нулі у x = 1 та x = 3.`;
-  }
-}
-
-function solveStep2() {
-  document.getElementById('sl-s2-z1').value = 1;
-  document.getElementById('sl-s2-z2').value = 3;
-  document.getElementById('sl-s2-c').value = 0.07;
-  drawStep2();
-}
-
-// ЕТАП 3
-let s3Pts = new Array(
-  { x: -2, y: 2.0, color: '#b91c1c' },
-  { x: 0.5, y: 1.5, color: '#15803d' },
-  { x: 3.0, y: -1.5, color: '#d97706' }
-);
-let dragS3 = -1;
-
-function basis(i, x, pts) {
-  let r = 1;
-  for (let j = 0; j < pts.length; j++) {
-    if (i !== j) r *= (x - pts[j].x) / (pts[i].x - pts[j].x);
-  }
-  return r;
-}
-
-function evalL(x, pts) {
-  return pts.reduce((acc, p, i) => acc + p.y * basis(i, x, pts), 0);
-}
-
-function drawStep3() {
-  const cv = document.getElementById('cv-2');
-  const ctx = cv.getContext('2d');
-  const { toX, toY } = setupAxes(ctx, cv.width, cv.height, -3.5, 4.5, -3, 4);
-
-  if (document.getElementById('chk-s3-waves').checked) {
-    s3Pts.forEach((p, i) => {
-      drawCurve(ctx, x => basis(i, x, s3Pts), -3.5, 4.5, toX, toY, p.color, 1.5, new Array(5, 5));
-    });
-  }
-  drawCurve(ctx, x => evalL(x, s3Pts), -3.5, 4.5, toX, toY, '#1a4f8b', 3);
-  s3Pts.forEach(p => drawNode(ctx, p.x, p.y, toX, toY, p.color, 8));
-}
-
-function checkS3Quiz(el, ok) {
-  document.querySelectorAll('#panel-2 .quiz-opt').forEach(o => o.classList.remove('ok', 'bad'));
-  const st = document.getElementById('st-s3');
-  if (ok) {
-    el.classList.add('ok');
-    st.innerHTML = '✅ <strong>Точно!</strong> Форма перемикачів lᵢ(x) є геометричним інваріантом сітки X і не залежить від висот Y.';
-  } else {
-    el.classList.add('bad');
-    st.innerHTML = '❌ Потягніть червону точку вгору-вниз на графіку й подивіться на зелений пунктир!';
-  }
-}
-
-const cv2 = document.getElementById('cv-2');
-function handlePointerDown(clientX, clientY) {
-  const r = cv2.getBoundingClientRect();
-  const mx = -3.5 + ((clientX - r.left) / r.width) * 8;
-  const my = 4 - ((clientY - r.top) / r.height) * 7;
-  dragS3 = s3Pts.findIndex(p => Math.hypot(p.x - mx, p.y - my) < 0.5);
-}
-function handlePointerMove(clientX, clientY) {
-  if (dragS3 === -1) return;
-  const r = cv2.getBoundingClientRect();
-  const my = 4 - ((clientY - r.top) / r.height) * 7;
-  s3Pts[dragS3].y = Math.max(-2.5, Math.min(3.5, my));
-  drawStep3();
-}
-cv2.addEventListener('mousedown', e => handlePointerDown(e.clientX, e.clientY));
-cv2.addEventListener('mousemove', e => handlePointerMove(e.clientX, e.clientY));
-window.addEventListener('mouseup', () => { dragS3 = -1; });
-
-cv2.addEventListener('touchstart', e => {
-  if (e.touches.length > 0) handlePointerDown(e.touches[0].clientX, e.touches[0].clientY);
-});
-cv2.addEventListener('touchmove', e => {
-  if (dragS3 !== -1) {
-    e.preventDefault();
-    handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
-  }
-}, { passive: false });
-window.addEventListener('touchend', () => { dragS3 = -1; });
-
-// ЕТАП 4
-function drawStep4() {
-  const n = parseInt(document.getElementById('sl-s4-n').value);
-  const mode = document.getElementById('sel-s4-mode').value;
-  document.getElementById('lbl-s4-n').innerText = n;
-
-  const f = x => 1 / (1 + 25 * x * x);
-  const pts = new Array();
-  for (let k = 0; k < n; k++) {
-    const x = mode === 'uniform'
-      ? -1 + (2 * k) / (n - 1)
-      : Math.cos(((2 * k + 1) / (2 * n)) * Math.PI);
-    pts.push({ x, y: f(x) });
+  function lagrangeEval(nodes, x) {
+    let sum = 0;
+    for (let i = 0; i < nodes.length; i++) {
+      sum += nodes[i].y * lagrangeBasis(nodes, i, x);
+    }
+    return sum;
   }
 
-  const cv = document.getElementById('cv-3');
-  const ctx = cv.getContext('2d');
-  const { toX, toY } = setupAxes(ctx, cv.width, cv.height, -1.15, 1.15, -0.6, 1.5);
-
-  drawCurve(ctx, f, -1, 1, toX, toY, '#15803d', 2.5);
-  drawCurve(ctx, x => evalL(x, pts), -1, 1, toX, toY, '#b91c1c', 2.5);
-  pts.forEach(p => drawNode(ctx, p.x, p.y, toX, toY, '#1a4f8b', 5));
-
-  let maxErr = 0;
-  for (let i = 0; i <= 400; i++) {
-    const x = -1 + (2 * i) / 400;
-    maxErr = Math.max(maxErr, Math.abs(f(x) - evalL(x, pts)));
+  function lagrangeDetails(nodes, x) {
+    const rows = [];
+    let total = 0, sumW = 0;
+    for (let i = 0; i < nodes.length; i++) {
+      let num = 1, den = 1;
+      for (let j = 0; j < nodes.length; j++) {
+        if (j === i) continue;
+        num *= (x - nodes[j].x);
+        den *= (nodes[i].x - nodes[j].x);
+      }
+      const li = num / den;
+      const term = nodes[i].y * li;
+      total += term;
+      sumW += li;
+      rows.push({ i, x: nodes[i].x, y: nodes[i].y, num, den, li, term });
+    }
+    return { rows, total, sumW };
   }
-  document.getElementById('st-s4').innerHTML = `Максимальна похибка на відрізку [-1, 1]: <strong>${maxErr.toFixed(4)}</strong>`;
-}
 
-// ЕТАП 6: ПРИКЛАДНІ ЗАДАЧІ
-function toggleHint(id) {
-  const el = document.getElementById(id);
-  el.style.display = el.style.display === 'none' ? 'block' : 'none';
-  if (window.MathJax) MathJax.typesetPromise([el]);
-}
+  function mod(a, m) { return ((a % m) + m) % m; }
 
-function checkTask1() {
-  const val = parseFloat(document.getElementById('ans-task1').value);
-  const fb = document.getElementById('fb-task1');
-  fb.style.display = 'block';
-  if (Math.abs(val - 13) < 0.01) {
-    fb.style.background = '#dcfce7'; fb.style.color = '#14532d';
-    fb.innerHTML = '✅ <strong>Вірно! Секретний код S = 13.</strong> Відновлений поліном: P(x) = 13 − 3x + 2x².';
-  } else {
-    fb.style.background = '#fee2e2'; fb.style.color = '#7f1d1d';
-    fb.innerHTML = '❌ Поки що не точно. Натисніть «Показати підказку», щоб перевірити значення перемикачів lᵢ(0).';
+  function extGcd(a, b) {
+    let oldR = a, r = b, oldS = 1, s = 0, oldT = 0, t = 1;
+    while (r !== 0) {
+      const q = Math.trunc(oldR / r);
+      [oldR, r] = [r, oldR - q * r];
+      [oldS, s] = [s, oldS - q * s];
+      [oldT, t] = [t, oldT - q * t];
+    }
+    return { g: oldR, x: oldS, y: oldT };
   }
-}
 
-function checkTask2() {
-  const val = parseFloat(document.getElementById('ans-task2').value);
-  const fb = document.getElementById('fb-task2');
-  fb.style.display = 'block';
-  if (Math.abs(val - 8.5) < 0.05) {
-    fb.style.background = '#dcfce7'; fb.style.color = '#14532d';
-    fb.innerHTML = '✅ <strong>Чудово! Прогнозована температура T(1) = 8.5°C.</strong> Модель L₂(h) = 15 − 7h + 0.5h².';
-  } else {
-    fb.style.background = '#fee2e2'; fb.style.color = '#7f1d1d';
-    fb.innerHTML = '❌ Помилка в обчисленнях. Перевірте дроби у підказці: 45/8 + 18/8 + 5/8 = 68/8 = 8.5.';
+  function modInv(a, m) {
+    const res = extGcd(mod(a, m), m);
+    if (res.g !== 1) return null;
+    return mod(res.x, m);
   }
-}
 
-function checkTask3(el, ok) {
-  document.querySelectorAll('#panel-5 .quiz-opt').forEach(o => o.classList.remove('ok', 'bad'));
-  const fb = document.getElementById('fb-task3');
-  fb.style.display = 'block';
-
-  if (ok) {
-    el.classList.add('ok');
-    fb.style.background = '#dcfce7'; fb.style.color = '#14532d';
-    fb.innerHTML = '✅ <strong>Абсолютно вірно!</strong> Саме тому в авіабудуванні та САПР криві будують із маленьких кубічних сплайнів, а не одним поліномом 24-го степеня.';
-  } else {
-    el.classList.add('bad');
-    fb.style.background = '#fee2e2'; fb.style.color = '#7f1d1d';
-    fb.innerHTML = '❌ Згадайте експеримент на Етапі 4: поліном існує й проходить крізь усі 25 точок, але поводиться катастрофічно між ними.';
+  function lagrangeModP(shares, xStar, p) {
+    let total = 0, sumW = 0;
+    const rows = [];
+    for (let i = 0; i < shares.length; i++) {
+      let num = 1, den = 1;
+      for (let j = 0; j < shares.length; j++) {
+        if (j === i) continue;
+        num = mod(num * (xStar - shares[j].x), p);
+        den = mod(den * (shares[i].x - shares[j].x), p);
+      }
+      const inv = modInv(den, p);
+      if (inv === null) {
+        return { ok: false, den, xi: shares[i].x, p, g: extGcd(den, p).g };
+      }
+      const li = mod(num * inv, p);
+      total = mod(total + shares[i].y * li, p);
+      sumW = mod(sumW + li, p);
+      rows.push({ i, x: shares[i].x, y: shares[i].y, li });
+    }
+    return { ok: true, value: total, sumW, rows };
   }
-}
 
-drawStep1();
-</script>
-</body>
-</html>
+  function fmt(v, d = 3) {
+    if (!Number.isFinite(v)) return '∞';
+    if (Math.abs(v) < 1e-10) return '0';
+    return Number(v.toFixed(d)).toString();
+  }
+
+  function triggerMath(el) {
+    if (typeof renderMathInElement === 'function') {
+      try {
+        renderMathInElement(el || document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (_) {}
+    }
+  }
+
+  /* ================== CANVAS HELPERS (DPR-SAFE) ================== */
+  function setupCanvas(canvas, logicalW, logicalH) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(logicalW * dpr) || canvas.height !== Math.round(logicalH * dpr)) {
+      canvas.width = Math
